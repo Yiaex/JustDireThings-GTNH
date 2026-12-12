@@ -1,0 +1,4 @@
+{
+    "beep": { "category": "block", "sounds": ["justdirethings:beep"] },
+    "paradox_ambient": { "category": "block", "sounds": [{"name": "justdirethings:paradox_running", "stream": true}] }
+}

@@ -1,0 +1,14 @@
+---
+navigation:
+  title: "燃料罐"
+  icon: "justdirethings:fuel_canister"
+  position: 1
+  parent: items.md
+item_id: "justdirethings:fuel_canister"
+---
+
+# 燃料罐
+
+右击放入熔炉燃料，上限为 10000000 刻燃烧时间。燃料放入以后无法原样取出。混合特化煤时按各自燃烧时间计算平均倍率。
+
+<NeiRecipeLink id="justdirethings:fuel_canister">在 NEI 中查看配方</NeiRecipeLink>

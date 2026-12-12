@@ -1,0 +1,38 @@
+d193b01965bc1572a41618472ef135421799b7428377b278cf672e7d88b7d7e6  justdirethings-gtnh-0.1.0-alpha.2.jar
+
+[Client and integrated server]
+[21:36:02] [Client thread/INFO] [FML]: MinecraftForge v10.13.4.1614 Initialized
+[21:36:03] [Client thread/INFO] [FML]: Forge Mod Loader has identified 325 mods to load
+[21:36:25] [Client thread/INFO] [justdirethings]: [JDT] Pre-init complete on CLIENT. 70 blocks, 134 standalone items.
+[21:36:27] [Client thread/INFO] [justdirethings]: [JDT] Loaded 13 block models from JDT
+[21:36:27] [Client thread/INFO] [justdirethings]: [JDT] Loaded six JDT item models
+[21:36:42] [Client thread/INFO] [justdirethings]: [JDT] 375 crafting recipes, 0 unresolved inputs
+[21:36:42] [Client thread/INFO] [justdirethings]: [JDT] TITANIUM uses gregtech:gt.blockmetal7 metadata 9
+[21:36:42] [Client thread/INFO] [justdirethings]: [JDT] CHARCOAL uses gregtech:gt.blockgem3 metadata 4
+[21:36:42] [Client thread/INFO] [justdirethings]: [JDT] 70 blocks, 134 standalone items. Goo rules: 16. Tiers: LV / MV / HV / EV.
+[21:36:48] [Client thread/INFO] [justdirethings]: [JDT] Waila provider registered
+[21:36:52] [Client thread/INFO] [justdirethings]: [JDT] Loaded 13 block models from JDT
+[21:36:54] [Client thread/INFO] [justdirethings]: [JDT] Loaded six JDT item models
+[21:37:28] [ForkJoinPool-5-worker-9/INFO] [justdirethings]: [JDT] NEI loaded with four in-world recipe categories
+
+[Client and integrated server after restart]
+[21:39:03] [Client thread/INFO] [FML]: MinecraftForge v10.13.4.1614 Initialized
+[21:39:05] [Client thread/INFO] [FML]: Forge Mod Loader has identified 325 mods to load
+[21:39:27] [Client thread/INFO] [justdirethings]: [JDT] Pre-init complete on CLIENT. 70 blocks, 134 standalone items.
+[21:39:30] [Client thread/INFO] [justdirethings]: [JDT] Loaded 13 block models from JDT
+[21:39:30] [Client thread/INFO] [justdirethings]: [JDT] Loaded six JDT item models
+[21:39:42] [Client thread/INFO] [justdirethings]: [JDT] 375 crafting recipes, 0 unresolved inputs
+[21:39:42] [Client thread/INFO] [justdirethings]: [JDT] TITANIUM uses gregtech:gt.blockmetal7 metadata 9
+[21:39:42] [Client thread/INFO] [justdirethings]: [JDT] CHARCOAL uses gregtech:gt.blockgem3 metadata 4
+[21:39:42] [Client thread/INFO] [justdirethings]: [JDT] 70 blocks, 134 standalone items. Goo rules: 16. Tiers: LV / MV / HV / EV.
+[21:39:48] [Client thread/INFO] [justdirethings]: [JDT] Waila provider registered
+[21:39:53] [Client thread/INFO] [justdirethings]: [JDT] Loaded 13 block models from JDT
+[21:39:55] [Client thread/INFO] [justdirethings]: [JDT] Loaded six JDT item models
+[21:40:12] [ForkJoinPool-5-worker-23/INFO] [justdirethings]: [JDT] NEI loaded with four in-world recipe categories
+
+[Dedicated server pre-initialization]
+[21:40:34] [Server thread/INFO]: Starting minecraft server version 1.7.10
+[21:40:34] [Server thread/INFO] [FML]: MinecraftForge v10.13.4.1614 Initialized
+[21:40:36] [Server thread/INFO] [FML]: Forge Mod Loader has identified 274 mods to load
+[21:41:02] [Server thread/INFO] [justdirethings]: [JDT] Pre-init complete on SERVER. 70 blocks, 134 standalone items.
+[21:41:04] [Server thread/INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.

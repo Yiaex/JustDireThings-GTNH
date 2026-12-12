@@ -1,0 +1,594 @@
+d193b01965bc1572a41618472ef135421799b7428377b278cf672e7d88b7d7e6  justdirethings-gtnh-0.1.0-alpha.2.jar
+
+[New world]
+Registry 134 + 70 recipes 375 unresolved []
+PASS GT research hook bound
+PASS GT research 7 extra packets, normal time counter
+PASS GT research no repeat bonus
+PASS GT research no speedup below packet threshold
+PASS GT research clamp without overflow
+PASS GT advanced assembly line and slice hooks bound
+PASS GT pipeline waits for confirmed work
+PASS GT paid slices advance, boundaries and configured draw preserved
+PASS GT stalled assembly line gets no extra steps
+PASS GT brick furnace hook
+PASS GT survival LV power fixture
+PASS GT idle furnace costs nothing
+PASS GT cable excluded
+PASS GT source excluded
+PASS GT hooks active on basic machine
+PASS GT primitive blast furnace formed
+PASS GT multi hooks and hatch exclusions 1x
+PASS GT multi hooks and hatch exclusions 8x
+PASS GT multi hooks and hatch exclusions 256x
+PASS GT 1x 1A tin line with source and load
+PASS GT 2x 1A tin line with source and load
+PASS GT 8x 1A tin line with source and load
+PASS GT 256x 1A tin line with source and load
+PASS GT 8x outage 1A tin line with source and load
+PASS GT controller 256x bound
+PASS GT 1x single field, RF and fluid
+PASS GT server switch disables time wand
+PASS GT empty wand leaves no acceleration
+PASS GT 2x single field, RF and fluid
+PASS GT 8x single field, RF and fluid
+PASS GT 256x single field, RF and fluid
+PASS GT 256x cap no extra charge
+PASS GT 8x outage single field, RF and fluid
+PASS GT assembler real 32 V source, 1 A tin cable with 1 EU loss
+PASS GT assembler filter recipe 100 ticks at 30 EU/t
+PASS GT assembler 256x bound
+PASS GT primitive 256x actual recipe 1600 ticks in 7 with exact output
+POWER assembler 256x EUt=30 peak=30 paid=33 ticksAfterCast=32 EU=990 packets=34 minBuffer=545 outputs=32
+PASS GT assembler continuous supply, normal current and buffer
+PASS GT assembler 32 consecutive recipes with one normal tick each after cast
+PASS GT assembler exact input slot 0
+PASS GT assembler exact input slot 1
+PASS GT assembler exact input slot 2
+PASS GT multi furnace 1x full structure and maintenance
+PASS GT multi furnace 8x full structure and maintenance
+PASS GT multi furnace 256x full structure and maintenance
+PASS GT controller 1x bound
+PASS GT controller 8x bound
+PASS GT controller 256x bound
+PASS GT client clock labels stay centered on 8 machines
+POWER LV 1x recipe=128 initial=1 ticks=127 paid=127 EUt=4 peak=4 EU=508 packets=17 loss=1 stalls=0 stutter=false
+PASS GT 1x one machine tick per world tick
+PASS GT 1x progress and natural outage recovery
+PASS GT 1x one amp cable, normal EU/t
+PASS GT 1x exactly one output, input consumed
+POWER LV 2x recipe=128 initial=1 ticks=64 paid=64 EUt=4 peak=4 EU=256 packets=9 loss=1 stalls=0 stutter=false
+PASS GT 2x one machine tick per world tick
+PASS GT 2x progress and natural outage recovery
+PASS GT 2x one amp cable, normal EU/t
+PASS GT 2x exactly one output, input consumed
+POWER LV 8x recipe=128 initial=1 ticks=16 paid=16 EUt=4 peak=4 EU=64 packets=3 loss=1 stalls=0 stutter=false
+PASS GT 8x one machine tick per world tick
+PASS GT 8x progress and natural outage recovery
+PASS GT 8x one amp cable, normal EU/t
+PASS GT 8x exactly one output, input consumed
+POWER LV 256x recipe=128 initial=1 ticks=1 paid=1 EUt=4 peak=4 EU=4 packets=1 loss=1 stalls=0 stutter=false
+PASS GT 256x one machine tick per world tick
+PASS GT 256x progress and natural outage recovery
+PASS GT 256x one amp cable, normal EU/t
+PASS GT 256x exactly one output, input consumed
+POWER LV 8x outage recipe=128 initial=1 ticks=123 paid=22 EUt=4 peak=4 EU=88 packets=3 loss=1 stalls=101 stutter=true
+PASS GT 8x outage one machine tick per world tick
+PASS GT 8x outage progress and natural outage recovery
+PASS GT 8x outage one amp cable, normal EU/t
+PASS GT 8x outage exactly one output, input consumed
+POWER multi 1x recipe=128 initial=0 ticks=128 EUt=16 peak=16 EU=2048 packets=67 outputs=4
+PASS GT multi 1x energy hatch and 1A cable
+PASS GT multi 1x completion and item counts
+POWER multi 8x recipe=128 initial=0 ticks=16 EUt=16 peak=16 EU=256 packets=9 outputs=4
+PASS GT multi 8x energy hatch and 1A cable
+PASS GT multi 8x completion and item counts
+POWER multi 256x recipe=128 initial=0 ticks=1 EUt=16 peak=16 EU=16 packets=1 outputs=4
+PASS GT multi 256x energy hatch and 1A cable
+PASS GT multi 256x completion and item counts
+PASS GT multi furnace equal EU/t at 1x, 8x and 256x
+PASS GT identical normal and accelerated EU/t
+PASS GT less total energy for faster recipe
+PASS manager gooblock_tier1 1xtile.justdirethings.gooblock_tier1@0
+PASS gooblock_tier1 rejects circuit 1
+PASS gooblock_tier1 rejects circuit 2
+PASS gooblock_tier1 rejects circuit 3
+PASS gooblock_tier1 missing plate
+PASS manager gooblock_tier2 1xtile.justdirethings.gooblock_tier2@0
+PASS gooblock_tier2 rejects circuit 0
+PASS gooblock_tier2 rejects circuit 2
+PASS gooblock_tier2 rejects circuit 3
+PASS gooblock_tier2 missing plate
+PASS manager gooblock_tier3 1xtile.justdirethings.gooblock_tier3@0
+PASS gooblock_tier3 rejects circuit 0
+PASS gooblock_tier3 rejects circuit 1
+PASS gooblock_tier3 rejects circuit 3
+PASS gooblock_tier3 missing plate
+PASS manager gooblock_tier4 1xtile.justdirethings.gooblock_tier4@0
+PASS gooblock_tier4 rejects circuit 0
+PASS gooblock_tier4 rejects circuit 1
+PASS gooblock_tier4 rejects circuit 2
+PASS gooblock_tier4 missing plate
+PASS manager feed_sugar 4xitem.justdirethings.goo_feed@0
+PASS manager feed_flesh 4xitem.justdirethings.goo_feed@0
+PASS manager feed_wart 4xitem.justdirethings.goo_feed@1
+PASS manager feed_blaze 4xitem.justdirethings.goo_feed@1
+PASS manager feed_chorus 4xitem.justdirethings.goo_feed@2
+PASS manager feed_pearl 4xitem.justdirethings.goo_feed@2
+PASS manager feed_soulsand 4xitem.justdirethings.goo_feed@3
+PASS manager feed_eye 4xitem.justdirethings.goo_feed@3
+PASS manager clickert1 1xtile.justdirethings.clickert1@0
+PASS all 375 grids resolved through GTNH CraftingManager, bad 0
+PASS Baubles runtime inventory
+PASS Baubles transfer used 277
+PASS Baubles transfer cap 323
+PASS flight grant and step height
+PASS flight 100 RF per tick
+PASS flight and step restoration
+PASS independent flight grant retained
+PASS LV flow survival capability
+PASS LV real item placement
+PASS LV real right click leaves three feeds
+PASS LV place iron 0
+PASS LV place iron 1
+PASS LV two clusters after one feed
+PASS LV actual cluster harvest 7
+PASS LV furnace four ferricore
+PASS LV craft simple clicker from furnace
+PASS LV place clicker
+PASS LV automatic refeed
+PASS fluid refill off
+PASS fluid refill 100
+PASS fluid refill 67 remainder and no cross-canister
+PASS simple protected placement refunded
+PASS simple placer consumes one
+PASS simple disabled vanilla pick does not bypass pack restrictions
+PASS simple Waila speed warning
+PASS simple discharged EV tool refused
+PASS simple Waila charge warning
+PASS simple cancelled break leaves pick and block intact
+PASS simple machine harvest 3
+PASS simple breaker skips tile inventory
+PASS simple block sensor signal 15
+PASS simple block sensor cleared
+PASS simple reject partial bucket
+PASS simple protected fluid placement refunded
+PASS simple one source placed
+PASS simple protected fluid collection refunded
+PASS simple one source collected
+PASS simple flowing water makes no source
+PASS simple pulse mode idle
+PASS simple one rising edge drops exactly three
+PASS advanced protected placement refunded
+PASS advanced placement whitelist
+PASS advanced placer consumes one
+PASS advanced disabled vanilla pick does not bypass pack restrictions
+PASS advanced Waila speed warning
+PASS advanced discharged EV tool refused
+PASS advanced Waila charge warning
+PASS advanced cancelled break leaves pick and block intact
+PASS advanced machine harvest 4
+PASS advanced breaker skips tile inventory
+PASS advanced block sensor signal 15
+PASS advanced block sensor cleared
+PASS advanced reject partial bucket
+PASS advanced protected fluid placement refunded
+PASS advanced one source placed
+PASS advanced protected fluid collection refunded
+PASS advanced one source collected
+PASS advanced flowing water makes no source
+PASS advanced pulse mode idle
+PASS advanced one rising edge drops exactly three
+PASS collector waits for pickup delay
+PASS collector partial transfer conserves items
+PASS full inventory leaves item entity intact
+PASS wireless 1000 RF over two blocks nets 980
+PASS adjacent generator output 1000 RF
+PASS advanced swapper links
+PASS advanced swapper needs RF for whole volume
+PASS advanced swapper rolls back all cells if center denied
+PASS three-cell swap spends exactly 150 RF and retains metadata
+PASS accessor default closed
+PASS accessor insert only
+PASS accessor online owner
+PASS offline accessor closed
+PASS holder refuses nonowner
+PASS holder hotbar swap
+PASS holder hotbar restoration
+PASS chain survival mode
+PASS LV wrong plate rejected
+PASS LV actual Circuit_BasicElectronic and Steel plates
+PASS LV SlotCrafting consumes previous goo, two plates and one circuit
+PASS LV chain item placement
+PASS LV feed rejects wrong plate
+PASS LV one plate + four food makes four rations
+PASS LV no wrong activation 1xitem.justdirethings.goo_feed@1
+PASS LV no wrong activation 1xitem.sugar@0
+PASS LV no wrong activation 1xgt.metaitem.01@17305
+PASS LV two right clicks cost one ration
+PASS LV input placement
+PASS LV resource conversion in 2400 ticks plus finish check
+PASS LV actual cluster harvest 3
+PASS LV furnace whole batch 3
+PASS LV reclaim exhausted goo for next tier
+PASS MV wrong plate rejected
+PASS MV actual Circuit_Integrated_Good and Aluminium plates
+PASS MV SlotCrafting consumes previous goo, two plates and one circuit
+PASS MV chain item placement
+PASS MV feed rejects wrong plate
+PASS MV one plate + four food makes four rations
+PASS MV no wrong activation 1xitem.justdirethings.goo_feed@2
+PASS MV no wrong activation 1xitem.netherStalkSeeds@0
+PASS MV no wrong activation 1xgt.metaitem.01@17019
+PASS MV two right clicks cost one ration
+PASS MV input placement
+PASS MV resource conversion in 1200 ticks plus finish check
+PASS MV actual cluster harvest 3
+PASS MV furnace whole batch 3
+PASS MV reclaim exhausted goo for next tier
+PASS HV wrong plate rejected
+PASS HV accepts nano processor only for HV
+PASS HV accepts quantum processor only for EV
+PASS HV actual Circuit_Integrated_Advanced and StainlessSteel plates
+PASS HV SlotCrafting consumes previous goo, two plates and one circuit
+PASS HV chain item placement
+PASS HV feed rejects wrong plate
+PASS HV one plate + four food makes four rations
+PASS HV no wrong activation 1xitem.justdirethings.goo_feed@3
+PASS HV no wrong activation 1xitem.enderPearl@0
+PASS HV no wrong activation 1xgt.metaitem.01@17306
+PASS HV two right clicks cost one ration
+PASS HV input placement
+PASS HV resource conversion in 960 ticks plus finish check
+PASS HV actual cluster harvest 3
+PASS HV reclaim exhausted goo for next tier
+PASS EV wrong plate rejected
+PASS EV accepts nano processor only for HV
+PASS EV accepts quantum processor only for EV
+PASS EV actual Circuit_Nanocomputer and Titanium plates
+PASS EV SlotCrafting consumes previous goo, two plates and one circuit
+PASS EV chain item placement
+PASS EV feed rejects wrong plate
+PASS EV one plate + four food makes four rations
+PASS EV no wrong activation 1xitem.justdirethings.goo_feed@0
+PASS EV no wrong activation 1xtile.hellsand@0
+PASS EV no wrong activation 1xgt.metaitem.01@17028
+PASS EV two right clicks cost one ration
+PASS EV input placement
+PASS EV resource conversion in 480 ticks plus finish check
+PASS EV actual cluster harvest 3
+PASS EV furnace whole batch 3
+PASS EV reclaim exhausted goo for next tier
+PASS real End biome chylex.hee.world.biome.BiomeGenHardcoreEnd
+PASS real overworld to nether crystal swap
+PASS Nether crystal stage 2
+PASS real nether to end crystal swap
+PASS End crystal stage 3
+PASS unloaded partner does not force chunks
+PASS manual wheat planting 0
+PASS supports wheat 0
+PASS soil harvest 0
+PASS manual wheat planting 1
+PASS supports wheat 1
+PASS soil harvest 1
+PASS manual wheat planting 2
+PASS supports wheat 2
+PASS soil harvest 2
+PASS soil save/load wheat 2 got 1
+PASS no duplicate harvest 2
+PASS manual wheat planting 3
+PASS supports wheat 3
+PASS soil harvest 3
+PASS soil save/load wheat 3 got 1
+PASS no duplicate harvest 3
+PASS overworld only first step
+PASS crystal growth 0
+PASS crystal growth 1
+PASS crystal growth 2
+PASS crystal growth 3
+PASS mature crystal
+PASS crystal regrowth
+BENCH idle 1 avg_us=0.445 p95_us=0.400 max_us=11.300
+BENCH idle 16 avg_us=4.379 p95_us=5.100 max_us=19.000
+BENCH idle 64 avg_us=18.600 p95_us=23.700 max_us=43.700
+BENCH six 1 avg_us=0.691 p95_us=0.600 max_us=25.800
+BENCH six 16 avg_us=5.193 p95_us=7.100 max_us=32.300
+BENCH six 64 avg_us=26.295 p95_us=39.500 max_us=208.200
+PASS benchmark all 384 faces running
+PASS blast 0
+PASS vanilla furnace burn time 0 4800
+PASS vanilla furnace NBT 0 restored 4800
+PASS blast 1
+PASS vanilla furnace burn time 1 14400
+PASS vanilla furnace NBT 1 restored 14400
+PASS vanilla furnace burn time 2 43200
+PASS vanilla furnace NBT 2 restored 43200
+PASS blast 3
+PASS vanilla furnace burn time 3 129600
+PASS vanilla furnace NBT 3 restored 129600
+PASS feed IRON
+PASS timing IRON
+PASS convert IRON -> tile.justdirethings.raw_ferricore_ore
+PASS feed GOLD
+PASS timing GOLD
+PASS convert GOLD -> tile.justdirethings.raw_blazegold_ore
+PASS feed DIAMOND
+PASS timing DIAMOND
+PASS convert DIAMOND -> tile.justdirethings.raw_celestigem_ore
+PASS feed TITANIUM
+PASS timing TITANIUM
+PASS convert TITANIUM -> tile.justdirethings.raw_eclipsealloy_ore
+PASS feed COAL
+PASS timing COAL
+PASS convert COAL -> tile.justdirethings.raw_coal_t1_ore
+PASS feed CHARCOAL
+PASS timing CHARCOAL
+PASS convert CHARCOAL -> tile.justdirethings.raw_coal_t1_ore
+PASS feed CHARCOAL
+PASS timing CHARCOAL
+PASS convert CHARCOAL -> tile.justdirethings.raw_coal_t1_ore
+PASS feed FUEL_TWO
+PASS timing FUEL_TWO
+PASS convert FUEL_TWO -> tile.justdirethings.raw_coal_t2_ore
+PASS feed FUEL_THREE
+PASS timing FUEL_THREE
+PASS convert FUEL_THREE -> tile.justdirethings.raw_coal_t3_ore
+PASS feed FUEL_FOUR
+PASS timing FUEL_FOUR
+PASS convert FUEL_FOUR -> tile.justdirethings.raw_coal_t4_ore
+PASS feed AMETHYST
+PASS timing AMETHYST
+PASS convert AMETHYST -> tile.justdirethings.time_crystal_budding_block
+PASS feed RESEED
+PASS timing RESEED
+PASS convert RESEED -> tile.justdirethings.time_crystal_budding_block
+PASS feed STABILIZE
+PASS timing STABILIZE
+PASS convert STABILIZE -> tile.justdirethings.portal_fluid_block
+PASS feed REFINE_TWO
+PASS timing REFINE_TWO
+PASS convert REFINE_TWO -> tile.justdirethings.refined_t2_fluid_block
+PASS feed REFINE_THREE
+PASS timing REFINE_THREE
+PASS convert REFINE_THREE -> tile.justdirethings.refined_t3_fluid_block
+PASS feed REFINE_FOUR
+PASS timing REFINE_FOUR
+PASS convert REFINE_FOUR -> tile.justdirethings.refined_t4_fluid_block
+PASS drop 0
+PASS smelt 0
+PASS drop 1
+PASS smelt 1
+PASS drop 2
+PASS drop 3
+PASS smelt 3
+PASS zero unresolved inputs
+PASS all regular crafts 191 bad 0
+PASS equipment 151 ability + 33 smithing & paxel, bad 0
+PASS reload BREAKER
+PASS reload BREAKER_2
+PASS reload PLACER
+PASS reload PLACER_2
+PASS reload CLICKER
+PASS reload CLICKER_2
+PASS reload SENSOR
+PASS reload SENSOR_2
+PASS reload DROPPER
+PASS reload DROPPER_2
+PASS reload FLUID_PLACE
+PASS reload FLUID_PLACE_2
+PASS reload FLUID_COLLECT
+PASS reload FLUID_COLLECT_2
+PASS reload SWAPPER
+PASS reload SWAPPER_2
+PASS reload GENERATOR
+PASS reload FUEL_GENERATOR
+PASS reload TRANSMITTER
+PASS reload COLLECTOR
+PASS reload ACCESSOR
+PASS reload HOLDER
+PASS reload XP
+PASS reload PARADOX
+PASS reject bad feed 0
+PASS 10 auto feeds 0
+PASS reject bad feed 1
+PASS 10 auto feeds 1
+PASS reject bad feed 2
+PASS 10 auto feeds 2
+PASS reject bad feed 3
+PASS 10 auto feeds 3
+PASS RF simulate and no power
+PASS 250 RF per successful use
+PASS T4 energy 960 left 1943040
+PASS 32-bit fuel reload
+PASS tank full and simulation
+PASS 1 mB -> 4000 RF
+PASS XP round trip 1426
+PASS pair swappers
+PASS swap budding stage 2
+PASS safe snapshot
+PASS paradox reload cost once
+PASS no inventory snapshot
+PASS fuel can storage and remainder
+PASS pocket generation and item charging
+PASS potion can 250 - 25
+PASS vessel simulate and full
+PASS vessel exact drain
+PASS fluid polymorphic_catalyst
+PASS fluid coal_t2
+PASS fluid coal_t3
+PASS fluid coal_t4
+PASS fluid time_crystal
+PASS fluid portal_fluid_catalyst
+PASS reject flowing
+PASS time 2x -> 4x cost and one field
+PASS 4x field adds three goo ticks
+PASS 4x includes one natural goo tick
+PASS 40 elapsed wand ticks
+PASS wand returns half missing time
+PASS wand duration cap stays at 600
+PASS gate opens
+PASS gate restores after 100 ticks
+PASS only one mob release
+PASS portal transit and cooldown x=-280.5
+PASS close linked pair
+PASS reject ability on unequipped copy
+PASS active shield cost 5000
+PASS cooldown prevents paying twice
+PASS EV shield cooldown
+PASS shield blocks damage
+PASS death protection 450000 RF
+PASS selective debuff removal
+PASS EV paxel 10 supported abilities 7x7
+PASS paid ore scan marker
+PASS 7 to 3 hammer wrap
+PASS discharged tool cannot scan
+PASS Backhand offhand remains and four armor pieces stored
+PASS Backhand four pieces restored
+PASS no early lava repair at tick 79
+PASS lava to obsidian, 80 tick repair
+PASS GTNH extended ore metadata
+PASS GT ore classified and harvestable pickaxe 2
+PASS manual GT ore harvest
+PASS six faces at 100% exhaustion 6
+PASS linked GT same ore mined
+PASS adjacent GT different material retained
+PASS protected GT neighbor retained
+PASS open machine window
+PASS client redstone click to server
+PASS open settings
+PASS bind first ability from client
+PASS mirrored armor slots after Backhand
+NEI goo dev.jdtgtnh.client.NEIJustDireThingsConfig$Goo count 38
+PASS NEI goo 38 recipes
+PASS NEI iron usage four tiers
+PASS NEI EV output exact titanium meta
+NEI liquid dev.jdtgtnh.client.NEIJustDireThingsConfig$Liquid count 6
+PASS NEI liquid 6 recipes
+NEI mining dev.jdtgtnh.client.NEIJustDireThingsConfig$Mining count 8
+PASS NEI mining 8 recipes
+NEI feeding dev.jdtgtnh.client.NEIJustDireThingsConfig$Feeding count 4
+PASS NEI feeding 4 recipes
+PASS original JDT registry 68 blocks / 186 items / 199 unique names; missing []
+PASS client item names; untranslated []
+PASS inventory icon lookup; custom renderers 16, missing []
+PASS layout BREAKER 41
+PASS layout BREAKER_2 66
+PASS layout PLACER 41
+PASS layout PLACER_2 66
+PASS layout CLICKER 43
+PASS layout CLICKER_2 68
+PASS layout SENSOR 44
+PASS layout SENSOR_2 66
+PASS layout DROPPER 42
+PASS layout DROPPER_2 75
+PASS layout FLUID_PLACE 41
+PASS layout FLUID_PLACE_2 66
+PASS layout FLUID_COLLECT 41
+PASS layout FLUID_COLLECT_2 66
+PASS layout SWAPPER 41
+PASS layout SWAPPER_2 66
+PASS layout GENERATOR 40
+PASS layout FUEL_GENERATOR 41
+PASS layout TRANSMITTER 53
+PASS layout COLLECTOR 63
+PASS layout ACCESSOR 37
+PASS layout HOLDER 78
+PASS layout XP 59
+PASS layout PARADOX 58
+PASS all machine layouts
+PASS fluid mask 0
+PASS fluid mask 1
+PASS fluid mask 2
+PASS fluid mask 3
+PASS fluid mask 4
+PASS fluid mask 5
+PASS fluid mask 6
+PASS fluid mask 7
+PASS fluid mask 8
+PASS potion mask 0
+PASS potion mask 1
+PASS potion mask 2
+PASS potion mask 3
+PASS potion mask 4
+PASS original generator animation
+PASS no binding conflict jdt.key.settings
+PASS no binding conflict jdt.key.use
+PASS no binding conflict jdt.key.armor
+PASS equipment tooltip [蚀空合金镐, 采掘等级: 06-阿迪特, 长按 [G] 打开指南, , 攻击伤害 +7, 0 / 500000 RF, 按 K 打开设置, 按住 Shift 查看能力]
+PASS goo stage tooltip 0
+PASS goo stage tooltip 1
+PASS goo stage tooltip 2
+PASS goo stage tooltip 3
+PASS open portable 0
+PASS quick move, held slot locked 0
+PASS cannot quick-move open canister 0
+PASS window fuel canister
+PASS open portable 1
+PASS quick move, held slot locked 1
+PASS cannot quick-move open canister 1
+PASS window potion canister
+PASS one healing potion consumed and exactly one glass bottle returned
+PASS open portable 2
+PASS quick move, held slot locked 2
+PASS cannot quick-move open canister 2
+PASS window pocket generator
+PASS open portable 3
+PASS quick move, held slot locked 3
+PASS EV bow canister in NBT
+PASS EV bow 25 + 25 + 50 mB
+PASS GuideNH local pages 167
+PASS GuideNH compiled 167
+PASS GuideNH screen opens
+PASS Guide first page justdirethings:index.md
+PASS guide navigate justdirethings:goo_tier4.md
+NEI link NeiLinkTarget[action=recipes, itemId=justdirethings:gooblock_tier4, handlerId=null] true
+PASS guide to NEI codechicken.nei.recipe.GuiCraftingRecipe
+PASS server player travel to -1
+Client DIM -1 acknowledged after 70 server ticks
+PASS dimension acknowledged client -1 server -1 expected -1
+PASS after DIM -1 player registries 1 entities 1
+PASS after DIM -1 items and XP conserved
+PASS server player travel to 1
+Client DIM 1 acknowledged after 70 server ticks
+PASS dimension acknowledged client 1 server 1 expected 1
+PASS after DIM 1 player registries 1 entities 1
+PASS after DIM 1 items and XP conserved
+PASS server player travel to 0
+Client DIM 0 acknowledged after 70 server ticks
+PASS dimension acknowledged client 0 server 0 expected 0
+PASS after DIM 0 player registries 1 entities 1
+PASS after DIM 0 items and XP conserved
+PASS saved T1 partial iron conversion
+PASS saved T2 partial iron conversion
+PASS saved T3 partial iron conversion
+PASS saved T4 partial iron conversion
+PASS saved paired swappers
+PASS GT saved field on active electric furnace
+FINISHED passed=539 failed=0
+
+[Second process]
+Registry 134 + 70 recipes 375 unresolved []
+PASS T1 restored partial job 2252
+PASS T1 restored timing
+PASS T1 restored job completed
+PASS T2 restored partial job 2104
+PASS T2 restored timing
+PASS T2 restored job completed
+PASS T3 restored partial job 1660
+PASS T3 restored timing
+PASS T3 restored job completed
+PASS T4 restored partial job 920
+PASS T4 restored timing
+PASS T4 restored job completed
+PASS reloaded clicker kind, RF and owner
+PASS reloaded clicker supply and ghost filter
+PASS reloaded control, interval, radius and offset
+PASS reloaded holder
+PASS reloaded T4 soil inventory
+PASS reloaded paired swappers
+PASS reloaded fluid tank
+PASS reloaded player inventory
+PASS GT reloaded exactly one 2x field and furnace
+PASS GT after reload 2 progress per one 4 EU payment, 87 to 89
+PASS GT identical replacement cannot inherit an active bonus
+FINISHED passed=23 failed=0

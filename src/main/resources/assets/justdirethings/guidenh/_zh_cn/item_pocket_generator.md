@@ -1,0 +1,14 @@
+---
+navigation:
+  title: "便携发电器"
+  icon: "justdirethings:pocket_generator"
+  position: 2
+  parent: items.md
+item_id: "justdirethings:pocket_generator"
+---
+
+# 便携发电器
+
+右击打开燃料槽，潜行右击暂停或恢复。随身携带就能给 RF 装备和兼容的饰品充电。储能上限为 1000000 RF。
+
+<NeiRecipeLink id="justdirethings:pocket_generator">在 NEI 中查看配方</NeiRecipeLink>

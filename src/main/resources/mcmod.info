@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "justdirethings",
+    "name": "Just Dire Things • GTNH",
+    "description": "An unofficial 1.7.10 port for GT New Horizons. Feed four tiers of goo from LV to EV, transform adjacent blocks and automate production.",
+    "version": "${version}",
+    "mcversion": "1.7.10",
+    "url": "https://github.com/Yiaex/JustDireThings-GTNH",
+    "license": "GPL-3.0-only",
+    "authorList": ["Yiaex", "JDT GTNH port contributors"],
+    "credits": "Based on Just Dire Things by Direwolf20-MC (MIT), revision 596d780. Independent GPL-3.0-only port. GT time acceleration informed by NH-Utilities.",
+    "screenshots": [],
+    "dependencies": [],
+    "useDependencyInformation": false
+  }
+]
