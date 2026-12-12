@@ -9,6 +9,12 @@ item_id: "justdirethings:eclipsealloy_ingot"
 
 # 蚀空合金锭
 
-蚀空合金锭由粗蚀空合金烧炼而来，它的耐久度和强度无可比拟。这种粗矿又是挖掘[粗蚀空合金矿簇](res_eclipsealloy_raw.md)的产品。最终产出的铸锭是最为强大、最为耐用的物品的原材料和最佳材料。
+<ItemImage id="justdirethings:gooblock_tier4" scale="1" /> [暗影脉凝胶](goo_tier4.md) ＋ <ItemImage id="gregtech:gt.blockmetal7:9" scale="1" /> → <ItemImage id="justdirethings:raw_eclipsealloy_ore" scale="1" /> → <ItemImage id="justdirethings:raw_eclipsealloy" scale="1" />  →  <ItemImage id="justdirethings:eclipsealloy_ingot" scale="1" />
 
-<NeiRecipeLink id="justdirethings:eclipsealloy_ingot">在 NEI 中查看配方</NeiRecipeLink>
+在活跃的凝胶旁放一块钛块。等 24 秒，用合适的镐挖下矿簇。普通采收得到 3～4 份粗蚀空合金，放进熔炉烧成锭。
+
+<ItemImage id="justdirethings:raw_eclipsealloy_ore" scale="1" /> [粗蚀空合金矿簇](res_eclipsealloy_raw.md)  ·  <ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [工具](tools.md)  ·  <NeiRecipeLink id="justdirethings:eclipsealloy_ingot">查看 NEI</NeiRecipeLink>
+
+---
+
+<ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [资源](resources.md)  ·  [返回首页](index.md)

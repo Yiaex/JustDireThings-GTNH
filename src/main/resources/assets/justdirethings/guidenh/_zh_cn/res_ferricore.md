@@ -9,6 +9,12 @@ item_id: "justdirethings:ferricore_ingot"
 
 # 核源铁锭
 
-核源铁锭由粗核源铁烧炼而来，粗矿又是由[粗核源铁矿簇](res_ferricore_raw.md)掉落而来。这些铸锭的耐用性和强度均得到了提升，可以看做普通铁的上位替代品。
+<ItemImage id="justdirethings:gooblock_tier1" scale="1" /> [原初浆凝胶](goo_tier1.md) ＋ <ItemImage id="minecraft:iron_block" scale="1" /> → <ItemImage id="justdirethings:raw_ferricore_ore" scale="1" /> → <ItemImage id="justdirethings:raw_ferricore" scale="1" />  →  <ItemImage id="justdirethings:ferricore_ingot" scale="1" />
 
-<NeiRecipeLink id="justdirethings:ferricore_ingot">在 NEI 中查看配方</NeiRecipeLink>
+在活跃的凝胶旁放一块铁块。等 120 秒，用合适的镐挖下矿簇。普通采收得到 3～4 份粗核源铁，放进熔炉烧成锭。
+
+<ItemImage id="justdirethings:raw_ferricore_ore" scale="1" /> [粗核源铁矿簇](res_ferricore_raw.md)  ·  <ItemImage id="justdirethings:clickert1" scale="1" /> [初级点击器](mach_clickert1.md)  ·  <NeiRecipeLink id="justdirethings:ferricore_ingot">查看 NEI</NeiRecipeLink>
+
+---
+
+<ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [资源](resources.md)  ·  [返回首页](index.md)

@@ -9,8 +9,14 @@ item_id: "justdirethings:energytransmitter"
 
 # Energy Transmitter
 
+<ItemImage id="justdirethings:energytransmitter" scale="2" />  ·  <NeiRecipeLink id="justdirethings:energytransmitter">Show recipes in NEI</NeiRecipeLink>
+
 Connect an RF source and adjust the area. The transmitter charges nearby machines and equipment. Use the player button to restrict wireless charging to the owner.
 
-[Simple Machines](mach_simple_controls.md)
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Simple Machines](mach_simple_controls.md)
 
-<NeiRecipeLink id="justdirethings:energytransmitter">Recipes in NEI</NeiRecipeLink>
+<RecipeFor id="justdirethings:energytransmitter" fallbackText="Check this item in NEI." />
+
+---
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Machines](machines.md)  ·  [Home](index.md)

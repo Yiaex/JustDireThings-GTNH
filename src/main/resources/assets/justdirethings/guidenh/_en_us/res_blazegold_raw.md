@@ -9,8 +9,12 @@ item_id: "justdirethings:raw_blazegold_ore"
 
 # Raw Blazegold Block
 
-A Gold Block transformed by Blazebloom Goo becomes a Raw Blazegold Block. Mining this block yields Raw Blazegold items, which are smelted into [Blazegold Ingots](res_blazegold.md).
+<ItemImage id="justdirethings:gooblock_tier2" scale="1" /> [Blazebloom Goo](goo_tier2.md) ＋ <ItemImage id="minecraft:gold_block" scale="1" /> → <ItemImage id="justdirethings:raw_blazegold_ore" scale="1" /> → <ItemImage id="justdirethings:raw_blazegold" scale="1" />  →  <ItemImage id="justdirethings:blazegold_ingot" scale="1" />
 
-Raw Blazegold drops when you break the Raw Blazegold Block
+Place a gold block against the active goo, wait 60 seconds and mine the cluster. Smelt the 3–4 raw drops in a furnace.
 
-<NeiRecipeLink id="justdirethings:raw_blazegold_ore">Recipes in NEI</NeiRecipeLink>
+<ItemImage id="justdirethings:blazegold_ingot" scale="1" /> [Blazegold Ingot](res_blazegold.md)  ·  <ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [Tools](tools.md)  ·  <NeiRecipeLink id="justdirethings:raw_blazegold_ore">Open NEI</NeiRecipeLink>
+
+---
+
+<ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [Resources](resources.md)  ·  [Home](index.md)

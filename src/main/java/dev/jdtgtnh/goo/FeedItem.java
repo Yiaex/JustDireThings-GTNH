@@ -42,7 +42,7 @@ public final class FeedItem extends Item {
     @Override @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister registry) {
         icons = new IIcon[4];
-        for (int i = 0; i < 4; i++) icons[i] = registry.registerIcon(Content.path("gooblock_tier" + (i + 1)));
+        for (int i = 0; i < 4; i++) icons[i] = dev.jdtgtnh.client.FeedSprite.register(registry, i);
     }
 
     @Override @SideOnly(Side.CLIENT)
@@ -59,7 +59,7 @@ public final class FeedItem extends Item {
         if (n >= 0 && n < 4) {
             String goo = new ItemStack(Content.goo[n]).getDisplayName();
             lines.add(StatCollector.translateToLocalFormatted("jdt.feed.help", goo));
-            lines.add(StatCollector.translateToLocal("jdt.feed.batch"));
+            lines.add("§7" + StatCollector.translateToLocal("jdt.feed.recipe." + (n + 1)));
         }
     }
 }

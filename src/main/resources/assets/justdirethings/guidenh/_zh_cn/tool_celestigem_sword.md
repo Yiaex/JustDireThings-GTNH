@@ -9,12 +9,18 @@ item_id: "justdirethings:celestigem_sword"
 
 # 苍穹晶剑
 
-储能上限为 10000 RF。首次使用前请先充电。 [能量传输器](mach_energytransmitter.md)
+<ItemImage id="justdirethings:celestigem_sword" scale="2" />  ·  <NeiRecipeLink id="justdirethings:celestigem_sword">在 NEI 中查看配方</NeiRecipeLink>
+
+储能上限为 10,000 RF。首次使用前请先充电。 <ItemImage id="justdirethings:energytransmitter" scale="1" /> [能量传输器](mach_energytransmitter.md)
 
 ## 可用升级
 
-[烧灼清创](upgrade_cauterizewounds.md) · [掉落物传送](upgrade_dropteleport.md) · [生物扫描](upgrade_mobscanner.md) · [烟熏](upgrade_smoker.md)
+<ItemImage id="justdirethings:upgrade_cauterizewounds" scale="1" /> [烧灼清创](upgrade_cauterizewounds.md)  ·  <ItemImage id="justdirethings:upgrade_dropteleport" scale="1" /> [掉落物传送](upgrade_dropteleport.md)  ·  <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [生物扫描](upgrade_mobscanner.md)
 
-[升级基础概念](upgrade_basics.md)
+<ItemImage id="justdirethings:upgrade_smoker" scale="1" /> [烟熏](upgrade_smoker.md)
 
-<NeiRecipeLink id="justdirethings:celestigem_sword">在 NEI 中查看配方</NeiRecipeLink>
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [升级基础概念](upgrade_basics.md)
+
+---
+
+<ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [工具](tools.md)  ·  [返回首页](index.md)

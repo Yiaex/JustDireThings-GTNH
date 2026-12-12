@@ -9,12 +9,16 @@ item_id: "justdirethings:ferricore_pickaxe"
 
 # Ferricore Pickaxe
 
+<ItemImage id="justdirethings:ferricore_pickaxe" scale="2" />  ·  <NeiRecipeLink id="justdirethings:ferricore_pickaxe">Show recipes in NEI</NeiRecipeLink>
+
 Repair with Ferricore on an anvil.
 
 ## Compatible upgrades
 
-[Ore Miner](upgrade_oreminer.md) · [Ore Scanner](upgrade_orescanner.md)
+<ItemImage id="justdirethings:upgrade_oreminer" scale="1" /> [Ore Miner](upgrade_oreminer.md)  ·  <ItemImage id="justdirethings:upgrade_orescanner" scale="1" /> [Ore Scanner](upgrade_orescanner.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
 
-<NeiRecipeLink id="justdirethings:ferricore_pickaxe">Recipes in NEI</NeiRecipeLink>
+---
+
+<ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [Tools](tools.md)  ·  [Home](index.md)

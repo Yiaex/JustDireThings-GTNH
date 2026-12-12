@@ -3,23 +3,17 @@ package dev.jdtgtnh.time;
 import java.util.UUID;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import dev.jdtgtnh.Content;
+import dev.jdtgtnh.JdtSounds;
 import dev.jdtgtnh.JustDireThings;
 import dev.jdtgtnh.energy.Chargeable;
-import dev.jdtgtnh.goo.GooTile;
-import dev.jdtgtnh.goo.SoilBlock;
 import dev.jdtgtnh.item.Vessel;
-import dev.jdtgtnh.machine.MachineTile;
-import dev.jdtgtnh.machine.MachineKind;
 import dev.jdtgtnh.world.WorldAccess;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockCrops;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -36,21 +30,21 @@ public final class TimeWand extends Vessel implements Chargeable {
     @Override public int capacity(){return 100000;}
 
     public static boolean valid(Block b,TileEntity t) {
-        if (GtTime.isGT(t)) return GtTime.target(t) != null;
-        if (t instanceof GooTile || t!=null && t.getClass()==TileEntityFurnace.class) return true;
-        if (t instanceof MachineTile) {
-            MachineKind k=((MachineTile)t).kind;
-            return !k.swapper() && k!=MachineKind.PARADOX && k!=MachineKind.HOLDER && k!=MachineKind.ACCESSOR
-                && k!=MachineKind.TRANSMITTER && k!=MachineKind.XP && !k.sensor();
-        }
-        if (t!=null && !(t instanceof SoilBlock.Storage)) return false;
-        return b instanceof Crystals.Budding || b instanceof SoilBlock || b instanceof BlockCrops
-            || b==Blocks.cactus || b==Blocks.reeds || b==Blocks.nether_wart || b==Blocks.sapling || b==Blocks.cocoa
-            || b==Blocks.pumpkin_stem || b==Blocks.melon_stem;
+        return WandTargets.mode(b,t) != WandTargets.Mode.NONE;
+    }
+
+    @Override protected boolean take(ItemStack s, EntityPlayer p, World w, int x, int y, int z) {
+        if (!super.take(s,p,w,x,y,z)) return false;
+        JdtSounds.play(w,x,y,z,JdtSounds.FILL,1F);
+        return true;
     }
 
     @Override public boolean onItemUseFirst(ItemStack stack,EntityPlayer p,World w,int x,int y,int z,int side,float a,float b,float c) {
-        if (p.isSneaking()) return super.onItemUseFirst(stack,p,w,x,y,z,side,a,b,c);
+        if (p.isSneaking()) {
+            boolean filled = super.onItemUseFirst(stack,p,w,x,y,z,side,a,b,c);
+            if (filled) JdtSounds.play(w,x,y,z,JdtSounds.FILL,1F);
+            return filled;
+        }
         if (w.isRemote || p instanceof FakePlayer || !WorldAccess.loaded(w,x,y,z)) return false;
         Block block=w.getBlock(x,y,z);
         if (block.getMaterial().isLiquid() || !w.canMineBlock(p,x,y,z) || !p.canPlayerEdit(x,y,z,side,stack)) return false;
@@ -61,13 +55,14 @@ public final class TimeWand extends Vessel implements Chargeable {
         for (Object o:w.getEntitiesWithinAABB(Acceleration.class,AxisAlignedBB.getBoundingBox(x,y,z,x+1,y+1,z+1))) {
             Acceleration existing=(Acceleration)o;
             if (existing.isDead) continue;
-            if (existing.target!=block || !existing.matches(tile)) { existing.setDead(); continue; }
+            if (!WandTargets.sameBlock(existing.target,block,existing.bound,tile) || !existing.matches(tile)) { existing.setDead(); continue; }
             if (field==null) field=existing;
             else existing.setDead();
         }
         int rate=field==null?2:field.rate()*2;
         if (rate>256) { message(p,"time_max"); return true; }
         if (!p.capabilities.isCreativeMode && (getEnergyStored(stack)<rate*100 || amount(stack)<rate/2)) {
+            JdtSounds.play(w,x,y,z,JdtSounds.WAND,0.5F);
             message(p,"time_need",rate*100,rate/2);
             return true;
         }
@@ -93,12 +88,13 @@ public final class TimeWand extends Vessel implements Chargeable {
             extractEnergy(stack,rate*100,false);
             drain(stack,rate/2,true);
         }
-        w.playSoundEffect(x+0.5,y+0.5,z+0.5,"note.pling",0.6F,0.6F+Integer.numberOfTrailingZeros(rate)*0.15F);
+        JdtSounds.play(w,x,y,z,JdtSounds.WAND,JdtSounds.pitch(rate));
         return true;
     }
 
     public static final class Acceleration extends Entity {
         private Block target;
+        private boolean updating;
         private int total=600,left=600;
         private TileEntity bound;
         private Object machine;
@@ -132,36 +128,64 @@ public final class TimeWand extends Vessel implements Chargeable {
         @Override public void onUpdate() {
             if (worldObj.isRemote) {
                 if (remaining()>0) dataWatcher.updateObject(18,remaining()-1);
-                if ((ticksExisted%4)==0) worldObj.spawnParticle("enchantmenttable",posX,posY+0.45,posZ,rand.nextDouble()-0.5,0.15,rand.nextDouble()-0.5);
                 return;
             }
             int x=MathHelper.floor_double(posX),y=MathHelper.floor_double(posY),z=MathHelper.floor_double(posZ);
             if (!WorldAccess.loaded(worldObj,x,y,z)) return;
-            TileEntity t=worldObj.getTileEntity(x,y,z);
-            if (left<=0 || target==null || worldObj.getBlock(x,y,z)!=target || !valid(target,t) || !matches(t)) {
-                setDead();
-                return;
-            }
-            bound=t;
-            if (GtTime.isGT(t)) {
-                // Never route a GT block through the extra tile tick path, even if the device is idle.
-                GtTime.offer(t,rate());
-            } else {
-                // The world supplies one tick. Limit expensive bursts in batches of four.
-                int n=rate()-1;
-                long start=System.nanoTime();
-                for (int i=0;i<n;i++) {
-                    if (i!=0 && i%4==0 && System.nanoTime()-start>=1_000_000L) break;
-                    if (worldObj.getBlock(x,y,z)!=target || worldObj.getTileEntity(x,y,z)!=t || t!=null && t.isInvalid()) {
-                        setDead();
-                        return;
-                    }
-                    if (t!=null && t.canUpdate()) t.updateEntity();
-                    else if (rand.nextInt(1365)==0) target.updateTick(worldObj,x,y,z,rand);
+            if (updating) return;
+            try {
+                updating=true;
+                TileEntity t=worldObj.getTileEntity(x,y,z);
+                Block now=worldObj.getBlock(x,y,z);
+                if (left<=0 || target==null || !WandTargets.sameBlock(target,now,bound,t) || !matches(t)) {
+                    setDead();
+                    return;
                 }
+                bound=t;
+                target=now;
+                WandTargets.Mode mode=WandTargets.mode(now,t);
+                if (mode==WandTargets.Mode.NONE) { setDead(); return; }
+                if (mode==WandTargets.Mode.GT) {
+                    GtTime.offer(t,rate());
+                } else if (!tickExtra(mode,t,x,y,z)) {
+                    setDead();
+                    return;
+                }
+            } catch (RuntimeException | LinkageError incompatibleTile) {
+                // A problematic third-party ticker cannot keep throwing on every world tick.
+                setDead();
+                JustDireThings.log.warn("[JDT] Stopped time acceleration for {} at {}, {}, {}",
+                    Block.blockRegistry.getNameForObject(target),x,y,z,incompatibleTile);
+                return;
+            } finally {
+                updating=false;
             }
             if (--left<=0) setDead();
             else if (left%20==0) dataWatcher.updateObject(18,left);
+        }
+        private boolean tickExtra(WandTargets.Mode mode,TileEntity tile,int x,int y,int z) {
+            // The world provides the first tick. JDT uses a 1/1365 probability per extra
+            // random tick. A 1 ms wall-time budget limits expensive third-party tickers.
+            long start=System.nanoTime();
+            int extra=rate()-1;
+            for (int i=0; i<extra; ++i) {
+                if (mode==WandTargets.Mode.RANDOM) {
+                    if (rand.nextInt(1365)!=0) continue;
+                    target.updateTick(worldObj,x,y,z,worldObj.rand);
+                } else {
+                    if (!WandTargets.ticks(tile)) return false;
+                    tile.updateEntity();
+                }
+                if (isDead || !WorldAccess.loaded(worldObj,x,y,z) || tile!=null && tile.isInvalid()
+                    || worldObj.getTileEntity(x,y,z)!=tile) return false;
+                Block now=worldObj.getBlock(x,y,z);
+                if (now!=target) {
+                    if (!WandTargets.sameBlock(target,now,bound,tile) || WandTargets.mode(now,tile)!=mode) return false;
+                    target=now;
+                }
+                if (System.nanoTime()-start>=1_000_000L) break;
+            }
+            return true;
         }
         @Override protected void readEntityFromNBT(NBTTagCompound n) {
             bound=null;

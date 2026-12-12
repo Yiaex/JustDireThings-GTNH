@@ -106,10 +106,12 @@ public final class NEIJustDireThingsConfig implements IConfigureNEI {
         }
         private void center(String s,int y) {
             FontRenderer f=Minecraft.getMinecraft().fontRendererObj;
-            if(f.getStringWidth(s)>162) {
+            // GTNH NEI reserves the bottom-right corner for recipe bookmarks.
+            int width=y>40?138:162;
+            if(f.getStringWidth(s)>width) {
                 GL11.glPushMatrix();
                 GL11.glTranslatef(83,y,0);
-                float scale=162F/f.getStringWidth(s);
+                float scale=(float)width/f.getStringWidth(s);
                 GL11.glScalef(scale,scale,1);
                 f.drawString(s,-f.getStringWidth(s)/2,0,0x404040);
                 GL11.glPopMatrix();

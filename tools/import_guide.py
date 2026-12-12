@@ -8,8 +8,9 @@ import json
 from pathlib import Path
 import re
 
+from guide_layout import Book, group_links
+
 PREFIX = "justdirethings:"
-STAGES = ("LV", "MV", "HV", "EV")
 SPEED = (1, 2, 5, 10)
 SECONDS = (120, 60, 48, 24)
 BURN = (4800, 14400, 43200, 129600)
@@ -26,33 +27,12 @@ STAGE_DATA = (
 
 # Controls, pricing, scope and unlocks specific to 1.7.10.
 TEXT = {
-    "index": (
-        "Craft LV goo with two steel plates and a basic circuit. Mix another plate with four sugar to make four feeds. Place the goo, feed it once and put an iron block beside it. After 120 seconds, mine the cluster with a Tinkers' steel pickaxe and smelt the raw Ferricore.\n\n[All four stages](goo_basics.md) · [Automatic feeding](mach_clickert1.md) · [Equipment](upgrade_basics.md) · [Time crystals](res_time_crystal.md)\n\nPress R on an item in NEI for recipes or U for uses. This edition uses RF for energy. GT machines can supply RF through the pack's own power system.",
-        "用两块钢板和一个 LV 电路做出原初浆凝胶。再拿一块钢板和四份糖合成四份饲料。放下凝胶，右击投喂一次，旁边放铁块。等 120 秒后用匠魂钢镐采收矿簇，熔炼粗核源铁。\n\n[四阶材料](goo_basics.md) · [自动投喂](mach_clickert1.md) · [装备设置](upgrade_basics.md) · [时间水晶](res_time_crystal.md)\n\n在 NEI 里悬停物品，按 R 看配方，按 U 看用途。设备与装备使用 RF，可接入整合包原有的 GT 供电线路。"),
-    "goo_basics": (
-        "Each face works independently. A higher tier also runs lower-tier recipes. Each finished conversion has a 10% chance to exhaust the goo by default. Jobs already running finish normally. Right-click dormant goo with matching feed. Active goo never spends another feed.",
-        "六个面可以各自转化，高阶凝胶兼容低阶配方。每完成一次转化，默认有 10% 概率枯竭。已经开始的转化会继续完成。用同级饲料右击枯竭凝胶即可恢复。活跃时重复投喂不会扣料。"),
-    "equipment": (
-        "Place gear on the left and the upgrade on the right in one crafting row. For a tier upgrade put the template, gear and addition in that order. Existing upgrades stay installed.\n\nUse the equipment settings key (K by default). Hold Shift to select armor. Click an ability to toggle it. Right-click to bind. The default activation keys are M for the held item and N for armor. Change conflicts in Controls.",
-        "在合成栏同一行左放装备，右放升级组件。升阶时从左到右放模板、装备和材料，保留已装的升级。\n\n按装备设置键（默认 K），按住 Shift 再按可选盔甲。左击能力开关，右击绑定。默认用 M 激活手持能力，用 N 激活盔甲能力。若与其他模组冲突，可在控制设置里改键。"),
     "soil": (
         "Use an enabled hoe on dirt, grass or farmland with air above it. Keep water within four blocks. Each tier gives ordinary crops extra growth ticks. MV and above harvest and replant mature vanilla crops if a seed is available. HV and EV store drops in nine slots. Sneak and right-click with an empty hand to collect them.",
         "开启锄头功能，对上方为空气的泥土、草方块或耕地右击。四格内放水保持湿润。各阶土壤都会额外促生普通作物。MV 起，成熟且有种子时自动收获并补种。HV 和 EV 还会把收成存入九格库存，空手潜行右击取出。"),
     "bow": (
         "Sneak and right-click to open the settings. Fit potion canisters into the slots on the right. With Potion Arrow active, a shot uses 25 mB. Splash adds 25 mB and Lingering adds 50 mB.",
         "潜行右击打开设置，将药水罐放在右侧槽位。启用药箭后每箭消耗 25 mB，喷溅追加 25 mB，滞留再追加 50 mB。"),
-    "mach_basics": (
-        "Right-click a machine to configure it. Rotate its working face with a Ferricore wrench. Point a simple clicker at dormant goo, insert its tier of feed and leave it on right-click block mode. No power is required for this setup.",
-        "右击机器打开设置，用核源铁扳手调整工作面。把初级点击器对准枯竭凝胶，放入对应阶段的饲料，选择右击方块。这个组合无需供电。"),
-    "mach_simple_controls": (
-        "The redstone button cycles ignore, high, low and pulse. Left-click the tick value to increase the interval and right-click to reduce it. Shift changes the interval by 20 ticks. The arrow selects a working face.",
-        "红石按钮循环切换忽略、高电平、低电平、脉冲。左击间隔数字可增加间隔，右击可减少，按住 Shift 每次调整 20 刻。方向按钮切换工作面。"),
-    "mach_advanced_controls": (
-        "Set the radius on X, Y and Z, then move the center with offsets. Use the area button to preview the range. Click a filter slot with an item to set a sample without spending it. Right-click to clear. The list button switches between allow and deny.",
-        "分别设置 X、Y、Z 半径，再用偏移量移动中心。点击范围按钮预览区域。拿起物品点击过滤格即可设置样品，不会消耗物品。右击清除。列表按钮切换允许和拒绝模式。"),
-    "mach_clickert1": (
-        "Face the goo and choose right-click block mode. Insert matching feed. The clicker uses one feed only when it succeeds in reviving dormant goo. An interval of 20 ticks checks once a second.",
-        "正面对准凝胶，选择右击方块，放入同级饲料。只有成功激活时才会消耗一份。把间隔设为 20 刻，每秒就会检查一次。"),
     "mach_clickert2": (
         "Supply RF, choose a target type and set the area. For several goo blocks, choose right-click block mode. Use the filter row to restrict the targets and keep a matching feed in the center slot.",
         "接通 RF，选择目标类型并调整范围。为多块凝胶补料时，选择右击方块，把饲料放在中间槽位，用过滤栏限制目标。"),
@@ -77,9 +57,6 @@ TEXT = {
     "paradox": (
         "Capture an area, then start restoration from the original machine. Each successful restoration uses 250,000 RF and 50 mB of time fluid. A target must still be empty and inside the current area. Only selected simple blocks and common mobs are eligible. Inventory contents, machine NBT and named creatures are excluded.\n\nAt 100% instability the machine pauses for 1,200 ticks to cool down.",
         "先保存范围内的快照，再由原位置的机器启动恢复。每次成功恢复消耗 250000 RF 和 50 mB 时间流体。目标必须仍为空位，且在当前范围内。只支持选定的普通方块和常见生物，排除库存、机器数据及命名生物。\n\n不稳定度达到 100% 时机器停机冷却 1200 刻。"),
-    "item_time_wand": (
-        "Charge the wand with RF and time fluid. Right-click to double speed from 2× to 256×. The initial duration is 30 seconds. The first step costs 200 RF and 1 mB. The next costs another 400 RF and 2 mB. Also works on goo, vanilla furnaces, crops and selected JDT machines.\n\nFor GT, aim at an active processing machine or controller. At 8× one normal paid tick grants up to seven extra ticks of work. GT handles output, power checks and recovery. A real power shortage still stops work. A single recipe uses less total EU. Acceleration expires even if the machine stops. Cables, hatches and external storage networks are excluded.",
-        "充入 RF 和时间流体，右击逐次翻倍，从 2 倍到 256 倍。初始持续 30 秒。第一步消耗 200 RF 和 1 mB，下一步追加 400 RF 和 2 mB。也可用于凝胶、普通熔炉、作物和部分 JDT 机器。\n\n对准运行中的 GT 加工机器或控制器。8 倍时，成功运行一刻后最多增加 7 刻进度，仍由 GT 扣电、结算和处理故障。每份配方总耗电会下降。实际供电不足仍会停机，停机期间手杖倒计时继续。导线、仓室和外部存储网络不参与加速。"),
     "item_portal_gun": (
         "Right-click to fire the two ends in turn. Each shot costs 1,000 RF. Sneak and right-click to close both endpoints.",
         "右击交替放置两端，每次发射消耗 1000 RF。潜行右击同时关闭两端。"),
@@ -92,9 +69,6 @@ TEXT = {
     "item_machine_settings_copier": (
         "Sneak and right-click to copy settings. Right-click a machine of the same type to apply them. Ownership, contents and energy are never copied. Player accessor settings cannot be pasted.",
         "潜行右击复制设置，右击同种机器粘贴。物主、库存和电量保持原样。玩家访问器禁止粘贴。"),
-    "res_time_crystal": (
-        "Use EV goo on budding amethyst. Let the new block absorb energy first in the Overworld, then in the Nether and finally in the End. Move it with [swappers](mach_blockswappert1.md). Mining destroys it, even with Silk Touch.\n\nWait for four stages of bud growth before harvesting the crystal. Each growth has a 5% chance to restart the dimension cycle. A time crystal block can also become a new budding block with EV goo.",
-        "用 EV 凝胶转化紫水晶母岩。让时间水晶母岩依次在主世界、下界和末地吸收能量。等母岩变色后用[替换器](mach_blockswappert1.md)搬运，精准采集也无法完整挖下母岩。\n\n晶芽分四个生长阶段，完全成熟后才掉落水晶。每次成功生长有 5% 概率需要重新走一遍维度循环。时间水晶块还可以用 EV 凝胶转为新母岩。"),
 }
 
 TEXT.update({
@@ -144,8 +118,7 @@ HINTS = {"blazejet_wand": "blazejet", "voidshift_wand": "voidshift", "eclipsegat
 MACHINES = {"blockswapper": "swap", "blockbreaker": "breaker", "blockplacer": "placer",
             "sensor": "sensor", "dropper": "dropper", "fluidplacer": "fluidplacer",
             "fluidcollector": "fluidcollector"}
-ALIAS = {"mach_paradox": "paradox", "misc_paradox": "paradox", "upgrade_basics": "equipment",
-         "armor_basics": "equipment", "tool_basics": "equipment"}
+ALIAS = {"mach_paradox": "paradox", "misc_paradox": "paradox"}
 for kind, text in MACHINES.items():
     for i in (1, 2):
         ALIAS[f"mach_{kind}t{i}"] = text
@@ -210,20 +183,22 @@ def build_book(source, dest):
         entries["goo_soil"] = dict(name="Goo soil" if en else "凝胶土壤", category=PREFIX + "goo",
             icon=PREFIX + "goosoil_tier1", sortnum=10, pages=[])
         ALIAS["goo_soil"] = "soil"
-        by_item = {icon(e): key for key, e in entries.items() if not key.endswith(("_basics", "_controls"))}
+        categories["misc"]["name"] = "Help and extras" if en else "常见问题与杂项"
+        categories["misc"]["icon"] = PREFIX + "guide_book"
+        entries["misc_paradox"]["icon"] = entries["mach_paradox"]["icon"]
+        by_item = {icon(e): key for key, e in entries.items()
+                   if not key.endswith(("_basics", "_controls")) and key != "misc_paradox"}
+        book = Book(en, entries, categories, STAGE_DATA[locale], SECONDS, SPEED)
         def links(items):
-            return " · ".join(page_link(by_item[i], entries[by_item[i]]["name"]) for i in sorted(items))
-        def nei(item, label=None):
-            return f'<NeiRecipeLink id="{item}">{label or ("Recipes in NEI" if en else "在 NEI 中查看配方")}</NeiRecipeLink>'
+            return group_links([book.jump(by_item[i]) for i in sorted(items)], 2 if en else 3)
         def quick(stem):
-            return page_link(stem, entries[stem]["name"])
+            return book.jump(stem)
         emit(target, "index", "Just Dire Things · GTNH", PREFIX + "gooblock_tier1", 85, None,
-             [TEXT["index"][locale], " · ".join(page_link(k, categories[k]["name"])
-              for k in sorted(categories, key=lambda k: categories[k]["sortnum"]))], PREFIX + "guide_book")
+             book.home(), PREFIX + "guide_book")
         for key, category in categories.items():
             items = sorted((int(e.get("sortnum", 0)), k) for k, e in entries.items() if e["category"] == PREFIX + key)
             emit(target, key, category["name"], icon(category), category["sortnum"], "index",
-                 ["\n".join("- " + quick(k) for _, k in items)])
+                 book.category(key, [k for _, k in items]))
         for key, e in entries.items():
             item = icon(e)
             parent = e["category"].split(":")[-1]
@@ -232,22 +207,16 @@ def build_book(source, dest):
             alias = ALIAS.get(key, key)
             if alias in TEXT:
                 body.append(TEXT[alias][locale])
-            elif key.startswith("goo_tier"):
-                i = int(key[-1]) - 1
-                metal, food, block, output = STAGE_DATA[locale][i]
-                stage = STAGES[i]
-                body.append((f"{stage} · ×{SPEED[i]}\n\nUse two {metal} plates and a {stage} circuit. "
-                             f"With one more {metal} plate and four identical ingredients ({food}), make four feeds. "
-                             f"Convert a block of {block} in {SECONDS[i]} seconds to obtain a {output} cluster.")
-                            if en else (f"{stage} · {SPEED[i]} 倍速\n\n用两块{metal}板和一个 {stage} 电路制作凝胶。"
-                             f"再用一块{metal}板配四份相同原料（{food}），可做四份饲料。"
-                             f"把{block}块放在激活的凝胶旁，等 {SECONDS[i]} 秒得到{output}矿簇。"))
-                body.append(nei(PREFIX + "goo_feed:" + str(i), "Feed recipes" if en else "查看本级饲料"))
+            elif key.startswith("goo_tier") or key in ("goo_basics", "mach_clickert1", "item_time_wand",
+                                                        "upgrade_basics", "armor_basics", "tool_basics",
+                                                        "mach_basics", "mach_simple_controls", "mach_advanced_controls",
+                                                        "res_time_crystal", "res_time_fluid"):
+                pass  # Book.detail builds the complete walkthrough.
             elif parent in ("armor", "tools"):
                 tier = next(i for i, m in enumerate(("ferricore", "blazegold", "celestigem", "eclipsealloy")) if m in item)
                 if tier >= 2:
                     amount = (10000, 500000)[tier - 2]
-                    body.append((f"Capacity of {amount:,} RF. Charge it before use." if en else f"储能上限为 {amount} RF。首次使用前请先充电。")
+                    body.append((f"Capacity of {amount:,} RF. Charge it before use." if en else f"储能上限为 {amount:,} RF。首次使用前请先充电。")
                                 + " " + quick("mach_energytransmitter"))
                 elif tier == 1:
                     body.append("Drop it into a lava source for four seconds to repair it. The source turns to obsidian." if en
@@ -291,13 +260,7 @@ def build_book(source, dest):
                 if key.startswith("res_coal_t"):
                     burn = BURN[int(key[-1])-1]
                     body.append(f"Burn time of {burn:,} ticks." if en else f"燃烧时间为 {burn} 刻。")
-            if key == "goo_basics":
-                body.extend(f"- {stage} · " + quick(f"goo_tier{i+1}") + " · " + STAGE_DATA[locale][i][0]
-                            for i, stage in enumerate(STAGES))
-            if parent == "machines" and not key.endswith(("_basics", "_controls")):
-                body.append(quick("mach_advanced_controls" if key.endswith("t2") else "mach_simple_controls"))
-            if index and key not in ("misc_paradox", "goo_soil"):
-                body.append(nei(index))
+            body = book.detail(key, item, parent, body, index)
             emit(target, key, e["name"], item, int(e.get("sortnum", 0)), parent, body, index)
         pages = list(target.glob("*.md"))
         assert len(pages) == 167

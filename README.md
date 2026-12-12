@@ -1,8 +1,8 @@
 # Just Dire Things · GTNH
 
-**0.1.0-alpha.2**　适配 GT New Horizons 2.9.2、Minecraft 1.7.10 和 Forge 10.13.4.1614。这个非官方移植版以 [Just Dire Things 1.6.11](https://github.com/Direwolf20-MC/JustDireThings/tree/596d7800b2f05662cbb7b8d199555ea1d79c03e5) 为参考。
+**0.1.0-alpha.3**　适配 GT New Horizons 2.9.2、Minecraft 1.7.10 和 Forge 10.13.4.1614。这个非官方移植版以 [Just Dire Things 1.6.11](https://github.com/Direwolf20-MC/JustDireThings/tree/596d7800b2f05662cbb7b8d199555ea1d79c03e5) 为参考。
 
-[下载 0.1.0-alpha.2](https://github.com/Yiaex/JustDireThings-GTNH/releases/tag/v0.1.0-alpha.2) · [时间手杖与 GT 耗电](docs/time-wand.md) · [实测记录](docs/verification.md) · [GPL-3.0](LICENSE)
+[下载 0.1.0-alpha.3](https://github.com/Yiaex/JustDireThings-GTNH/releases/tag/v0.1.0-alpha.3) · [时间手杖与 GT 耗电](docs/time-wand.md) · [实测记录](docs/verification.md) · [GPL-3.0](LICENSE)
 
 从 LV 的钢板和电路开始。把凝胶放在铁块旁边，用一份饲料激活，等矿簇长出来后采收。进度由 GTNH 的板材、电路和投喂材料控制，凝胶本身不用接线。
 
@@ -11,11 +11,19 @@
 ## 试装
 
 1. 先在 Prism 中复制 GTNH 2.9.2 实例，保留整合包自带的 Java、Forge 和模组。首次测试建议使用新世界。
-2. 将 `justdirethings-gtnh-0.1.0-alpha.2.jar` 放进**副本**的 `.minecraft/mods`。只装一个版本。源码 ZIP、开发包和测试包不参与正常游戏。
+2. 将 `justdirethings-gtnh-0.1.0-alpha.3.jar` 放进**副本**的 `.minecraft/mods`。只装一个版本。源码 ZIP、开发包和测试包不参与正常游戏。
 3. 启动后在 NEI 搜索 `@justdirethings` 或 `原初浆凝胶`。按 **R** 查配方，按 **U** 查用途。把一本书和一块 T1 凝胶无序合成，可得到 **JDT 指南 · GTNH**。合成会用掉这块凝胶，起步时建议先保留生产用的那一块。
 4. 进入老存档前先单独备份。移除模组会导致世界中的相关方块和物品丢失。回退时请使用加装前的备份。
 
 开发和测试使用独立目录。单人世界已做实机验证。独立服务端验证到 Forge 预初始化，尚未完成多人联机验收。若自行联机验证，两端应使用同一版本、相同的进度设置，并先在独立服务端副本测试。
+
+### 手册与声音
+
+打开手册即可查看第一炉核源铁的摆法，拖动右侧场景可旋转视角。点四阶转化表中的凝胶名查工作台配方，点产物查采收和加工。投喂和时间手杖页提供试听。
+
+![GuideNH 起步页与四阶转化表](docs/images/guide.png)
+
+**手杖和凝胶使用 JDT 调用的现代 Minecraft 声音。** 启动时客户端从同一启动器的本地资源库读取铁木琴、菌类、幽匿和恼鬼等声音，不下载、不打包这些音频。若试听无声，先检查玩家和方块音量。在共用资源库的同一启动器中运行一次 Minecraft 1.21.x，随后重启 GTNH。正常情况下日志会显示 `Linked 8 sound events to 37 local Minecraft audio resources`。资源缺失只影响对应声音，独立服务端无需这些文件。
 
 ## 从第一块凝胶到自动生产
 
@@ -40,7 +48,9 @@
 - **第一台点击器**　准备两个铁块，放在 T1 不同面，一批普通采收可得 6～8 份粗核源铁。熔炼其中 4 份，与末影之眼、发射器、2 个青金石和红石粉合成初级点击器。用核源铁扳手调朝向，让机器正面对着凝胶，放入同级饲料。活跃时点击器不会浪费饲料。要升级时可以挖回枯竭的凝胶作为下一级的中心材料。
 - **后续路线**　煤块或木炭块起步，逐级压块再转化得到四档燃料。多态催化剂投入水源制取多态流体。时间水晶的第一块母岩来自 T4 邻接紫水晶母岩，随后用扳手潜行右键绑定两台同级替换器，在两端区块均已加载时依次送往下界和末地。普通紫水晶块不能直接代替母岩。
 
-![在 NEI 中查询 EV 凝胶配方](docs/images/ev.png)
+![凝胶和四种饲料的合成材料](docs/images/feeding-guide.png)
+
+[EV 凝胶工作台配方](docs/images/ev-guide.png) · [初级点击器摆法](docs/images/automation.png) · [时间水晶路线](docs/images/crystals.png)
 
 ## 操作
 
@@ -60,7 +70,11 @@
 
 ## 时间手杖与 GT 供电
 
-对准正在加工的 GT 单方块或多方块控制器右击。初始 2 倍持续 30 秒，重复使用逐档翻倍，最高 256 倍。潜行右击用于补充时间流体。使用整合包自带的 GregTech 5.09.54.277 和 UniMixins 即可，无需安装 NH-Utilities。
+右击熔炉、漏斗、酿造台、凝胶、作物或其他支持更新的方块。GT 机器要点正在加工的单方块或多方块主机。初始 2 倍持续 30 秒，重复右击逐档翻倍，最高 256 倍。绿条显示倍率，红条显示剩余时间。每次升档补回已用时间的一半。右击时间流体源或潜行右击储罐可补液。整合包自带 GregTech 5.09.54.277 和 UniMixins，无需安装 NH-Utilities。
+
+![从正上方观察普通熔炉的 256 倍加速](docs/images/wand-top.png)
+
+**普通方块会收到额外更新。** 加速其他模组的机器时，燃料和能量也可能消耗得更快。植物仍按随机刻概率生长。高负载时，实际速度可能低于标示倍率。
 
 **每刻只让 GT 正常扣一次电。** 例如 8 倍时，在一次正常运行的基础上最多多算 7 刻工作量。由 GT 原本的逻辑负责进出料、维护和能源检查。单份配方用时和总 EU 会一起下降，时间手杖另外消耗 RF 与时间流体。
 
@@ -81,6 +95,7 @@
 | 配置项 | 默认值 | 作用 |
 |---|---|---|
 | `timewand.enableGregTech` | true | 允许对支持的 GT 机器施加进度加速。关闭后 GT 机器拒绝时间手杖 |
+| `timewand.denyBlocks` | 空列表 | 每行填一个完整方块注册名，如 `minecraft:hopper`。对该方块的所有元数据生效 |
 | `goo.canExhaust`、`goo.exhaustionChance` | true、0.1 | 控制枯竭，关闭后新放下的凝胶仍需首次投喂 |
 | `progression.useDragonBreath` | true | 关闭后以恶魂之泪替换龙息 |
 | `progression.useEndStone` | true | 关闭后 T3 配方的末地石改用黑曜石 |
@@ -88,9 +103,9 @@
 | `progression.useAmethystSubstitute` | false | 开启后以紫水晶块和钛锭制作母岩替代物 |
 | `client.showCooldowns`、`overlayX`、`overlayY` | true、91、70 | 冷却图标开关、距中心向左偏移和距底部距离，单位为像素 |
 
-当前版本使用 Forge 1.7.10 容器和渲染接口。原版 JDT 的界面底图、按钮图标、物品、动画、模型、音效和着色器来自固定提交。布局、交互和渲染管线按旧版适配，配方和手册分别接入 NEI 与 GuideNH。新增的饲料沿用同级活跃凝胶贴图，书本等兼容物品用 Minecraft 自带图标。
+当前版本使用 Forge 1.7.10 容器和渲染接口。JDT 的界面底图、按钮图标、物品、动画、模型、自有音效和着色器来自固定提交。布局、交互和渲染管线按旧版适配，配方和手册分别接入 NEI 与 GuideNH。四种饲料在图集加载时使用 JDT 传送流体催化剂的轮廓，叠加同级凝胶的动画。物品名不再包含电压等级。
 
-- 时间手杖保留对凝胶、部分 JDT 机器、普通熔炉和指定植物的支持。GT 线缆、仓室、发电机、AE2 网络及未知方块实体不接受加速。
+- 时间手杖按服务端更新能力识别目标，另适配 IC2 的加工设备。GT 线缆、仓室、发电机、AE2 网络、命令方块与部分涉及跨区块操作的机器不接受加速。详见[适用范围](docs/time-wand.md)。
 - 替换器不搬运带库存的方块实体。远端没有加载时停止。跨维传送面向玩家，普通实体仅支持同维。高级传送收藏使用 12 个槽位。
 - 悖论快照限制了方块、生物和恢复范围，不复制外部库存或多方块结构。高不稳定度采用受控冷却。土壤支持普通作物，未适配 IC2 作物棒遗传系统。
 - 这是测试版，仍需长时间生存、领地插件、多人压力和非默认配置验证。

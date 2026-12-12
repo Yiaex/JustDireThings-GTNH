@@ -9,6 +9,12 @@ item_id: "justdirethings:creaturecatcher"
 
 # Creature Catcher
 
+<ItemImage id="justdirethings:creaturecatcher" scale="2" />  ·  <NeiRecipeLink id="justdirethings:creaturecatcher">Show recipes in NEI</NeiRecipeLink>
+
 Throw at a mob to catch, at a block to release.
 
-<NeiRecipeLink id="justdirethings:creaturecatcher">Recipes in NEI</NeiRecipeLink>
+<RecipeFor id="justdirethings:creaturecatcher" fallbackText="Check this item in NEI." />
+
+---
+
+<ItemImage id="justdirethings:voidshift_wand" scale="1" /> [Items](items.md)  ·  [Home](index.md)

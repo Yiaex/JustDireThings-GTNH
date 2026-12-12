@@ -18,7 +18,7 @@ import dev.jdtgtnh.recipe.Transformations;
     dependencies = "required-after:Forge@[10.13.4.1614,);required-after:gregtech;required-after:CoFHCore;after:etfuturum;after:NotEnoughItems")
 public final class JustDireThings {
     public static final String ID = "justdirethings";
-    public static final String VERSION = "0.1.0-alpha.2";
+    public static final String VERSION = "0.1.0-alpha.3";
     public static final String PREFIX = ID + ":";
     public static Logger log;
     @Mod.Instance(ID) public static JustDireThings instance;

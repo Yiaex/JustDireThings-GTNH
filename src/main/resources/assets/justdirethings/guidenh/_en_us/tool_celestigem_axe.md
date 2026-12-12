@@ -9,12 +9,18 @@ item_id: "justdirethings:celestigem_axe"
 
 # Celestigem Axe
 
-Capacity of 10,000 RF. Charge it before use. [Energy Transmitter](mach_energytransmitter.md)
+<ItemImage id="justdirethings:celestigem_axe" scale="2" />  ·  <NeiRecipeLink id="justdirethings:celestigem_axe">Show recipes in NEI</NeiRecipeLink>
+
+Capacity of 10,000 RF. Charge it before use. <ItemImage id="justdirethings:energytransmitter" scale="1" /> [Energy Transmitter](mach_energytransmitter.md)
 
 ## Compatible upgrades
 
-[Drop Teleport](upgrade_dropteleport.md) · [Leaf Breaker](upgrade_leafbreaker.md) · [Smelter](upgrade_smelter.md) · [Tree Feller](upgrade_treefeller.md)
+<ItemImage id="justdirethings:upgrade_dropteleport" scale="1" /> [Drop Teleport](upgrade_dropteleport.md)  ·  <ItemImage id="justdirethings:upgrade_leafbreaker" scale="1" /> [Leaf Breaker](upgrade_leafbreaker.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:upgrade_smelter" scale="1" /> [Smelter](upgrade_smelter.md)  ·  <ItemImage id="justdirethings:upgrade_treefeller" scale="1" /> [Tree Feller](upgrade_treefeller.md)
 
-<NeiRecipeLink id="justdirethings:celestigem_axe">Recipes in NEI</NeiRecipeLink>
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
+
+---
+
+<ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [Tools](tools.md)  ·  [Home](index.md)

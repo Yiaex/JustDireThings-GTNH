@@ -9,8 +9,28 @@ item_id: "justdirethings:clickert1"
 
 # 初级点击器
 
-正面对准凝胶，选择右击方块，放入同级饲料。只有成功激活时才会消耗一份。把间隔设为 20 刻，每秒就会检查一次。
+## 只在枯竭时补料
 
-[初级机器](mach_simple_controls.md)
+<GameScene wrap="square" align="right" width="147" height="91" zoom={3} interactive={true} perspective="isometric-north-east" allowLayerSlider={false} gridButtonEnabled={false}>
+  <Block id="justdirethings:clickert1" x="0" z="0" />
+  <Block id="justdirethings:gooblock_tier1" x="1" z="0" />
+  <Block id="minecraft:iron_block" x="2" z="0" />
+</GameScene>
 
-<NeiRecipeLink id="justdirethings:clickert1">在 NEI 中查看配方</NeiRecipeLink>
+1. 开采两簇矿，取四份粗核源铁熔炼成锭。初级点击器无需供电。
+2. 让点击器紧贴凝胶，用核源铁扳手把工作面转向凝胶。
+3. 选择**右击方块**，放入对应饲料。红石模式设为忽略，间隔调到 **20 刻**。
+
+<ItemImage id="justdirethings:ferricore_wrench" scale="1" /> [核源铁扳手](item_ferricore_wrench.md)  ·  <ItemImage id="justdirethings:gooblock_tier1" scale="1" /> [选择饲料](goo_basics.md)  ·  <NeiRecipeLink id="justdirethings:clickert1">查看配方</NeiRecipeLink>
+
+先用枯竭的凝胶试机。每秒检查一次，第一次消耗一份饲料，直到再次枯竭才会补料。
+
+<RecipeFor id="justdirethings:clickert1" fallbackText="请通过 NEI 查看当前配方。" />
+
+## 接下来做什么
+
+<ItemImage id="justdirethings:blockplacert1" scale="1" /> [初级方块放置器](mach_blockplacert1.md) → <ItemImage id="justdirethings:blockbreakert1" scale="1" /> [初级方块破坏器](mach_blockbreakert1.md) → <ItemImage id="justdirethings:itemcollector" scale="1" /> [物品拾取器](mach_itemcollector.md)
+
+---
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [机器](machines.md)  ·  [返回首页](index.md)

@@ -8,6 +8,33 @@ navigation:
 
 # 工具基础概念
 
-在合成栏同一行左放装备，右放升级组件。升阶时从左到右放模板、装备和材料，保留已装的升级。
+## 安装升级组件
 
-按装备设置键（默认 K），按住 Shift 再按可选盔甲。左击能力开关，右击绑定。默认用 M 激活手持能力，用 N 激活盔甲能力。若与其他模组冲突，可在控制设置里改键。
+<ItemImage id="justdirethings:celestigem_pickaxe" scale="1" /> [苍穹晶镐](tool_celestigem_pickaxe.md) + <ItemImage id="justdirethings:upgrade_hammer" scale="1" /> [重锤](upgrade_hammer.md)  ·  <NeiRecipeLink id="justdirethings:upgrade_hammer">查看组件配方</NeiRecipeLink>
+
+在合成栏里把装备放在左边，升级组件紧挨着放在右边。点开装备名可以查看能安装的组件。
+
+给镐充电并打开重锤，从 3×3 开始试挖，先看选区再下镐。镐的材质决定最大范围。
+
+| 工具材质 | 修复或充电 |
+| --- | --- |
+| <ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [核源铁锭](res_ferricore.md) | 在铁砧上用核源铁修复 |
+| <ItemImage id="justdirethings:blazegold_ingot" scale="1" /> [烈焰金锭](res_blazegold.md) | 丢入熔岩源，等 4 秒。熔岩会变成黑曜石 |
+| <ItemImage id="justdirethings:celestigem" scale="1" /> [苍穹晶](res_celestigem.md) / <ItemImage id="justdirethings:eclipsealloy_ingot" scale="1" /> [蚀空合金锭](res_eclipsealloy.md) | <ItemImage id="justdirethings:energytransmitter" scale="1" /> [能量传输器](mach_energytransmitter.md) |
+
+## 当前按键
+
+| 按键 | 操作 |
+| --- | --- |
+| <KeyBind id="jdt.key.settings" /> | 打开手持装备设置 |
+| Shift + <KeyBind id="jdt.key.settings" /> | 优先打开身上穿的盔甲 |
+| <KeyBind id="jdt.key.use" /> | 使用手持物品绑定的能力，未绑定时切换工具开关 |
+| <KeyBind id="jdt.key.armor" /> | 使用身上各件盔甲绑定的能力 |
+
+左击切换能力开关，按住 Shift 左击只选中。右击绑定，再右击取消。可调档的能力用加减按钮调整。可在控制选项里改键。
+
+<ItemImage id="justdirethings:energytransmitter" scale="1" /> [能量传输器](mach_energytransmitter.md)  ·  <ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [工具](tools.md)  ·  <ItemImage id="justdirethings:ferricore_chestplate" scale="1" /> [盔甲](armor.md)  ·  <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [升级](upgrades.md)
+
+---
+
+<ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [工具](tools.md)  ·  [返回首页](index.md)

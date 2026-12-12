@@ -9,8 +9,18 @@ item_id: "justdirethings:sensort1"
 
 # Simple Sensor
 
+<ItemImage id="justdirethings:sensort1" scale="2" />  ·  <NeiRecipeLink id="justdirethings:sensort1">Show recipes in NEI</NeiRecipeLink>
+
 Select block, air, dropped item, player, hostile mob, friendly mob or liquid. Set a threshold from 1 to 15. When the count reaches the threshold the sensor emits a full redstone signal.
 
-[Simple Machines](mach_simple_controls.md)
+## Check the setup
 
-<NeiRecipeLink id="justdirethings:sensort1">Recipes in NEI</NeiRecipeLink>
+Start with one known target and a redstone lamp. Check the filter before increasing the area.
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Simple Machines](mach_simple_controls.md)
+
+<RecipeFor id="justdirethings:sensort1" fallbackText="Check this item in NEI." />
+
+---
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Machines](machines.md)  ·  [Home](index.md)

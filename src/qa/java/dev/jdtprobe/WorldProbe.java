@@ -12,6 +12,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.*;
 import net.minecraft.client.Minecraft;
+import codechicken.nei.guihook.GuiContainerManager;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.entity.player.*;
 import net.minecraft.inventory.*;
@@ -55,6 +56,8 @@ public class WorldProbe {
     EntityPlayerMP user;
     int serverAfter;
     private PowerProbe power;
+    private WandProbe general;
+    private boolean generalDone;
     private SpecialProbe reloadedField;
     private boolean powerDone;
     volatile int phase;
@@ -226,11 +229,71 @@ public class WorldProbe {
     volatile boolean guideReady,guideDone;
     int guideTicks;
     static final String GUIDE_ROOT="com.hfstudio.guidenh.guide.";
+    static final String[] TOUR={"goo_basics","item_time_wand","mach_clickert1","res_time_crystal","tools","upgrade_basics",
+        "mach_basics","mach_simple_controls","mach_advanced_controls","misc","res_time_fluid"};
+    private final Map<String,Set<Integer>> soundSources=new HashMap<>();
+    @SubscribeEvent public void hear(net.minecraftforge.client.event.sound.PlaySoundSourceEvent event) {
+        if (event.sound==null || !JustDireThings.ID.equals(event.sound.getSoundLocation().getResourceDomain())) return;
+        soundSources.computeIfAbsent(event.sound.getSoundLocation().toString(), ignored->new TreeSet<>())
+            .add(Math.round(63F*event.sound.getPitch()));
+    }
+    void checkMedia(Minecraft mc) throws Exception {
+        Set<Integer> feedFrames=new HashSet<>();
+        for (int i=0;i<4;i++){
+            ItemStack stack=new ItemStack(Content.feed,1,i);
+            String title=stack.getDisplayName();
+            net.minecraft.util.IIcon sprite=stack.getItem().getIcon(stack,0);
+            test(!title.contains(Content.STAGES[i]) && !title.endsWith(".name") && sprite instanceof dev.jdtgtnh.client.FeedSprite
+                && ((net.minecraft.client.renderer.texture.TextureAtlasSprite)sprite).getFrameCount()>=4,
+                "Feed "+(i+1)+" name and animated sprite "+title+" "+sprite.getIconName());
+            if(sprite instanceof dev.jdtgtnh.client.FeedSprite){
+                dev.jdtgtnh.client.FeedSprite feed=(dev.jdtgtnh.client.FeedSprite)sprite;
+                int[] item=feed.getFrameTextureData(0)[0];
+                int opaque=0;
+                for(int color:item)if((color>>>24)!=0)opaque++;
+                boolean moves=false;
+                for(int k=1;k<feed.getFrameCount();k++) moves|=!Arrays.equals(item,feed.getFrameTextureData(k)[0]);
+                test(opaque>0 && opaque<item.length && moves && feedFrames.add(Arrays.hashCode(item)),
+                    "Feed "+(i+1)+" distinct animated silhouette "+opaque+"/"+item.length);
+            }
+            test(Content.goo[i].stepSound.getPlaceSound().equals(JdtSounds.PLACE),"Fungus placement "+(i+1));
+        }
+        if (!Boolean.getBoolean("jdt.testSounds")) return;
+        int[] variants={1,6,6,12,5,14,2,3};
+        int pool=0;
+        for (String name:new String[]{JdtSounds.WAND,JdtSounds.PLACE,JdtSounds.BREAK,JdtSounds.STEP,
+                JdtSounds.SPREAD,JdtSounds.CONVERT,JdtSounds.EXHAUST,JdtSounds.FILL}) {
+            net.minecraft.client.audio.SoundEventAccessorComposite event=mc.getSoundHandler().getSound(new net.minecraft.util.ResourceLocation(name));
+            boolean readable=false;
+            if (event!=null && event.func_148721_a()>0) {
+                net.minecraft.util.ResourceLocation file=event.func_148720_g().getSoundPoolEntryLocation();
+                try(DataInputStream in=new DataInputStream(mc.getResourceManager().getResource(file).getInputStream())){
+                    readable=in.readInt()==0x4f676753;
+                }
+            }
+            test(readable && event.func_148721_a()==variants[pool],"Modern sound pool "+name+" "+(event==null?0:event.func_148721_a()));
+            pool++;
+        }
+        Set<Integer> pitches=new TreeSet<>();
+        for (int speed=2;speed<=256;speed*=2)pitches.add((int)(63F*JdtSounds.pitch(speed)));
+        Set<Integer> notes=soundSources.get(JdtSounds.WAND);
+        test(pitches.size()==8 && notes!=null && notes.containsAll(pitches),"Wand client audio pitches "+notes+" expected "+pitches);
+        test(soundSources.containsKey(JdtSounds.FILL),"Time fluid pickup playback");
+        for(String event:new String[]{JdtSounds.PLACE,JdtSounds.SPREAD,JdtSounds.CONVERT,JdtSounds.EXHAUST})
+            test(soundSources.containsKey(event),"Goo client playback "+event);
+        out.println("Sound sources "+soundSources);
+        java.lang.reflect.Constructor<?> pack=Class.forName("dev.jdtgtnh.client.ModernSoundPack").getDeclaredConstructor(File.class);
+        pack.setAccessible(true);
+        net.minecraft.client.resources.IResourcePack empty=(net.minecraft.client.resources.IResourcePack)pack.newInstance(new File("jdt-qa-sandbox"));
+        test(!empty.resourceExists(new net.minecraft.util.ResourceLocation("justdirethings:sounds/note/iron_xylophone.ogg")),
+            "No substituted sample when the modern sound library is missing");
+    }
     static net.minecraft.util.ResourceLocation loc(String page){return new net.minecraft.util.ResourceLocation(JustDireThings.ID,page);}
     void handbook(Minecraft mc) throws Exception {
         if(++guideTicks<8) return;
         Class<?> type=Class.forName(GUIDE_ROOT+"internal.GuideScreen");
         if(guideTicks==8){
+            checkMedia(mc);
             com.hfstudio.guidenh.guide.Guide g=com.hfstudio.guidenh.guide.internal.GuideRegistry.getById(loc("guidenh"));
             if(g==null) {
                 out.println("Registered guides "+com.hfstudio.guidenh.guide.internal.GuideRegistry.mergedGuides.keySet());
@@ -252,16 +315,27 @@ public class WorldProbe {
             guidebook.getItem().onItemRightClick(guidebook,mc.theWorld,mc.thePlayer);
             phase=12;
         }
-        if(guideTicks==60) {
-            test(type.isInstance(mc.currentScreen),"GuideNH screen opens");
+        if(guideTicks>=60 && guideTicks<60+TOUR.length*40 && (guideTicks-60)%40==0) {
+            int i=(guideTicks-60)/40;
+            if(i==0){
+                test(type.isInstance(mc.currentScreen),"GuideNH screen opens");
+                test(loc("index.md").equals(type.getMethod("getCurrentPageId").invoke(mc.currentScreen)),"Guide first page");
+            } else test(loc(TOUR[i-1]+".md").equals(type.getMethod("getCurrentPageId").invoke(mc.currentScreen)),"Guide opens "+TOUR[i-1]);
+            Class<?> anchor=Class.forName(GUIDE_ROOT+"PageAnchor");
+            Object next=anchor.getMethod("page",net.minecraft.util.ResourceLocation.class).invoke(null,loc(TOUR[i]+".md"));
+            type.getMethod("navigateTo",anchor).invoke(mc.currentScreen,next);
+            phase=i<6?17+i:18+i; // 23 is the in-world furnace view.
+        }
+        int t=guideTicks-TOUR.length*40;
+        if(t==60) {
             Object page=type.getMethod("getCurrentPageId").invoke(mc.currentScreen);
-            test(loc("index.md").equals(page),"Guide first page "+page);
+            test(loc(TOUR[TOUR.length-1]+".md").equals(page),"Guide opens "+page);
             Class<?> anchor=Class.forName(GUIDE_ROOT+"PageAnchor");
             Object next=anchor.getMethod("page",net.minecraft.util.ResourceLocation.class).invoke(null,loc("goo_tier4.md"));
             type.getMethod("navigateTo",anchor).invoke(mc.currentScreen,next);
             phase=13;
         }
-        if(guideTicks==116){
+        if(t==116){
             Object page=type.getMethod("getCurrentPageId").invoke(mc.currentScreen);
             test(loc("goo_tier4.md").equals(page),"guide navigate "+page);
             Class<?> parser=Class.forName(GUIDE_ROOT+"nei.NeiLinkParser");
@@ -272,7 +346,7 @@ public class WorldProbe {
             out.println("NEI link "+target+" "+ok);
             phase=14;
         }
-        if(guideTicks==160){
+        if(t==160){
             test(mc.currentScreen instanceof codechicken.nei.recipe.GuiRecipe,"guide to NEI "+mc.currentScreen);
             phase=0;mc.displayGuiScreen(null);guideDone=true;
         }
@@ -658,10 +732,27 @@ public class WorldProbe {
             }
         }catch(Throwable ex){ex.printStackTrace(out);failed++;done=true;}
     }
+    @SubscribeEvent public void hover(net.minecraftforge.client.event.GuiScreenEvent.DrawScreenEvent.Pre event) {
+        // Hover over the first ration in the real NEI handler without moving the OS pointer.
+        if(phase==7 && lastPhase==7 && shotTicks>=16 && event.gui instanceof codechicken.nei.recipe.GuiRecipe) {
+            int mouseX=event.gui.width/2-34,mouseY=105;
+            codechicken.nei.recipe.GuiRecipe<?> page=(codechicken.nei.recipe.GuiRecipe<?>)event.gui;
+            page.drawScreen(mouseX,mouseY,event.renderPartialTicks);
+            // GTNH NEI queries the OS pointer even when the screen receives a test cursor.
+            // Pass the actual recipe stack through the same NEI tooltip pipeline.
+            ItemStack item=page.getHandler().getIngredientStacks(0).get(1).item;
+            List<String> tip=GuiContainerManager.itemDisplayNameMultiline(item,page,true);
+            GuiContainerManager.drawPagedTooltip(GuiContainerManager.getFontRenderer(item),mouseX,mouseY,tip);
+            if(shotTicks==17) test(item.getItem()==Content.feed && tip.size()>=3 &&
+                tip.get(0).contains(item.getDisplayName()) && !tip.get(0).contains("LV"),"NEI feed tooltip "+item.getDisplayName());
+            event.setCanceled(true);
+        }
+    }
     @SubscribeEvent public void render(TickEvent.RenderTickEvent event) {
         Minecraft mc=Minecraft.getMinecraft();
         if (done || phase==0 || event.phase!=TickEvent.Phase.END || mc.thePlayer==null) return;
-        if(lastPhase!=phase){lastPhase=phase;shotTicks=0;mc.gameSettings.hideGUI=phase==3;mc.ingameGUI.getChatGUI().clearChatMessages();}
+        if(lastPhase!=phase){lastPhase=phase;shotTicks=0;mc.gameSettings.hideGUI=phase==3 || phase==23;mc.ingameGUI.getChatGUI().clearChatMessages();}
+        if (phase==23 && (mc.currentScreen!=null || mc.thePlayer.rotationPitch<89F || mc.theWorld.loadedEntityList.stream().noneMatch(e->e instanceof TimeWand.Acceleration)))return;
         if (phase==1 && !(mc.currentScreen instanceof dev.jdtgtnh.client.MachineGui))return;
         if (phase==2 && !(mc.currentScreen instanceof dev.jdtgtnh.client.EquipmentGui))return;
         if (phase>=8 && phase<=10 && !(mc.currentScreen instanceof dev.jdtgtnh.client.PortableGui))return;
@@ -685,7 +776,7 @@ public class WorldProbe {
             test(visible>=4 && centered,"GT client clock labels stay centered on "+visible+" machines");
         }
         if (shotTicks>=14)ack=phase;
-        if (++shotTicks==(phase>=8?12:8) || shotTicks==24 && phase<4 || shotTicks==35 && (phase==12 || phase==13)){
+        if (++shotTicks==(phase>=8?12:8) || shotTicks==24 && phase<4 || shotTicks==35 && (phase==7 || phase==12 || phase==13 || phase>=17)){
             try {
                 out.println("GUI "+mc.currentScreen+(gui==null?"":" RS="+gui.settings.redstone));
                 out.println(net.minecraft.util.ScreenShotHelper.saveScreenshot(new File("."),name+"-"+phase+"-"+shotTicks+".png",mc.displayWidth,mc.displayHeight,mc.getFramebuffer()));
@@ -767,6 +858,22 @@ public class WorldProbe {
         WorldServer w=(WorldServer)event.world;
         EntityPlayerMP p=(EntityPlayerMP)w.playerEntities.get(0);
         if(p.ticksExisted<20)return;
+        if(resume==null && !generalDone && !Boolean.getBoolean("jdt.powerOnly")) {
+            try {
+                if(general==null)general=new WandProbe(w,p);
+                if(!general.tick(this))return;
+            } catch(Throwable ex){ex.printStackTrace(out);failed++;}
+            try {if(general!=null)general.restore(this);}catch(Throwable ex){ex.printStackTrace(out);failed++;}
+            generalDone=true;
+            out.println("Wand complete passed="+passed+" failed="+failed);
+            out.flush();
+            if(Boolean.getBoolean("jdt.wandOnly")){
+                started=true;
+                out.println("FINISHED passed="+passed+" failed="+failed);
+                out.flush();done=true;
+            }
+            return;
+        }
         if(resume==null && !powerDone) {
             try {
                 if(power==null)power=new PowerProbe(w,p);

@@ -9,12 +9,18 @@ item_id: "justdirethings:upgrade_smoker"
 
 # Smoker
 
+<ItemImage id="justdirethings:upgrade_smoker" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_smoker">Show recipes in NEI</NeiRecipeLink>
+
 Auto Smelt Mob Drops
 
 ## Compatible gear
 
-[Blazegold Sword](tool_blazegold_sword.md) · [Celestigem Sword](tool_celestigem_sword.md) · [Eclipse Alloy Sword](tool_eclipsealloy_sword.md)
+<ItemImage id="justdirethings:blazegold_sword" scale="1" /> [Blazegold Sword](tool_blazegold_sword.md)  ·  <ItemImage id="justdirethings:celestigem_sword" scale="1" /> [Celestigem Sword](tool_celestigem_sword.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:eclipsealloy_sword" scale="1" /> [Eclipse Alloy Sword](tool_eclipsealloy_sword.md)
 
-<NeiRecipeLink id="justdirethings:upgrade_smoker">Recipes in NEI</NeiRecipeLink>
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
+
+---
+
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrades](upgrades.md)  ·  [Home](index.md)

@@ -9,14 +9,28 @@ item_id: "justdirethings:upgrade_hammer"
 
 # Hammer
 
+<ItemImage id="justdirethings:upgrade_hammer" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_hammer">Show recipes in NEI</NeiRecipeLink>
+
 3x3, 5x5, or 7x7 depending on tool tier
 
 Tool level, block permissions and harvest rules still apply.
 
 ## Compatible gear
 
-[Blazegold Hoe](tool_blazegold_hoe.md) · [Blazegold Pickaxe](tool_blazegold_pickaxe.md) · [Blazegold Shovel](tool_blazegold_shovel.md) · [Celestigem Hoe](tool_celestigem_hoe.md) · [Celestigem Paxel](tool_celestigem_paxel.md) · [Celestigem Pickaxe](tool_celestigem_pickaxe.md) · [Celestigem Shovel](tool_celestigem_shovel.md) · [Eclipse Alloy Hoe](tool_eclipsealloy_hoe.md) · [Eclipse Alloy Paxel](tool_eclipsealloy_paxel.md) · [Eclipse Alloy Pickaxe](tool_eclipsealloy_pickaxe.md) · [Eclipse Alloy Shovel](tool_eclipsealloy_shovel.md)
+<ItemImage id="justdirethings:blazegold_hoe" scale="1" /> [Blazegold Hoe](tool_blazegold_hoe.md)  ·  <ItemImage id="justdirethings:blazegold_pickaxe" scale="1" /> [Blazegold Pickaxe](tool_blazegold_pickaxe.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:blazegold_shovel" scale="1" /> [Blazegold Shovel](tool_blazegold_shovel.md)  ·  <ItemImage id="justdirethings:celestigem_hoe" scale="1" /> [Celestigem Hoe](tool_celestigem_hoe.md)
 
-<NeiRecipeLink id="justdirethings:upgrade_hammer">Recipes in NEI</NeiRecipeLink>
+<ItemImage id="justdirethings:celestigem_paxel" scale="1" /> [Celestigem Paxel](tool_celestigem_paxel.md)  ·  <ItemImage id="justdirethings:celestigem_pickaxe" scale="1" /> [Celestigem Pickaxe](tool_celestigem_pickaxe.md)
+
+<ItemImage id="justdirethings:celestigem_shovel" scale="1" /> [Celestigem Shovel](tool_celestigem_shovel.md)  ·  <ItemImage id="justdirethings:eclipsealloy_hoe" scale="1" /> [Eclipse Alloy Hoe](tool_eclipsealloy_hoe.md)
+
+<ItemImage id="justdirethings:eclipsealloy_paxel" scale="1" /> [Eclipse Alloy Paxel](tool_eclipsealloy_paxel.md)  ·  <ItemImage id="justdirethings:eclipsealloy_pickaxe" scale="1" /> [Eclipse Alloy Pickaxe](tool_eclipsealloy_pickaxe.md)
+
+<ItemImage id="justdirethings:eclipsealloy_shovel" scale="1" /> [Eclipse Alloy Shovel](tool_eclipsealloy_shovel.md)
+
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
+
+---
+
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrades](upgrades.md)  ·  [Home](index.md)

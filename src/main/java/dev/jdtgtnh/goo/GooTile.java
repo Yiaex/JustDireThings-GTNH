@@ -1,6 +1,7 @@
 package dev.jdtgtnh.goo;
 
 import dev.jdtgtnh.Content;
+import dev.jdtgtnh.JdtSounds;
 import dev.jdtgtnh.PortConfig;
 import dev.jdtgtnh.core.GooProcess;
 import dev.jdtgtnh.core.GooRule;
@@ -30,7 +31,7 @@ public final class GooTile extends SyncedTile implements GooProcess.Environment 
         if (worldObj == null || worldObj.isRemote || stack == null || stack.stackSize <= 0
             || stack.getItem() != Content.feed || !process.feed(tier(), stack.getMetadata() + 1)) return false;
         if (!creative) stack.stackSize--;
-        worldObj.playSoundEffect(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5, "mob.slime.small", 0.6F, 1.35F);
+        JdtSounds.play(worldObj, xCoord, yCoord, zCoord, JdtSounds.SPREAD, 0.5F);
         sync();
         return true;
     }
@@ -50,7 +51,7 @@ public final class GooTile extends SyncedTile implements GooProcess.Environment 
         if (refresh) untilProgressSync = 60;
         if (process.tick(tier, this) != 0) {
             if (wasLive && !process.alive()) {
-                worldObj.playSoundEffect(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5, "mob.slime.big", 0.55F, 0.45F);
+                JdtSounds.play(worldObj, xCoord, yCoord, zCoord, JdtSounds.EXHAUST, 0.25F);
             }
             sync();
         } else if (process.busy()) {
@@ -78,7 +79,7 @@ public final class GooTile extends SyncedTile implements GooProcess.Environment 
     @Override public boolean replace(int side, GooRule rule, int key) {
         if (current == null || current.rule != rule || key != current.key) return false;
         boolean success = current.apply(worldObj, tx, ty, tz);
-        if (success) worldObj.playAuxSFX(2001, tx, ty, tz, Block.getIdFromBlock(current.from) | (current.meta << 12));
+        if (success) JdtSounds.play(worldObj, xCoord, yCoord, zCoord, JdtSounds.CONVERT, 1F);
         return success;
     }
 

@@ -24,7 +24,7 @@ public final class GooBlock extends Block {
         this.tier = tier;
         setHardness(1.2F);
         setResistance(2F);
-        setStepSound(soundTypeGravel);
+        setStepSound(dev.jdtgtnh.JdtSounds.FUNGUS);
     }
 
 
@@ -42,6 +42,11 @@ public final class GooBlock extends Block {
     public IIcon getIcon(IBlockAccess access, int x, int y, int z, int side) {
         TileEntity tile = access.getTileEntity(x, y, z);
         return tile instanceof GooTile && ((GooTile) tile).process().alive() ? live : blockIcon;
+    }
+
+    private ChatComponentTranslation feedName() {
+        ItemStack food = new ItemStack(Content.feed, 1, tier - 1);
+        return new ChatComponentTranslation(Content.feed.getUnlocalizedName(food) + ".name");
     }
 
     @Override public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player,
@@ -70,7 +75,7 @@ public final class GooBlock extends Block {
         if (held.getItem() != Content.feed) {
             if (player.isSneaking() || !Content.feed.isIngredient(held)) return false;
             if (!world.isRemote) player.addChatComponentMessage(
-                new ChatComponentTranslation("jdt.feed.ingredient", Content.STAGES[tier - 1]));
+                new ChatComponentTranslation("jdt.feed.ingredient", feedName()));
             return true;
         }
         if (!world.isRemote && player.canPlayerEdit(x, y, z, side, held)) {
@@ -78,7 +83,7 @@ public final class GooBlock extends Block {
                 if (held.stackSize <= 0) player.destroyCurrentEquippedItem();
                 player.inventory.markDirty();
             } else if (held.getMetadata() != tier - 1) {
-                player.addChatComponentMessage(new ChatComponentTranslation("jdt.feed.wrong", Content.STAGES[tier - 1]));
+                player.addChatComponentMessage(new ChatComponentTranslation("jdt.feed.wrong", feedName()));
             }
         }
         return true;

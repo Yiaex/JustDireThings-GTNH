@@ -9,8 +9,18 @@ item_id: "justdirethings:clickert2"
 
 # Advanced Clicker
 
+<ItemImage id="justdirethings:clickert2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:clickert2">Show recipes in NEI</NeiRecipeLink>
+
 Supply RF, choose a target type and set the area. For several goo blocks, choose right-click block mode. Use the filter row to restrict the targets and keep a matching feed in the center slot.
 
-[Advanced Machines](mach_advanced_controls.md)
+## Check the setup
 
-<NeiRecipeLink id="justdirethings:clickert2">Recipes in NEI</NeiRecipeLink>
+An active goo consumes nothing. If a dormant one stays dark, check tier, direction and redstone mode.
+
+<ItemImage id="justdirethings:blockbreakert2" scale="1" /> [Advanced Machines](mach_advanced_controls.md)
+
+<RecipeFor id="justdirethings:clickert2" fallbackText="Check this item in NEI." />
+
+---
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Machines](machines.md)  ·  [Home](index.md)

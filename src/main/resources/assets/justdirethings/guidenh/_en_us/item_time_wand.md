@@ -9,8 +9,33 @@ item_id: "justdirethings:time_wand"
 
 # Time Wand
 
-Charge the wand with RF and time fluid. Right-click to double speed from 2× to 256×. The initial duration is 30 seconds. The first step costs 200 RF and 1 mB. The next costs another 400 RF and 2 mB. Also works on goo, vanilla furnaces, crops and selected JDT machines.
+<ItemImage id="justdirethings:time_wand" scale="2" />  <ItemImage id="justdirethings:time_fluid_bucket" scale="1" /> [Time Fluid](res_time_fluid.md)  ·  <ItemImage id="justdirethings:energytransmitter" scale="1" /> [Energy Transmitter](mach_energytransmitter.md)  ·  <NeiRecipeLink id="justdirethings:time_wand">Craft the wand</NeiRecipeLink>
 
-For GT, aim at an active processing machine or controller. At 8× one normal paid tick grants up to seven extra ticks of work. GT handles output, power checks and recovery. A real power shortage still stops work. A single recipe uses less total EU. Acceleration expires even if the machine stops. Cables, hatches and external storage networks are excluded.
+## Charge and cast
 
-<NeiRecipeLink id="justdirethings:time_wand">Recipes in NEI</NeiRecipeLink>
+1. Charge with RF. Use the wand on a time fluid source or sneak-use it on a tank.
+2. Right-click a ticking block, a crop or a working GT controller. Each further click doubles the speed.
+3. Read the green bar for speed and the red bar for time. You start with 30 seconds. Each upgrade restores half of the time already spent.
+
+## Cost per click
+
+| Speed | RF | Fluid | Speed | RF | Fluid |
+| --- | --- | --- | --- | --- | --- |
+| 2× | 200 | 1 mB | 32× | 3,200 | 16 mB |
+| 4× | 400 | 2 mB | 64× | 6,400 | 32 mB |
+| 8× | 800 | 4 mB | 128× | 12,800 | 64 mB |
+| 16× | 1,600 | 8 mB | 256× | 25,600 | 128 mB |
+
+Total to 256×  **51,000 RF** + **255 mB**
+
+<SoundLink sound="justdirethings:block.note_block.iron_xylophone" volume="1" pitch="0.707107">Play 2×</SoundLink>  ·  <SoundLink sound="justdirethings:block.note_block.iron_xylophone" volume="1" pitch="1.414214">Play 256×</SoundLink>
+
+## Does it overload the cable?
+
+A GT assembler drawing 30 EU/t still draws 30 EU/t at 8× on the same recipe and parallel count. The wand grants up to seven extra steps after the machine has paid for one tick. GT completes the job. A power failure still stops it and the timer keeps counting down.
+
+Other modded machines receive extra updates and may consume more resources. Random ticks on plants remain random. Cables, hatches and AE networks are excluded. Large bursts are limited by server time.
+
+---
+
+<ItemImage id="justdirethings:voidshift_wand" scale="1" /> [Items](items.md)  ·  [Home](index.md)

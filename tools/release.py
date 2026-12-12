@@ -21,6 +21,31 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def check_guide(jar, files, language):
+    prefix = "assets/justdirethings/guidenh/_" + language.lower() + "/"
+    book = {name[len(prefix):]: jar.read(name).decode("utf-8")
+            for name in files if name.startswith(prefix) and name.endswith(".md")}
+    if len(book) != 167 or "index.md" not in book:
+        raise ValueError(f"Incomplete {language} handbook")
+    links = {}
+    for page, text in book.items():
+        links[page] = set(re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", text))
+        parent = re.search(r"(?m)^  parent: (.+)$", text)
+        if parent and parent[1] not in book:
+            raise ValueError(f"Missing parent of {page}: {parent[1]}")
+        if links[page] - book.keys():
+            raise ValueError(f"Broken links in {page}: {links[page] - book.keys()}")
+    visited, pending = set(), {"index.md"}
+    while pending:
+        page = pending.pop()
+        visited.add(page)
+        pending.update(links[page] - visited)
+    if visited != book.keys():
+        raise ValueError(f"Unreachable {language} pages: {book.keys() - visited}")
+    print(f"Verified {len(visited)} reachable GuideNH pages in {language}.")
+    return book.keys()
+
+
 def check_jar(upstream=None):
     with zipfile.ZipFile(JAR) as jar:
         files = [e for e in jar.namelist() if not e.endswith("/")]
@@ -72,9 +97,15 @@ def check_jar(upstream=None):
         for name in files:
             if name.startswith("assets/") and name.endswith((".png", ".ogg", ".vsh", ".fsh", ".mcmeta")) and name not in media:
                 raise ValueError(f"Untracked media file: {name}")
+        if check_guide(jar, files, "en_US") != check_guide(jar, files, "zh_CN"):
+            raise ValueError("English and Chinese GuideNH page sets differ")
         for language in ("en_US", "zh_CN"):
-            keys = Counter(row.split("=", 1)[0] for row in jar.read(f"assets/justdirethings/lang/{language}.lang")
-                           .decode("utf-8").splitlines() if "=" in row and not row.startswith("#"))
+            translations = jar.read(f"assets/justdirethings/lang/{language}.lang").decode("utf-8").splitlines()
+            feed = [line.split("=", 1)[1] for line in translations
+                    if re.match(r"item\.justdirethings\.goo_feed\.[1-4]\.name=", line)]
+            if len(set(feed)) != 4 or any(re.search(r"\b(?:LV|MV|HV|EV)\b", name) for name in feed):
+                raise ValueError(f"Invalid {language} feed names")
+            keys = Counter(row.split("=", 1)[0] for row in translations if "=" in row and not row.startswith("#"))
             repeats = [key for key, count in keys.items() if count > 1]
             if repeats:
                 raise ValueError(f"Repeated {language} language keys: {repeats}")

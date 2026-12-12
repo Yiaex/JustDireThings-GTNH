@@ -9,8 +9,18 @@ item_id: "justdirethings:droppert1"
 
 # Simple Dropper
 
+<ItemImage id="justdirethings:droppert1" scale="2" />  ·  <NeiRecipeLink id="justdirethings:droppert1">Show recipes in NEI</NeiRecipeLink>
+
 Set the amount and choose whether to drop or throw the stack. Rotate the machine to change the direction.
 
-[Simple Machines](mach_simple_controls.md)
+## Check the setup
 
-<NeiRecipeLink id="justdirethings:droppert1">Recipes in NEI</NeiRecipeLink>
+Aim at a liquid source and start with a single reagent. A flowing block will not react.
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Simple Machines](mach_simple_controls.md)
+
+<RecipeFor id="justdirethings:droppert1" fallbackText="Check this item in NEI." />
+
+---
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Machines](machines.md)  ·  [Home](index.md)

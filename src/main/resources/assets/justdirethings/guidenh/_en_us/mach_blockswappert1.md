@@ -9,8 +9,18 @@ item_id: "justdirethings:blockswappert1"
 
 # Simple Swapper
 
+<ItemImage id="justdirethings:blockswappert1" scale="2" />  ·  <NeiRecipeLink id="justdirethings:blockswappert1">Show recipes in NEI</NeiRecipeLink>
+
 Sneak and use a Ferricore wrench on each of two swappers of the same tier. Set equal radii. Trigger one side with a redstone pulse. Both areas must be loaded and editable. Simple blocks and time crystals can move across dimensions. Mob exchange is limited to the same dimension. Inventories and network machines are protected.
 
-[Simple Machines](mach_simple_controls.md)
+## Check the setup
 
-<NeiRecipeLink id="justdirethings:blockswappert1">Recipes in NEI</NeiRecipeLink>
+Load both ends before pulsing. Test the pair on plain blocks before moving a crystal.
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Simple Machines](mach_simple_controls.md)
+
+<RecipeFor id="justdirethings:blockswappert1" fallbackText="Check this item in NEI." />
+
+---
+
+<ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Machines](machines.md)  ·  [Home](index.md)

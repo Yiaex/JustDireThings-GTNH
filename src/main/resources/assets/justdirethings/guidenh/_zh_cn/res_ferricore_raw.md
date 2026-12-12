@@ -9,8 +9,12 @@ item_id: "justdirethings:raw_ferricore_ore"
 
 # 粗核源铁矿簇
 
-原初浆凝胶吞噬铁块后，即会将其转化为粗核源铁矿簇。破坏矿簇会掉落粗核源铁，并进一步烧炼为[核源铁锭](res_ferricore.md)。
+<ItemImage id="justdirethings:gooblock_tier1" scale="1" /> [原初浆凝胶](goo_tier1.md) ＋ <ItemImage id="minecraft:iron_block" scale="1" /> → <ItemImage id="justdirethings:raw_ferricore_ore" scale="1" /> → <ItemImage id="justdirethings:raw_ferricore" scale="1" />  →  <ItemImage id="justdirethings:ferricore_ingot" scale="1" />
 
-破坏粗核源铁矿簇时会掉落粗核源铁
+在活跃的凝胶旁放一块铁块。等 120 秒，用合适的镐挖下矿簇。普通采收得到 3～4 份粗核源铁，放进熔炉烧成锭。
 
-<NeiRecipeLink id="justdirethings:raw_ferricore_ore">在 NEI 中查看配方</NeiRecipeLink>
+<ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [核源铁锭](res_ferricore.md)  ·  <ItemImage id="justdirethings:clickert1" scale="1" /> [初级点击器](mach_clickert1.md)  ·  <NeiRecipeLink id="justdirethings:raw_ferricore_ore">查看 NEI</NeiRecipeLink>
+
+---
+
+<ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [资源](resources.md)  ·  [返回首页](index.md)

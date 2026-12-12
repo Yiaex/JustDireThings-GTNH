@@ -9,12 +9,18 @@ item_id: "justdirethings:upgrade_stepheight"
 
 # Step Height
 
+<ItemImage id="justdirethings:upgrade_stepheight" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_stepheight">Show recipes in NEI</NeiRecipeLink>
+
 Automatically step up 1 block
 
 ## Compatible gear
 
-[Blazegold Boots](armor_blazegold_boots.md) · [Celestigem Boots](armor_celestigem_boots.md) · [Eclipse Alloy Boots](armor_eclipsealloy_boots.md) · [Ferricore Boots](armor_ferricore_boots.md)
+<ItemImage id="justdirethings:blazegold_boots" scale="1" /> [Blazegold Boots](armor_blazegold_boots.md)  ·  <ItemImage id="justdirethings:celestigem_boots" scale="1" /> [Celestigem Boots](armor_celestigem_boots.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:eclipsealloy_boots" scale="1" /> [Eclipse Alloy Boots](armor_eclipsealloy_boots.md)  ·  <ItemImage id="justdirethings:ferricore_boots" scale="1" /> [Ferricore Boots](armor_ferricore_boots.md)
 
-<NeiRecipeLink id="justdirethings:upgrade_stepheight">Recipes in NEI</NeiRecipeLink>
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
+
+---
+
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrades](upgrades.md)  ·  [Home](index.md)

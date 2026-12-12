@@ -1,52 +1,79 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package dev.jdtgtnh.client;
 
-import java.util.Locale;
 import dev.jdtgtnh.time.TimeWand;
-import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.entity.Entity;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.entity.Render;
+import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
-/** Original TimeWandEntityRender six-face labels and tick/time bars. */
+/** TimeWandEntityRender's two translucent quads and labels on each block face. */
 public final class TimeRenderer extends Render {
-    @Override public void doRender(Entity e,double x,double y,double z,float yaw,float partial) {
-        TimeWand.Acceleration field=(TimeWand.Acceleration)e;
-        String mult="x"+field.rate();
-        String time=String.format(Locale.ROOT,"%.2fs",field.remaining()/20F);
-        GL11.glPushAttrib(GL11.GL_ENABLE_BIT|GL11.GL_COLOR_BUFFER_BIT|GL11.GL_DEPTH_BUFFER_BIT|GL11.GL_CURRENT_BIT);
+    @Override public void doRender(Entity e, double x, double y, double z, float yaw, float partial) {
+        TimeWand.Acceleration field = (TimeWand.Acceleration)e;
+        int remaining = field.remaining();
+        if (field.isDead || remaining <= 0) return;
+        int rate = field.rate();
+        String mult = "x" + rate;
+        int fraction = (remaining % 20) * 5;
+        String time = remaining / 20 + "." + (fraction < 10 ? "0" : "") + fraction + "s";
+        FontRenderer font = Minecraft.getMinecraft().fontRendererObj;
+        float oldX = OpenGlHelper.lastBrightnessX, oldY = OpenGlHelper.lastBrightnessY;
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT
+            | GL11.GL_CURRENT_BIT | GL11.GL_TEXTURE_BIT);
         GL11.glPushMatrix();
         try {
-            GL11.glTranslated(x,y,z);
+            GL11.glTranslated(x, y, z);
+            // An entity centered in an opaque block inherits zero light there. In 1.7.10
+            // disabling GL_LIGHTING does not disable the separate lightmap texture.
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240F, 240F);
+            OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit);
             GL11.glDisable(GL11.GL_LIGHTING);
             GL11.glEnable(GL11.GL_BLEND);
-            GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
-            for(int side=0;side<6;side++){
+            GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+            GL11.glDepthMask(false);
+            GL11.glEnable(GL11.GL_DEPTH_TEST);
+            for (int side = 0; side < 6; side++) {
                 GL11.glPushMatrix();
-                if (side<4)GL11.glRotatef(90*side,0,1,0);
-                else GL11.glRotatef(side==4?90:-90,1,0,0);
-                GL11.glTranslated(0,0,0.505);
-                bar(-0.2F,Integer.numberOfTrailingZeros(field.rate())/8F,0,1);
-                bar(0.1F,field.remaining()/(float)field.duration(),1,0);
-                GL11.glTranslated(0,0,0.006);
-                GL11.glScalef(0.01F,-0.01F,0.01F);
-                FontRenderer font=Minecraft.getMinecraft().fontRendererObj;
-                font.drawString(mult,-13,11,0xFFFFFF);
-                font.drawString(time,-13,-19,0xFFFFFF);
-                GL11.glPopMatrix();
+                try {
+                    if (side < 4) GL11.glRotatef(90 * side, 0, 1, 0);
+                    else GL11.glRotatef(side == 4 ? 90 : -90, 1, 0, 0);
+                    GL11.glTranslated(0, 0, 0.503);
+                    GL11.glDisable(GL11.GL_TEXTURE_2D);
+                    Tessellator t = Tessellator.instance;
+                    t.startDrawingQuads();
+                    t.setBrightness(0x00f000f0);
+                    bar(t, -0.2F, Integer.numberOfTrailingZeros(rate) / 8F, 0x00ff00);
+                    bar(t, 0.1F, remaining / (float)field.duration(), 0xff0000);
+                    t.draw();
+                    GL11.glEnable(GL11.GL_TEXTURE_2D);
+                    GL11.glColor4f(1F, 1F, 1F, 1F);
+                    GL11.glTranslated(0, 0, 0.007);
+                    GL11.glScalef(0.01F, -0.01F, 0.01F);
+                    font.drawString(mult, -font.getStringWidth(mult) / 2, 11, 0xffffffff);
+                    font.drawString(time, -font.getStringWidth(time) / 2, -19, 0xffffffff);
+                } finally { GL11.glPopMatrix(); }
             }
-        } finally {GL11.glPopMatrix();GL11.glPopAttrib();}
+        } finally {
+            GL11.glPopMatrix();
+            GL11.glPopAttrib();
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, oldX, oldY);
+        }
     }
-    private static void bar(float y,float fraction,float r,float g) {
-        GL11.glDisable(GL11.GL_TEXTURE_2D);
-        GL11.glColor4f(r,g,0,0.5F);
-        float x=-0.4F+0.8F*fraction;
-        GL11.glBegin(GL11.GL_QUADS);
-        GL11.glVertex2f(-0.4F,y);GL11.glVertex2f(x,y);GL11.glVertex2f(x,y+0.1F);GL11.glVertex2f(-0.4F,y+0.1F);
-        GL11.glEnd();
-        GL11.glEnable(GL11.GL_TEXTURE_2D);
-        GL11.glColor4f(1,1,1,1);
+
+    private static void bar(Tessellator t, float y, float fraction, int color) {
+        if (fraction <= 0) return;
+        float right = -0.4F + 0.8F * Math.min(1F, fraction);
+        t.setColorRGBA_I(color, 128);
+        t.addVertex(-0.4F, y, 0);
+        t.addVertex(right, y, 0);
+        t.addVertex(right, y + 0.1F, 0);
+        t.addVertex(-0.4F, y + 0.1F, 0);
     }
-    @Override protected ResourceLocation getEntityTexture(Entity entity){return null;}
+
+    @Override protected ResourceLocation getEntityTexture(Entity e) { return null; }
 }

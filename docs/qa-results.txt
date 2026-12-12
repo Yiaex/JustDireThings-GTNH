@@ -1,7 +1,36 @@
-d193b01965bc1572a41618472ef135421799b7428377b278cf672e7d88b7d7e6  justdirethings-gtnh-0.1.0-alpha.2.jar
+27c011afa80cfb0bd0317dbf1ae93f95a5b6c06661899690f3c998008d9fb343  justdirethings-gtnh-0.1.0-alpha.3.jar
 
 [New world]
 Registry 134 + 70 recipes 375 unresolved []
+PASS Guide plateSteel gregtech:gt.metaitem.01:17305
+PASS Guide plateAluminium gregtech:gt.metaitem.01:17019
+PASS Guide plateStainlessSteel gregtech:gt.metaitem.01:17306
+PASS Guide plateTitanium gregtech:gt.metaitem.01:17028
+PASS No inert or liquid acceleration
+PASS No lid-only chest tick
+PASS Broad random tick selection
+PASS Normal Forge ticker selected
+PASS Spawner ticker selected
+PASS Sign without processing rejected
+PASS Command block rejected
+PASS Denied block costs nothing
+PASS Wand tile.furnace 256x
+PASS Furnace close-up rendered
+PASS Wand item.brewingStand 8x
+PASS Hopper accepts a wand
+PASS Wand tile.etfuturum.smoker 8x
+PASS Wand tile.cactus 256x
+PASS Wand blockMachine 8x
+PASS Furnace lighting keeps its original field
+PASS Brewing stand accelerated vs control, remaining 175 / 372
+PASS Hopper delivered 29 items in 29 ticks
+PASS IC2 iron furnace output, progress 0
+PASS Et Futurum smoker survives lighting and cooks beef
+PASS Furnace lit, smelted, cooled and retained 256x
+PASS Brewing stand completes ahead of control
+PASS Cactus random growth, age 9 height 1
+PASS New furnace at old position has no bonus
+PASS Wand draws 1000 mB from a time source
 PASS GT research hook bound
 PASS GT research 7 extra packets, normal time counter
 PASS GT research no repeat bonus
@@ -39,6 +68,7 @@ PASS GT assembler real 32 V source, 1 A tin cable with 1 EU loss
 PASS GT assembler filter recipe 100 ticks at 30 EU/t
 PASS GT assembler 256x bound
 PASS GT primitive 256x actual recipe 1600 ticks in 7 with exact output
+PASS GT client clock labels stay centered on 6 machines
 POWER assembler 256x EUt=30 peak=30 paid=33 ticksAfterCast=32 EU=990 packets=34 minBuffer=545 outputs=32
 PASS GT assembler continuous supply, normal current and buffer
 PASS GT assembler 32 consecutive recipes with one normal tick each after cast
@@ -51,7 +81,6 @@ PASS GT multi furnace 256x full structure and maintenance
 PASS GT controller 1x bound
 PASS GT controller 8x bound
 PASS GT controller 256x bound
-PASS GT client clock labels stay centered on 8 machines
 POWER LV 1x recipe=128 initial=1 ticks=127 paid=127 EUt=4 peak=4 EU=508 packets=17 loss=1 stalls=0 stutter=false
 PASS GT 1x one machine tick per world tick
 PASS GT 1x progress and natural outage recovery
@@ -167,7 +196,7 @@ PASS advanced Waila speed warning
 PASS advanced discharged EV tool refused
 PASS advanced Waila charge warning
 PASS advanced cancelled break leaves pick and block intact
-PASS advanced machine harvest 4
+PASS advanced machine harvest 3
 PASS advanced breaker skips tile inventory
 PASS advanced block sensor signal 15
 PASS advanced block sensor cleared
@@ -223,8 +252,8 @@ PASS MV no wrong activation 1xgt.metaitem.01@17019
 PASS MV two right clicks cost one ration
 PASS MV input placement
 PASS MV resource conversion in 1200 ticks plus finish check
-PASS MV actual cluster harvest 3
-PASS MV furnace whole batch 3
+PASS MV actual cluster harvest 4
+PASS MV furnace whole batch 4
 PASS MV reclaim exhausted goo for next tier
 PASS HV wrong plate rejected
 PASS HV accepts nano processor only for HV
@@ -240,7 +269,7 @@ PASS HV no wrong activation 1xgt.metaitem.01@17306
 PASS HV two right clicks cost one ration
 PASS HV input placement
 PASS HV resource conversion in 960 ticks plus finish check
-PASS HV actual cluster harvest 3
+PASS HV actual cluster harvest 4
 PASS HV reclaim exhausted goo for next tier
 PASS EV wrong plate rejected
 PASS EV accepts nano processor only for HV
@@ -256,8 +285,8 @@ PASS EV no wrong activation 1xgt.metaitem.01@17028
 PASS EV two right clicks cost one ration
 PASS EV input placement
 PASS EV resource conversion in 480 ticks plus finish check
-PASS EV actual cluster harvest 3
-PASS EV furnace whole batch 3
+PASS EV actual cluster harvest 4
+PASS EV furnace whole batch 4
 PASS EV reclaim exhausted goo for next tier
 PASS real End biome chylex.hee.world.biome.BiomeGenHardcoreEnd
 PASS real overworld to nether crystal swap
@@ -288,12 +317,12 @@ PASS crystal growth 2
 PASS crystal growth 3
 PASS mature crystal
 PASS crystal regrowth
-BENCH idle 1 avg_us=0.445 p95_us=0.400 max_us=11.300
-BENCH idle 16 avg_us=4.379 p95_us=5.100 max_us=19.000
-BENCH idle 64 avg_us=18.600 p95_us=23.700 max_us=43.700
-BENCH six 1 avg_us=0.691 p95_us=0.600 max_us=25.800
-BENCH six 16 avg_us=5.193 p95_us=7.100 max_us=32.300
-BENCH six 64 avg_us=26.295 p95_us=39.500 max_us=208.200
+BENCH idle 1 avg_us=0.447 p95_us=0.500 max_us=2.000
+BENCH idle 16 avg_us=5.898 p95_us=7.900 max_us=119.500
+BENCH idle 64 avg_us=21.857 p95_us=27.600 max_us=144.000
+BENCH six 1 avg_us=0.480 p95_us=0.500 max_us=20.100
+BENCH six 16 avg_us=6.287 p95_us=8.200 max_us=105.200
+BENCH six 64 avg_us=29.595 p95_us=40.200 max_us=300.500
 PASS benchmark all 384 faces running
 PASS blast 0
 PASS vanilla furnace burn time 0 4800
@@ -429,7 +458,7 @@ PASS wand duration cap stays at 600
 PASS gate opens
 PASS gate restores after 100 ticks
 PASS only one mob release
-PASS portal transit and cooldown x=-280.5
+PASS portal transit and cooldown x=-272.5
 PASS close linked pair
 PASS reject ability on unequipped copy
 PASS active shield cost 5000
@@ -468,6 +497,7 @@ NEI mining dev.jdtgtnh.client.NEIJustDireThingsConfig$Mining count 8
 PASS NEI mining 8 recipes
 NEI feeding dev.jdtgtnh.client.NEIJustDireThingsConfig$Feeding count 4
 PASS NEI feeding 4 recipes
+PASS NEI feed tooltip 原初浆饲料
 PASS original JDT registry 68 blocks / 186 items / 199 unique names; missing []
 PASS client item names; untranslated []
 PASS inventory icon lookup; custom renderers 16, missing []
@@ -536,10 +566,49 @@ PASS open portable 3
 PASS quick move, held slot locked 3
 PASS EV bow canister in NBT
 PASS EV bow 25 + 25 + 50 mB
+PASS Feed 1 name and animated sprite 原初浆饲料 justdirethings:goo_feed_1
+PASS Feed 1 distinct animated silhouette 122/256
+PASS Fungus placement 1
+PASS Feed 2 name and animated sprite 烈焰蕾饲料 justdirethings:goo_feed_2
+PASS Feed 2 distinct animated silhouette 122/256
+PASS Fungus placement 2
+PASS Feed 3 name and animated sprite 虚空辉饲料 justdirethings:goo_feed_3
+PASS Feed 3 distinct animated silhouette 122/256
+PASS Fungus placement 3
+PASS Feed 4 name and animated sprite 暗影脉饲料 justdirethings:goo_feed_4
+PASS Feed 4 distinct animated silhouette 122/256
+PASS Fungus placement 4
+PASS Modern sound pool justdirethings:block.note_block.iron_xylophone 1
+PASS Modern sound pool justdirethings:block.fungus.place 6
+PASS Modern sound pool justdirethings:block.fungus.break 6
+PASS Modern sound pool justdirethings:block.fungus.step 12
+PASS Modern sound pool justdirethings:block.sculk.spread 5
+PASS Modern sound pool justdirethings:block.sculk.break 14
+PASS Modern sound pool justdirethings:entity.vex.death 2
+PASS Modern sound pool justdirethings:item.bucket.fill 3
+PASS Wand client audio pitches [31, 44, 50, 56, 59, 66, 74, 84, 89] expected [44, 50, 56, 59, 66, 74, 84, 89]
+PASS Time fluid pickup playback
+PASS Goo client playback justdirethings:block.fungus.place
+PASS Goo client playback justdirethings:block.sculk.spread
+PASS Goo client playback justdirethings:block.sculk.break
+PASS Goo client playback justdirethings:entity.vex.death
+Sound sources {justdirethings:entity.vex.death=[15], justdirethings:block.note_block.iron_xylophone=[31, 44, 50, 56, 59, 66, 74, 84, 89], justdirethings:block.fungus.place=[50], justdirethings:block.sculk.break=[63], justdirethings:block.sculk.spread=[31], justdirethings:beep=[75], justdirethings:item.bucket.fill=[63]}
+PASS No substituted sample when the modern sound library is missing
 PASS GuideNH local pages 167
 PASS GuideNH compiled 167
 PASS GuideNH screen opens
-PASS Guide first page justdirethings:index.md
+PASS Guide first page
+PASS Guide opens goo_basics
+PASS Guide opens item_time_wand
+PASS Guide opens mach_clickert1
+PASS Guide opens res_time_crystal
+PASS Guide opens tools
+PASS Guide opens upgrade_basics
+PASS Guide opens mach_basics
+PASS Guide opens mach_simple_controls
+PASS Guide opens mach_advanced_controls
+PASS Guide opens misc
+PASS Guide opens justdirethings:res_time_fluid.md
 PASS guide navigate justdirethings:goo_tier4.md
 NEI link NeiLinkTarget[action=recipes, itemId=justdirethings:gooblock_tier4, handlerId=null] true
 PASS guide to NEI codechicken.nei.recipe.GuiCraftingRecipe
@@ -564,20 +633,20 @@ PASS saved T3 partial iron conversion
 PASS saved T4 partial iron conversion
 PASS saved paired swappers
 PASS GT saved field on active electric furnace
-FINISHED passed=539 failed=0
+FINISHED passed=607 failed=0
 
 [Second process]
 Registry 134 + 70 recipes 375 unresolved []
-PASS T1 restored partial job 2252
+PASS T1 restored partial job 2253
 PASS T1 restored timing
 PASS T1 restored job completed
-PASS T2 restored partial job 2104
+PASS T2 restored partial job 2106
 PASS T2 restored timing
 PASS T2 restored job completed
-PASS T3 restored partial job 1660
+PASS T3 restored partial job 1665
 PASS T3 restored timing
 PASS T3 restored job completed
-PASS T4 restored partial job 920
+PASS T4 restored partial job 930
 PASS T4 restored timing
 PASS T4 restored job completed
 PASS reloaded clicker kind, RF and owner
@@ -589,6 +658,72 @@ PASS reloaded paired swappers
 PASS reloaded fluid tank
 PASS reloaded player inventory
 PASS GT reloaded exactly one 2x field and furnace
-PASS GT after reload 2 progress per one 4 EU payment, 87 to 89
+PASS GT after reload 2 progress per one 4 EU payment, 85 to 87
+PASS GT identical replacement cannot inherit an active bonus
+FINISHED passed=23 failed=0
+
+[English client, interface checks only]
+PASS Guide plateSteel gregtech:gt.metaitem.01:17305
+PASS Guide plateAluminium gregtech:gt.metaitem.01:17019
+PASS Guide plateStainlessSteel gregtech:gt.metaitem.01:17306
+PASS Guide plateTitanium gregtech:gt.metaitem.01:17028
+PASS NEI feed tooltip Primogel Feed
+PASS Feed 1 name and animated sprite Primogel Feed justdirethings:goo_feed_1
+PASS Feed 1 distinct animated silhouette 122/256
+PASS Feed 2 name and animated sprite Blazebloom Feed justdirethings:goo_feed_2
+PASS Feed 2 distinct animated silhouette 122/256
+PASS Feed 3 name and animated sprite VoidShimmer Feed justdirethings:goo_feed_3
+PASS Feed 3 distinct animated silhouette 122/256
+PASS Feed 4 name and animated sprite Shadowpulse Feed justdirethings:goo_feed_4
+PASS Feed 4 distinct animated silhouette 122/256
+PASS Modern sound pool justdirethings:block.note_block.iron_xylophone 1
+PASS Modern sound pool justdirethings:block.fungus.place 6
+PASS Modern sound pool justdirethings:block.fungus.break 6
+PASS Modern sound pool justdirethings:block.fungus.step 12
+PASS Modern sound pool justdirethings:block.sculk.spread 5
+PASS Modern sound pool justdirethings:block.sculk.break 14
+PASS Modern sound pool justdirethings:entity.vex.death 2
+PASS Modern sound pool justdirethings:item.bucket.fill 3
+Sound sources {justdirethings:entity.vex.death=[15], justdirethings:block.note_block.iron_xylophone=[31, 44, 50, 56, 59, 66, 74, 84, 89], justdirethings:block.fungus.place=[50], justdirethings:block.sculk.break=[63], justdirethings:block.sculk.spread=[31], justdirethings:beep=[75], justdirethings:item.bucket.fill=[63]}
+PASS GuideNH local pages 167
+PASS GuideNH compiled 167
+PASS GuideNH screen opens
+PASS Guide first page
+PASS Guide opens goo_basics
+PASS Guide opens item_time_wand
+PASS Guide opens mach_clickert1
+PASS Guide opens res_time_crystal
+PASS Guide opens tools
+PASS Guide opens upgrade_basics
+PASS Guide opens mach_basics
+PASS Guide opens mach_simple_controls
+PASS Guide opens mach_advanced_controls
+PASS Guide opens misc
+PASS Guide opens justdirethings:res_time_fluid.md
+
+[Load a fixture created by 0.1.0-alpha.2]
+Registry 134 + 70 recipes 375 unresolved []
+PASS T1 restored partial job 2195
+PASS T1 restored timing
+PASS T1 restored job completed
+PASS T2 restored partial job 1990
+PASS T2 restored timing
+PASS T2 restored job completed
+PASS T3 restored partial job 1375
+PASS T3 restored timing
+PASS T3 restored job completed
+PASS T4 restored partial job 350
+PASS T4 restored timing
+PASS T4 restored job completed
+PASS reloaded clicker kind, RF and owner
+PASS reloaded clicker supply and ghost filter
+PASS reloaded control, interval, radius and offset
+PASS reloaded holder
+PASS reloaded T4 soil inventory
+PASS reloaded paired swappers
+PASS reloaded fluid tank
+PASS reloaded player inventory
+PASS GT reloaded exactly one 2x field and furnace
+PASS GT after reload 2 progress per one 4 EU payment, 72 to 74
 PASS GT identical replacement cannot inherit an active bonus
 FINISHED passed=23 failed=0

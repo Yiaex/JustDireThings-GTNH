@@ -9,12 +9,20 @@ item_id: "justdirethings:celestigem_pickaxe"
 
 # Celestigem Pickaxe
 
-Capacity of 10,000 RF. Charge it before use. [Energy Transmitter](mach_energytransmitter.md)
+<ItemImage id="justdirethings:celestigem_pickaxe" scale="2" />  ·  <NeiRecipeLink id="justdirethings:celestigem_pickaxe">Show recipes in NEI</NeiRecipeLink>
+
+Capacity of 10,000 RF. Charge it before use. <ItemImage id="justdirethings:energytransmitter" scale="1" /> [Energy Transmitter](mach_energytransmitter.md)
 
 ## Compatible upgrades
 
-[Drop Teleport](upgrade_dropteleport.md) · [Hammer](upgrade_hammer.md) · [Ore Miner](upgrade_oreminer.md) · [Ore Scanner](upgrade_orescanner.md) · [Smelter](upgrade_smelter.md)
+<ItemImage id="justdirethings:upgrade_dropteleport" scale="1" /> [Drop Teleport](upgrade_dropteleport.md)  ·  <ItemImage id="justdirethings:upgrade_hammer" scale="1" /> [Hammer](upgrade_hammer.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:upgrade_oreminer" scale="1" /> [Ore Miner](upgrade_oreminer.md)  ·  <ItemImage id="justdirethings:upgrade_orescanner" scale="1" /> [Ore Scanner](upgrade_orescanner.md)
 
-<NeiRecipeLink id="justdirethings:celestigem_pickaxe">Recipes in NEI</NeiRecipeLink>
+<ItemImage id="justdirethings:upgrade_smelter" scale="1" /> [Smelter](upgrade_smelter.md)
+
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
+
+---
+
+<ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [Tools](tools.md)  ·  [Home](index.md)

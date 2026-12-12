@@ -9,12 +9,16 @@ item_id: "justdirethings:upgrade_debuffremover"
 
 # Debuff Remover
 
+<ItemImage id="justdirethings:upgrade_debuffremover" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_debuffremover">Show recipes in NEI</NeiRecipeLink>
+
 Activate to Remove negative effects
 
 ## Compatible gear
 
-[Eclipse Alloy Helmet](armor_eclipsealloy_helmet.md)
+<ItemImage id="justdirethings:eclipsealloy_helmet" scale="1" /> [Eclipse Alloy Helmet](armor_eclipsealloy_helmet.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
 
-<NeiRecipeLink id="justdirethings:upgrade_debuffremover">Recipes in NEI</NeiRecipeLink>
+---
+
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrades](upgrades.md)  ·  [Home](index.md)

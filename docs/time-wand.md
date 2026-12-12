@@ -1,10 +1,28 @@
 # 时间手杖与 GregTech 供电
 
-适用于 Just Dire Things · GTNH 0.1.0-alpha.2、GTNH 2.9.2 和 GregTech 5.09.54.277。
+适用于 Just Dire Things · GTNH 0.1.0-alpha.3、GTNH 2.9.2 和 GregTech 5.09.54.277。
+
+## 什么可以加速
+
+- **普通方块实体**　参考 JDT 的 [MiscTools](https://github.com/Direwolf20-MC/JustDireThings/blob/596d7800b2f05662cbb7b8d199555ea1d79c03e5/src/main/java/com/direwolf20/justdirethings/util/MiscTools.java)，检查服务端是否有更新逻辑。普通熔炉、Et Futurum 烟熏炉和酿造台、漏斗、JDT 凝胶等每刻最多补上倍率减一的更新。IC2 Experimental 把自己的加工机单独登记到更新列表，专门支持铁炉、标准加工机、感应炉和高炉。非 GT 设备消耗的燃料或电量可能随之上升。
+- **随机刻方块**　作物、仙人掌等每次额外机会按 1/1365 概率执行一次随机更新。256 倍并不代表每刻强制生长 256 次。方块自己的光照、水分和空间条件仍然有效。
+- **GT 机器**　只加速符合条件的工作进度。不会对 GT 线缆、仓室、发电机或未支持的 GT 主机补发整机更新。禁用 GT 适配后，GT 仍不会走普通机器的路径。
+- **限制**　不处理 AE2 网络、命令方块、仅有开盖动画的箱子、悖论机、替换器、玩家访问器和物品栏存储器。每个普通目标执行额外更新后会检查是否用完 1 毫秒的预算。耗时过长时减少当刻补发次数，已开始的一次更新会执行完。依靠世界时间或独立网络调度的方块可能只响应部分倍率。不同模组需要实机验证。
+
+需要单独排除某个方块时，在 `config/justdirethings.cfg` 的 `timewand` 区段编辑 `S:denyBlocks`，按每行一个方块注册名填写，重启后生效。例如普通熔炉的点燃与熄灭状态是两个注册名，需同时写入。
+
+```text
+S:denyBlocks <
+    minecraft:furnace
+    minecraft:lit_furnace
+>
+```
 
 ## 怎么用
 
-给时间手杖充 RF、装入时间流体，右击正在加工的 GT 单方块或控制器。潜行右击储罐可补液。手杖需要操作者有使用权限。停机、缺电恢复中、空闲、时长只有 1 刻的配方或不支持的目标都不会收取新的加速费用。
+给时间手杖充 RF，右击时间流体源或潜行右击储罐补液。对准想加速的方块右击。操作 GT 机器时，需要有使用权限并点正在加工的单方块或主机。停机、缺电恢复中、空闲、时长只有 1 刻的 GT 配方或不支持的目标都不会收取新的加速费用。
+
+[手杖消耗表和试听入口](images/time-wand.png) · [普通熔炉俯视图](images/wand-top.png)
 
 初始时长 600 刻，20 TPS 下为 30 秒。同一台机器只有一个加速效果。每次升级补回缺失时长的一半，向下取整。例如已用 40 刻，升级后还剩 580 刻，立刻再升级剩 590 刻。达到上限、RF 或时间流体不足时保持原档位。等待配方和停机期间仍会倒计时。
 
@@ -31,7 +49,6 @@
 - 标准耗电多方块在 `onRunningTick` 成功、污染等检查通过后推进。末步由 GT 自己执行，最多推进到本次配方的结束点。多余加速不会带到下一份。
 - 土高炉按正常结构检查结果推进。研究站按有效算力包扣减剩余计算量，算力低于门槛时没有额外计算。高级装配线只缩短当刻已工作的工位时间，保留最后一步给 GT 处理交接、堵塞和出料。
 - 手杖不重复调用 GT 的 `updateEntity()`，也不写入储电量、电压、电流、配方 EU/t、并行数或仓室库存。每份加速仅适用于该世界刻和该机器的下一次更新。过期后不补发。拆换机器会终止原效果，正常读档会恢复计时。
-- GT 线缆、仓室、发电机、AE2 网络以及未适配的自定义控制器不接受通用额外更新。JDT 凝胶、选定机器和普通熔炉使用补充更新，按倍率减去世界已有的一次更新。每四次检查一次 1 毫秒时间预算。指定植物等按 JDT 的随机刻概率处理，实际生长时间会浮动。
 
 **供电仍须满足机器自身的需求。** 同一条线上的其他机器同时开工、线损过大、切换到更高功率的配方，以及流水线同时运行更多工位，都可能让总负载上升。手杖不替代稳压、布线和供能。其他加速模组若独立重复更新 GT 机器，也可能增加耗电。
 
@@ -58,7 +75,7 @@
 
 ## 维护者参考
 
-- [手杖和加速实体](../src/main/java/dev/jdtgtnh/time/TimeWand.java) · [GT 目标和运行条件](../src/main/java/dev/jdtgtnh/time/GtTime.java) · [单刻进度计算](../src/main/java/dev/jdtgtnh/core/TimeGrant.java)
+- [目标判定](../src/main/java/dev/jdtgtnh/time/WandTargets.java) · [手杖和加速实体](../src/main/java/dev/jdtgtnh/time/TimeWand.java) · [GT 目标和运行条件](../src/main/java/dev/jdtgtnh/time/GtTime.java) · [单刻进度计算](../src/main/java/dev/jdtgtnh/core/TimeGrant.java)
 - [单方块挂接点](../src/main/java/dev/jdtgtnh/mixin/BasicMachineMixin.java) · [多方块挂接点](../src/main/java/dev/jdtgtnh/mixin/MultiblockMixin.java) · [复测步骤](build.md)
 - [JDT 原版时间手杖](https://github.com/Direwolf20-MC/JustDireThings/blob/596d7800b2f05662cbb7b8d199555ea1d79c03e5/src/main/java/com/direwolf20/justdirethings/common/items/TimeWand.java) · [NH-Utilities 时间之瓶的 GT 实现](https://github.com/Keriils/NH-Utilities/blob/70bacff70a195d0ee43f92de9cfa46e7c5428e96/src/main/java/com/xir/NHUtilities/mixins/late/GregTech/BaseMetaTileEntityAcceleration_Mixin.java)
 - [目标版本 GT 单方块](https://github.com/GTNewHorizons/GT5-Unofficial/blob/40600863d6bf33b584f176ebc4a83904b11ef6b9/src/main/java/gregtech/api/metatileentity/implementations/MTEBasicMachine.java#L596-L639) · [目标版本 GT 多方块](https://github.com/GTNewHorizons/GT5-Unofficial/blob/40600863d6bf33b584f176ebc4a83904b11ef6b9/src/main/java/gregtech/api/metatileentity/implementations/MTEMultiBlockBase.java#L836-L906)

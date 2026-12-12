@@ -9,6 +9,12 @@ item_id: "justdirethings:polymorphic_wand_v2"
 
 # Adv. Polymorphic Wand
 
+<ItemImage id="justdirethings:polymorphic_wand_v2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:polymorphic_wand_v2">Show recipes in NEI</NeiRecipeLink>
+
 Sneak-use on a mob to sample its form.
 
-<NeiRecipeLink id="justdirethings:polymorphic_wand_v2">Recipes in NEI</NeiRecipeLink>
+<RecipeFor id="justdirethings:polymorphic_wand_v2" fallbackText="Check this item in NEI." />
+
+---
+
+<ItemImage id="justdirethings:voidshift_wand" scale="1" /> [Items](items.md)  ·  [Home](index.md)

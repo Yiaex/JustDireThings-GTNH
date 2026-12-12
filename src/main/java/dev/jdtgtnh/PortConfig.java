@@ -1,6 +1,10 @@
 package dev.jdtgtnh;
 
 import java.io.File;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 import net.minecraftforge.common.config.Configuration;
 
 public final class PortConfig {
@@ -9,6 +13,7 @@ public final class PortConfig {
     public static boolean showCooldowns;
     public static int overlayX, overlayY;
     public static boolean enableGregTechTimeWand;
+    public static Set<String> timeDenyBlocks = Collections.emptySet();
     public static boolean allowGooDeath;
     public static boolean useDragonBreath;
     public static boolean useEndStone;
@@ -23,6 +28,12 @@ public final class PortConfig {
         overlayY = cfg.getInt("overlayY","client",70,0,500,"Pixels from the bottom of the screen.");
         enableGregTechTimeWand = cfg.getBoolean("enableGregTech", "timewand", true,
             "Only accelerate progress after a valid GregTech working tick. Never repeat a GT tile tick.");
+        Set<String> denied = new HashSet<>();
+        for (String id : cfg.getStringList("denyBlocks", "timewand", new String[0],
+            "Extra block registry names that reject acceleration, one modid:block per line (all metadata).")) {
+            if (!id.trim().isEmpty()) denied.add(id.trim().toLowerCase(Locale.ROOT));
+        }
+        timeDenyBlocks = Collections.unmodifiableSet(denied);
         allowGooDeath = cfg.getBoolean("canExhaust", "goo", true, "A newly placed goo always needs its first feeding.");
         deathChance = cfg.getFloat("exhaustionChance", "goo", 0.1F, 0F, 1F,
             "Chance per successfully converted block. Jobs already underway still finish.");

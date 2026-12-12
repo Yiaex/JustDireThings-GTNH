@@ -9,8 +9,24 @@ item_id: "justdirethings:time_crystal"
 
 # Time Crystals
 
-Use EV goo on budding amethyst. Let the new block absorb energy first in the Overworld, then in the Nether and finally in the End. Move it with [swappers](mach_blockswappert1.md). Mining destroys it, even with Silk Touch.
+<ItemImage id="justdirethings:gooblock_tier4" scale="1" /> [Shadowpulse Goo](goo_tier4.md) → <ItemImage id="justdirethings:time_crystal_budding_block" scale="1" /> Budding time crystal
 
-Wait for four stages of bud growth before harvesting the crystal. Each growth has a 5% chance to restart the dimension cycle. A time crystal block can also become a new budding block with EV goo.
+Place budding amethyst next to active Shadowpulse goo. A plain amethyst block will not work. Once converted, move the same budding block with a pair of swappers. Keep both chunks loaded.
 
-<NeiRecipeLink id="justdirethings:time_crystal">Recipes in NEI</NeiRecipeLink>
+<ItemImage id="justdirethings:blockswappert1" scale="1" /> [Simple Swapper](mach_blockswappert1.md)  ·  <ItemImage id="justdirethings:ferricore_wrench" scale="1" /> [Ferricore Wrench](item_ferricore_wrench.md)
+
+## Follow the color changes
+
+| Step | Dimension | Next |
+| --- | --- | --- |
+| <ItemImage id="justdirethings:time_crystal_budding_block:0" scale="1" />  1 | Overworld | Move to the Nether |
+| <ItemImage id="justdirethings:time_crystal_budding_block:1" scale="1" />  2 | Nether | Move to the End |
+| <ItemImage id="justdirethings:time_crystal_budding_block:2" scale="1" />  3 | End | Keep a face clear for buds |
+
+Only the fourth growth stage drops a crystal. After a successful growth there is a 5% chance the budding block resets. You can also convert a time crystal block into a new seed.
+
+<ItemImage id="justdirethings:time_fluid_bucket" scale="1" /> [Time Fluid](res_time_fluid.md) → <ItemImage id="justdirethings:time_wand" scale="1" /> [Time Wand](item_time_wand.md)
+
+---
+
+<ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [Resources](resources.md)  ·  [Home](index.md)

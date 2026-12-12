@@ -9,12 +9,16 @@ item_id: "justdirethings:ferricore_sword"
 
 # Ferricore Sword
 
+<ItemImage id="justdirethings:ferricore_sword" scale="2" />  ·  <NeiRecipeLink id="justdirethings:ferricore_sword">Show recipes in NEI</NeiRecipeLink>
+
 Repair with Ferricore on an anvil.
 
 ## Compatible upgrades
 
-[Mob Scanner](upgrade_mobscanner.md)
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Mob Scanner](upgrade_mobscanner.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
 
-<NeiRecipeLink id="justdirethings:ferricore_sword">Recipes in NEI</NeiRecipeLink>
+---
+
+<ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [Tools](tools.md)  ·  [Home](index.md)

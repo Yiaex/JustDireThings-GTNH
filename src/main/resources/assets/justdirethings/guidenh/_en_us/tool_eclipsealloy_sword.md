@@ -9,12 +9,18 @@ item_id: "justdirethings:eclipsealloy_sword"
 
 # Eclipse Alloy Sword
 
-Capacity of 500,000 RF. Charge it before use. [Energy Transmitter](mach_energytransmitter.md)
+<ItemImage id="justdirethings:eclipsealloy_sword" scale="2" />  ·  <NeiRecipeLink id="justdirethings:eclipsealloy_sword">Show recipes in NEI</NeiRecipeLink>
+
+Capacity of 500,000 RF. Charge it before use. <ItemImage id="justdirethings:energytransmitter" scale="1" /> [Energy Transmitter](mach_energytransmitter.md)
 
 ## Compatible upgrades
 
-[Cauterize Wounds](upgrade_cauterizewounds.md) · [Drop Teleport](upgrade_dropteleport.md) · [Glowing](upgrade_glowing.md) · [Smoker](upgrade_smoker.md)
+<ItemImage id="justdirethings:upgrade_cauterizewounds" scale="1" /> [Cauterize Wounds](upgrade_cauterizewounds.md)  ·  <ItemImage id="justdirethings:upgrade_dropteleport" scale="1" /> [Drop Teleport](upgrade_dropteleport.md)
 
-[Upgrade Basics](upgrade_basics.md)
+<ItemImage id="justdirethings:upgrade_glowing" scale="1" /> [Glowing](upgrade_glowing.md)  ·  <ItemImage id="justdirethings:upgrade_smoker" scale="1" /> [Smoker](upgrade_smoker.md)
 
-<NeiRecipeLink id="justdirethings:eclipsealloy_sword">Recipes in NEI</NeiRecipeLink>
+<ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
+
+---
+
+<ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [Tools](tools.md)  ·  [Home](index.md)

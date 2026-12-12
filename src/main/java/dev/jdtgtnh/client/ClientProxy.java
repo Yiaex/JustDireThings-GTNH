@@ -26,7 +26,10 @@ public final class ClientProxy extends CommonProxy {
         net.minecraft.client.Minecraft.getMinecraft().displayGuiScreen(
             new net.minecraft.client.gui.GuiScreenBook(reader,book,false));
     }
-    @Override public void preInit() {ModelRenderer.register();}
+    @Override public void preInit() {
+        ModernSoundPack.install();
+        ModelRenderer.register();
+    }
     @Override public void init() {
         GearKeys.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new Tooltips());
