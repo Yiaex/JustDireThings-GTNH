@@ -1,11 +1,16 @@
 package dev.jdtgtnh.client;
 
+import dev.jdtgtnh.JdtSounds;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.audio.PositionedSoundRecord;
+import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 /** Native JDT toggle sprites. Plain text controls use the vanilla widgets atlas. */
 public final class JdtButton extends GuiButton {
+    private static final ResourceLocation CLICK = new ResourceLocation(JdtSounds.CLICK);
     public boolean highlighted;
     public String icon, tooltip;
     public int right=-1;
@@ -13,6 +18,9 @@ public final class JdtButton extends GuiButton {
     public JdtButton(int id,int x,int y,int width,int height,String text) { super(id,x,y,width,height,text); }
     public JdtButton icon(String image,String label,boolean on) { icon=image;tooltip=label;lit=on;return this; }
     public JdtButton reverse(int id){right=id;return this;}
+    @Override public void playPressSound(SoundHandler handler) {
+        if (handler.getSound(CLICK)!=null) handler.playSound(PositionedSoundRecord.createPositionedSoundRecord(CLICK,1F));
+    }
     public boolean over(int x,int y){return visible && x>=xPosition && y>=yPosition && x<xPosition+width && y<yPosition+height;}
     @Override public void drawButton(Minecraft mc,int x,int y) {
         if (!visible) return;

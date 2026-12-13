@@ -15,6 +15,10 @@ item_id: "justdirethings:upgrade_hammer"
 
 Tool level, block permissions and harvest rules still apply.
 
+On a hoe, right-click to till the selected square. Blocked and protected cells are skipped.
+
+<ItemImage id="justdirethings:goosoil_tier1" scale="1" /> [Goo soil](goo_soil.md)
+
 ## Compatible gear
 
 <ItemImage id="justdirethings:blazegold_hoe" scale="1" /> [Blazegold Hoe](tool_blazegold_hoe.md)  ·  <ItemImage id="justdirethings:blazegold_pickaxe" scale="1" /> [Blazegold Pickaxe](tool_blazegold_pickaxe.md)

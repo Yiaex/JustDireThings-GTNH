@@ -13,6 +13,8 @@ item_id: "justdirethings:upgrade_lawnmower"
 
 Harvest all nearby grass
 
+Right-click the ability icon in settings to pick the default action for right-clicking air.
+
 ## Compatible gear
 
 <ItemImage id="justdirethings:blazegold_shovel" scale="1" /> [Blazegold Shovel](tool_blazegold_shovel.md)  ·  <ItemImage id="justdirethings:celestigem_paxel" scale="1" /> [Celestigem Paxel](tool_celestigem_paxel.md)

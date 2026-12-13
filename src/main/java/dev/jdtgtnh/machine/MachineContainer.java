@@ -137,7 +137,7 @@ public final class MachineContainer extends Container {
         if (id>=10 && id<=21 && k.area()) {
             int i=(id-10)/2;
             int delta=(id&1)==0?-1:1;
-            if (i<3) s.radius[i]+=delta;
+            if (i<3) s.size[i]+=delta;
             else s.offset[i-3]+=delta;
         } else switch (id) {
             case 0: s.redstone=(s.redstone+1)%4; break;

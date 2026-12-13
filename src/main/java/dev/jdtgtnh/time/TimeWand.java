@@ -50,7 +50,7 @@ public final class TimeWand extends Vessel implements Chargeable {
         if (block.getMaterial().isLiquid() || !w.canMineBlock(p,x,y,z) || !p.canPlayerEdit(x,y,z,side,stack)) return false;
         TileEntity tile=w.getTileEntity(x,y,z);
         if (!valid(block,tile)) { message(p,"time_unsafe"); return false; }
-        if (GtTime.isGT(tile) && !GtTime.mayCast(tile,p)) { message(p,"time_gt_idle"); return true; }
+        if (GtTime.isGT(tile) && !GtTime.mayCast(tile,p)) { message(p,"time_gt_access"); return true; }
         Acceleration field=null;
         for (Object o:w.getEntitiesWithinAABB(Acceleration.class,AxisAlignedBB.getBoundingBox(x,y,z,x+1,y+1,z+1))) {
             Acceleration existing=(Acceleration)o;

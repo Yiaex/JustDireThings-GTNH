@@ -184,11 +184,11 @@ class Book:
             recipe_link(self.icon('item_time_wand'), 'Craft the wand' if en else '手杖配方'),
             '## Charge and cast' if en else '## 充能与施放',
             ('1. Charge with RF. Use the wand on a time fluid source or sneak-use it on a tank.\n'
-             '2. Right-click a ticking block, a crop or a working GT controller. Each further click doubles the speed.\n'
+             '2. Right-click a crop, ticking block or compatible GT machine. Each click doubles the speed. You can cast before inserting a recipe.\n'
              '3. Read the green bar for speed and the red bar for time. You start with 30 seconds. '
              'Each upgrade restores half of the time already spent.') if en else
             ('1. 给手杖充 RF。对准时间流体源右击吸取，或潜行右击装有时间流体的储罐。\n'
-             '2. 右击作物、熔炉等方块，或正在加工的 GT 单方块和多方块主机。每点一次，倍率翻倍。\n'
+             '2. 对作物、熔炉、GT 加工机或多方块主机右击，每点一次倍率翻倍。可以先加速，再放入原料。\n'
              '3. 绿条表示倍率，红条表示剩余时间。初始 30 秒，每次升档补回已用时间的一半。'),
             '## Cost per click' if en else '## 每次升档的消耗',
             table(('Speed', 'RF', 'Fluid', 'Speed', 'RF', 'Fluid') if en else ('倍率', '电量 (RF)', '时间流体', '倍率', '电量 (RF)', '时间流体'),
@@ -196,6 +196,8 @@ class Book:
             ('Total to 256×' if en else '升至 256 倍共需') + '  **51,000 RF** + **255 mB**',
             sample('block.note_block.iron_xylophone', '0.707107', 'Play 2×' if en else '试听 2 倍') + '  ·  ' +
             sample('block.note_block.iron_xylophone', '1.414214', 'Play 256×' if en else '试听 256 倍'),
+            ('The timer starts on the first click. Idle time still counts. Extra progress starts automatically when GT processes a powered recipe.'
+             if en else '第一次右击就开始计时，等待原料也会消耗剩余时间。机器开工并成功扣电后，额外进度才生效。'),
             '## Does it overload the cable?' if en else '## 导线会过载吗',
             ('A GT assembler drawing 30 EU/t still draws 30 EU/t at 8× on the same recipe and parallel count. '
              'The wand grants up to seven extra steps after the machine has paid for one tick. '
@@ -254,6 +256,27 @@ class Book:
              '先把一个多态催化剂丢进静止的水源。等它变成多态流体，再往同一格丢一枚时间水晶。反应完成后用时间手杖或桶收取。流动液体不参与反应。'),
             j('item_time_wand') + '  ·  ' + j('mach_droppert1') + '  ·  ' + j('mach_fluidcollectort1')]
 
+    def farm(self):
+        en, j = self.en, self.jump
+        hoes = ['tool_' + metal + '_hoe' for metal in ('ferricore', 'blazegold', 'celestigem', 'eclipsealloy')]
+        soil = [MOD + 'goosoil_tier' + str(i + 1) for i in range(4)]
+        rates = ['Manual' if en else '手动收获', '4 t', '2 t', '1 t']
+        return [
+            '## Prepare the field' if en else '## 先开垦，再播种',
+            ('Use an enabled JDT hoe on grass, dirt or farmland. Keep water within four blocks for bonus growth. '
+             'Install Hammer to till a square. Charge or repair the hoe first.' if en else
+             '开启 JDT 锄头功能，右击草方块、泥土或耕地。四格内放水可加快生长。装上重锤可以一次开垦多格，先给锄头充电或修复。'),
+            table(('Tier', 'Soil and hoe', 'Max. area', 'Harvest check') if en else ('阶段', '耕地与锄头', '最大开垦面积', '成熟检查间隔'),
+                  [(stage(i), picture(soil[i]) + '  ' + j(hoes[i]), f'{2*i+1} × {2*i+1}', rates[i]) for i in range(4)]),
+            '## What to plant' if en else '## 两种种法',
+            picture('minecraft:wheat_seeds') + (' Plant wheat directly. From MV on, the soil keeps one seed for replanting and drops the rest.'
+                if en else ' 直接播种小麦。从 MV 开始，耕地自动留一粒种子补种，剩下的产物落在地上。'),
+            ('**CropsNH**  Place sticks first, then plant. Harvest keeps the seed and its stats. The original growth conditions apply. '
+             'Breeding sticks, weeds and sick plants are left alone.' if en else
+             '**CropsNH**  先放作物架，再播种。自动收获保留植株和属性，仍需满足作物自身的生长条件。杂交架、杂草和病株不会被收割。'),
+            picture('minecraft:wheat') + '  →  ' + j('mach_itemcollector') + '  →  ' + picture('minecraft:chest') + '  ·  ' +
+            j('upgrade_hammer') + '  ·  ' + sample('item.hoe.till', '1', 'Hear tilling' if en else '试听耕作音效')]
+
     def gear(self, key):
         en, j = self.en, self.jump
         armor = key == 'armor_basics'
@@ -265,7 +288,7 @@ class Book:
             (settings, 'Configure your held tool' if en else '打开手持装备设置'),
             ('Shift + ' + settings, 'Configure equipped armor' if en else '优先打开身上穿的盔甲'),
             (bind('use'), 'Use the bound ability, or switch the tool on or off' if en else '使用手持物品绑定的能力，未绑定时切换工具开关'),
-            (bind('armor'), 'Use bound abilities on worn armor' if en else '使用身上各件盔甲绑定的能力')]
+            (bind('armor'), 'Use each bound armor ability. If none are bound, open armor settings.' if en else '使用各件盔甲绑定的能力。尚未绑定时打开盔甲设置')]
         body = [
             '## Install an upgrade' if en else '## 安装升级组件',
             j(equip) + ' + ' + j(ability) + '  ·  ' + recipe_link(self.icon(ability), 'Upgrade recipe' if en else '查看组件配方'),
@@ -296,9 +319,10 @@ class Book:
         body += [
             '## Controls' if en else '## 当前按键',
             table(('Key', 'Action') if en else ('按键', '操作'), rows),
-            ('Left-click an ability to toggle it. Shift-click to select it without toggling. Right-click to bind or unbind. '
-             'Use + and − to adjust a level. Reassign conflicting keys in Controls.' if en else
-             '左击切换能力开关，按住 Shift 左击只选中。右击绑定，再右击取消。可调档的能力用加减按钮调整。可在控制选项里改键。'),
+            ('Left-click a passive ability to switch it on or off. For an active ability, left-click to select it and press Use. '
+             'Shift-click to switch an active ability on or off. Right-click to bind or unbind it. Use + and − to change levels.' if en else
+             '左击被动能力切换开关。主动能力先左击选中，再点「使用」施放。Shift 左击可开关主动能力。右击图标绑定或解绑，加减按钮调档。'),
+            (j('upgrade_mindfog') + '  ·  ' + j('upgrade_stupefy') + '  ·  ' + j('upgrade_noai')),
             j('mach_energytransmitter') + '  ·  ' + j('tools') + '  ·  ' + j('armor') + '  ·  ' +
             j('upgrades' if key != 'upgrade_basics' else 'upgrade_orescanner')]
         return body
@@ -343,13 +367,14 @@ class Book:
                 j('mach_clickert1') + '  ·  ' + j('item_ferricore_wrench') + '  ·  ' + j('item_machine_settings_copier')]
         return [
             '## Set a work area' if en else '## 设定作业区域',
-            ('The first row sets X, Y and Z radii, from 0 to 5. The second moves the center up to 16 blocks per axis. '
-             'Use the area button to check the outline before starting.' if en else
-             '第一排设 X、Y、Z 半径，每个方向可设 0～5 格。第二排移动中心，每轴最多偏移 16 格。开机前点范围按钮，先看线框是否罩住目标。'),
-            table(('Radii X / Y / Z', 'Shape', 'Blocks') if en else ('半径 X / Y / Z', '形状', '方块数'),
-                  [('0 / 0 / 0', 'Single point' if en else '中心一格', 1),
-                   ('1 / 0 / 1', '3 × 3 floor' if en else '水平 3 × 3', 9),
-                   ('1 / 1 / 1', '3 × 3 × 3 cube' if en else '立方体 3 × 3 × 3', 27)]),
+            ('Set the length of each side in blocks, from 1 to 11. Even lengths extend one extra block toward positive coordinates. '
+             'The second row shifts the area up to 16 blocks per axis. Check the outline before starting.' if en else
+             '第一排用加减按钮调 X、Y、Z 的格数，每条边可调 1～11 格。偶数边多出的一格在坐标增大的方向。第二排按轴平移，最多 16 格。先打开线框确认位置。'),
+            table(('Size X / Y / Z', 'Shape', 'Blocks') if en else ('尺寸 X / Y / Z', '选区', '方块数'),
+                  [('1 / 1 / 1', 'One block' if en else '单格', 1),
+                   ('1 / 1 / 2', 'Two along Z' if en else '沿 Z 轴两格', 2),
+                   ('2 / 1 / 2', '2 × 2 floor' if en else '水平 2 × 2', 4),
+                   ('3 / 3 / 3', '3 × 3 × 3 cube' if en else '立方体 3 × 3 × 3', 27)]),
             '## Filters' if en else '## 筛选目标',
             ('Click a filter slot with an item to set a sample. Right-click to clear. The allow list accepts matches, '
              'the deny list skips them. An empty filter accepts everything. Enable NBT matching to distinguish item data.'
@@ -434,7 +459,7 @@ class Book:
 
     def detail(self, key, item, parent, body, index):
         en, j = self.en, self.jump
-        focus = {'goo_basics': self.basics, 'mach_clickert1': self.clicker,
+        focus = {'goo_basics': self.basics, 'goo_soil': self.farm, 'mach_clickert1': self.clicker,
                  'item_time_wand': self.wand, 'res_time_crystal': self.crystal, 'res_time_fluid': self.time_fluid}
         if key in focus:
             body = focus[key]()
@@ -458,6 +483,16 @@ class Book:
                         (j('mach_clickert1') if i == 0 else j('tools')) + '  ·  ' + recipe_link(item, 'Open NEI' if en else '查看 NEI'))
         else:
             if parent == 'machines' and not key.endswith(('_basics','_controls')):
+                if key == 'mach_itemcollector':
+                    body += [picture('minecraft:wheat') + '  →  ' + picture(item) + '  →  ' + picture('minecraft:chest'),
+                             table(('Problem', 'Check') if en else ('现象', '检查方法'), [
+                                 ('No items move' if en else '一件都没收',
+                                  'Check the output face in Waila and make sure the container is not full.' if en else '看 Waila 输出面有没有容器，再看箱子是否已满'),
+                                 ('Only seeds left' if en else '只剩种子',
+                                  'Add seeds to the allow list, or clear the list to pick up both.' if en else '白名单加一份种子，或清空过滤栏让两种都能收'),
+                                 ('Misses one row' if en else '漏收一排',
+                                  'Show the outline. Change size or offset by one block.' if en else '打开范围线框，把尺寸或偏移调一格')]),
+                             j('goo_soil') + '  ·  ' + j('mach_advanced_controls')]
                 prefix = key[:-2] if key.endswith(('t1','t2')) else key
                 if prefix in MACHINES:
                     body += ['## ' + ('Check the setup' if en else '运行检查'), MACHINES[prefix][0 if en else 1]]

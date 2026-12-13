@@ -3,6 +3,7 @@ package dev.jdtgtnh.gear;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import dev.jdtgtnh.JdtSounds;
 import dev.jdtgtnh.world.Travel;
 import dev.jdtgtnh.world.WorldAccess;
 import net.minecraft.block.Block;
@@ -65,8 +66,14 @@ public final class ArmorEffects {
             return;
         }
         flight(p,data);
-        if (p.isBurning() && spend(p,worn(p,EXTINGUISH),EXTINGUISH)) p.extinguish();
-        if (p.isInWater() && p.getAir()<150 && spend(p,worn(p,WATERBREATHING),WATERBREATHING)) p.setAir(300);
+        if (p.isBurning() && spend(p,worn(p,EXTINGUISH),EXTINGUISH)) {
+            p.extinguish();
+            w.playSoundAtEntity(p,JdtSounds.CAUTERIZE,0.5F,1F);
+        }
+        if (p.isInWater() && p.getAir()<150 && spend(p,worn(p,WATERBREATHING),WATERBREATHING)) {
+            p.setAir(300);
+            w.playSoundAtEntity(p,JdtSounds.BREATHE,0.5F,1F);
+        }
         if (p.ticksExisted%10==0 || !any) {
             PotionEffect effect=p.getActivePotionEffect(Potion.nightVision);
             if (available(p,NIGHTVISION)) {
@@ -155,6 +162,7 @@ public final class ArmorEffects {
         ItemStack chest=worn(p,INVULNERABILITY);
         if (chest!=null && chest.hasTagCompound() && chest.getTagCompound().getLong("JdtInvulnerable")>p.worldObj.getTotalWorldTime()) {
             e.setCanceled(true);
+            p.worldObj.playSoundAtEntity(p,JdtSounds.SHIELD,1F,1F);
         } else if (e.source.isFireDamage() && spend(p,worn(p,LAVAIMMUNITY),LAVAIMMUNITY)) {
             p.extinguish();
             e.setCanceled(true);
@@ -165,7 +173,7 @@ public final class ArmorEffects {
         EntityPlayer p=(EntityPlayer)e.entityLiving;
         if (spend(p,worn(p,DEATHPROTECTION),DEATHPROTECTION)) {
             p.setHealth(Math.min(10,p.getMaxHealth()));
-            p.worldObj.playSoundAtEntity(p,"random.levelup",0.8F,0.8F);
+            p.worldObj.playSoundAtEntity(p,JdtSounds.TOTEM,1F,1F);
             e.setCanceled(true);
         }
     }

@@ -11,7 +11,11 @@ item_id: "justdirethings:upgrade_mindfog"
 
 <ItemImage id="justdirethings:upgrade_mindfog" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_mindfog">在 NEI 中查看配方</NeiRecipeLink>
 
-生物会更难察觉到你
+## 被动能力
+
+戴好头盔并开启脑雾。假设怪物原本能在 40 格内发现你，换上 LV、MV、HV、EV 头盔后，距离分别缩到 20、约 13、10、8 格。
+
+走近一只僵尸，再退到缩短后的距离之外，它会丢失目标。贴身时仍会挨打。电力头盔至少要有 50 RF。
 
 ## 可安装装备
 

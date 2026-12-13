@@ -117,6 +117,24 @@ final class JdtModel {
     void world(Tessellator t,double x,double y,double z) {
         for (Quad q:quads)q.draw(t,x,y,z,true);
     }
+    // The collector JSON rests on its bottom face. Rotate around the block centre
+    // without reflecting UVs or changing winding when mounted sideways/upside down.
+    void attached(Tessellator t,double x,double y,double z,int face) {
+        if (face==1 || face>5) {world(t,x,y,z);return;}
+        for (Quad q:quads) {
+            double[] n=q.normal;
+            double up=face==0?-n[1]:face==2?n[2]:face==3?-n[2]:face==4?n[0]:-n[0];
+            float light=up>0.5?1F:up<-.5?0.5F:Math.abs(face<4?n[0]:n[1])>0.5?0.6F:0.8F;
+            t.setColorOpaque_F(light,light,light);
+            for (int i=0;i<4;i++) {
+                double a=q.pos[i][0], b=q.pos[i][1], c=q.pos[i][2];
+                double dx=face==4?1-b:face==5?b:a;
+                double dy=face==0?1-b:face==2?c:face==3?1-c:face==4?a:1-a;
+                double dz=face==0?1-c:face==2?1-b:face==3?b:c;
+                t.addVertexWithUV(x+dx,y+dy,z+dz,q.icon.getInterpolatedU(q.u[i]),q.icon.getInterpolatedV(q.v[i]));
+            }
+        }
+    }
     void inventory() {
         Tessellator t=Tessellator.instance;
         t.startDrawingQuads();

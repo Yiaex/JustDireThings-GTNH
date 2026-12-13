@@ -13,7 +13,11 @@ item_id: "justdirethings:celestigem_hoe"
 
 Capacity of 10,000 RF. Charge it before use. <ItemImage id="justdirethings:energytransmitter" scale="1" /> [Energy Transmitter](mach_energytransmitter.md)
 
-Use an enabled hoe on dirt, grass or farmland with air above it. Keep water within four blocks. Each tier gives ordinary crops extra growth ticks. MV and above harvest and replant mature vanilla crops if a seed is available. HV and EV store drops in nine slots. Sneak and right-click with an empty hand to collect them.
+<ItemImage id="justdirethings:goosoil_tier1" scale="1" /> [Goo soil](goo_soil.md)  ·  <ItemImage id="justdirethings:itemcollector" scale="1" /> [Item Collector](mach_itemcollector.md)
+
+Till dirt, grass or farmland with an enabled JDT hoe. Water within four blocks speeds up crops and CropsNH sticks. Place sticks first, then plant. CropsNH growth conditions still apply.
+
+LV needs manual harvesting. MV, HV and EV check every 4, 2 and 1 ticks. Mature field crops reserve one seed for replanting. Sticks keep their plant and stats. Breeding sticks, weeds and sick plants are left alone. All produce drops on the ground.
 
 ## Compatible upgrades
 

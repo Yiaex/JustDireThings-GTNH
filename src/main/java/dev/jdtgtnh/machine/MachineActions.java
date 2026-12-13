@@ -255,24 +255,23 @@ public final class MachineActions {
     private static boolean collect(MachineTile m) {
         World w=m.getWorld();
         ForgeDirection d=m.front();
-        int x=m.xCoord-d.offsetX, y=m.yCoord-d.offsetY, z=m.zCoord-d.offsetZ;
-        if (!WorldAccess.loaded(w,x,y,z)) return false;
-        TileEntity t=w.getTileEntity(x,y,z);
-        if (!(t instanceof IInventory) || t.isInvalid()) return false;
-        IInventory inv=(IInventory)t;
+        IInventory inv=m.collectorTarget();
+        if (inv==null) return false;
+        boolean moved=false;
         for (Object o : w.getEntitiesWithinAABB(EntityItem.class,m.area())) {
             EntityItem item=(EntityItem)o;
             if (item.isDead || item.getOwner()!=null && !item.getOwner().isEmpty()
-                || m.settings.mode==1 && item.delayBeforeCanPickup>0) continue;
+                || item.delayBeforeCanPickup==Short.MAX_VALUE || m.settings.mode==1 && item.delayBeforeCanPickup>0) continue;
             ItemStack from=item.getEntityItem();
-            if (from==null || !m.settings.accepts(from)) continue;
+            if (from==null || from.stackSize<=0 || !m.settings.accepts(from)) continue;
             ItemStack rest=insert(inv,from,d.ordinal());
             if (rest==null) item.setDead();
             else if (rest.stackSize==from.stackSize) continue;
             else item.setEntityItemStack(rest);
-            return true;
+            moved=true;
         }
-        return false;
+        if (moved) inv.markDirty();
+        return moved;
     }
     private static ItemStack insert(IInventory inv,ItemStack from,int face) {
         if (!(inv instanceof ISidedInventory)) return InventoryTile.put(inv,from,true);

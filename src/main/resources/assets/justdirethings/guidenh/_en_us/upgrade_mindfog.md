@@ -11,7 +11,11 @@ item_id: "justdirethings:upgrade_mindfog"
 
 <ItemImage id="justdirethings:upgrade_mindfog" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_mindfog">Show recipes in NEI</NeiRecipeLink>
 
-Mobs are less likely to notice you
+## Passive
+
+Wear the helmet and leave Mind Fog enabled. A mob with a 40-block follow range can detect you within 20, 13.3, 10 or 8 blocks at LV, MV, HV or EV.
+
+Approach a zombie, then retreat beyond that distance. It should lose you. Nearby enemies can still attack. Powered helmets need at least 50 RF.
 
 ## Compatible gear
 

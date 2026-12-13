@@ -72,6 +72,11 @@ public final class WailaProvider implements IWailaDataProvider {
             }
             if (m.kind.sensor()) text.add(tr("signal",m.signal));
             if (m.kind.area()) text.add(tr("area",m.settings.span(0),m.settings.span(1),m.settings.span(2)));
+            if (m.kind==MachineKind.COLLECTOR) {
+                String side=tr("side."+m.front().getOpposite().ordinal());
+                text.add(n!=null && n.getBoolean("JdtNoContainer")
+                    ? "§e"+tr("collector.missing",side) : tr("collector.output",side));
+            }
             if (m.kind!=MachineKind.HOLDER && m.kind!=MachineKind.ACCESSOR)
                 text.add("§7"+StatCollector.translateToLocal("jdt.machine.rs."+m.settings.redstone)+"  "+m.settings.interval+" t");
         } else if (access.getBlock() instanceof Crystals.Bud) {
@@ -85,6 +90,7 @@ public final class WailaProvider implements IWailaDataProvider {
         if (tile instanceof MachineTile) {
             MachineTile m=(MachineTile)tile;
             data.setInteger("JdtRF",m.rf);
+            if (m.kind==MachineKind.COLLECTOR) data.setBoolean("JdtNoContainer",m.collectorTarget()==null);
             if (m.breakIssue()!=null) data.setString("JdtBreakIssue",m.breakIssue());
             data.setInteger("JdtAmount",m.tank.getFluidAmount());
             if (m.tank.getFluid()!=null)data.setString("JdtFluid",m.tank.getFluid().getFluid().getName());

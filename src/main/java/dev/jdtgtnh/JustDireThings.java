@@ -15,10 +15,10 @@ import dev.jdtgtnh.recipe.Transformations;
 
 @Mod(modid = JustDireThings.ID, name = "Just Dire Things GTNH", version = JustDireThings.VERSION,
     acceptedMinecraftVersions = "[1.7.10]", useMetadata = true,
-    dependencies = "required-after:Forge@[10.13.4.1614,);required-after:gregtech;required-after:CoFHCore;after:etfuturum;after:NotEnoughItems")
+    dependencies = "required-after:Forge@[10.13.4.1614,);required-after:gregtech;required-after:CoFHCore;after:etfuturum;after:NotEnoughItems;after:cropsnh")
 public final class JustDireThings {
     public static final String ID = "justdirethings";
-    public static final String VERSION = "0.1.0-alpha.3";
+    public static final String VERSION = "0.1.0-alpha.4";
     public static final String PREFIX = ID + ":";
     public static Logger log;
     @Mod.Instance(ID) public static JustDireThings instance;
@@ -48,6 +48,7 @@ public final class JustDireThings {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        if (cpw.mods.fml.common.Loader.isModLoaded("cropsnh")) dev.jdtgtnh.integration.CropsNH.register();
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, proxy);
         dev.jdtgtnh.gear.Controls.register();
         cpw.mods.fml.common.event.FMLInterModComms.sendMessage("Waila","register","dev.jdtgtnh.integration.WailaProvider.register");
@@ -56,6 +57,9 @@ public final class JustDireThings {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        if (cpw.mods.fml.common.Loader.isModLoaded("IguanaTweaksTConstruct")) {
+            dev.jdtgtnh.integration.IguanaTools.registerHoes();
+        }
         Crafting.load();
         Transformations.load();
         log.info("[JDT] {} blocks, {} standalone items. Goo rules: {}. Tiers: LV / MV / HV / EV.",

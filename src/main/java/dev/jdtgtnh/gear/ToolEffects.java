@@ -41,6 +41,7 @@ import static dev.jdtgtnh.gear.Ability.*;
 
 public final class ToolEffects {
     private static final String DEST="JdtDestination";
+    private static final Ability[] AIR_ACTIONS={LAWNMOWER,ORESCANNER,MOBSCANNER,OREXRAY,GLOWING};
     private static final Map<Long,Boolean> ORES=new ConcurrentHashMap<>();
     private final Map<EntityPlayerMP,Dig> pending=new IdentityHashMap<>();
     private boolean harvesting;
@@ -233,13 +234,17 @@ public final class ToolEffects {
                 && e.world.getBlock(e.x,e.y,e.z).isLeaves(e.world,e.x,e.y,e.z)) {
             e.setCanceled(true);
             if (!e.world.isRemote) clear(p,s,LEAFBREAKER);
-        } else if (e.action==PlayerInteractEvent.Action.RIGHT_CLICK_AIR && !p.isSneaking()) {
-            for (Ability a:new Ability[]{LAWNMOWER,ORESCANNER,MOBSCANNER,OREXRAY,GLOWING}) {
-                if (Abilities.active(s,a) && !(s.getItem() instanceof Gear.Bow)) {
-                    if (!e.world.isRemote) GearEffects.invoke(p,s,a);
-                    break;
-                }
+        } else if (e.action==PlayerInteractEvent.Action.RIGHT_CLICK_AIR && !p.isSneaking()
+                && !e.world.isRemote && !(s.getItem() instanceof Gear.Bow)) {
+            // A fully upgraded paxel has several actions. A binding takes precedence
+            // even if an earlier ability in the list (e.g. the lawn mower) is enabled.
+            Ability bound=Abilities.bound(s),first=null;
+            for (Ability a:AIR_ACTIONS) {
+                if (!Abilities.active(s,a)) continue;
+                if (bound==a) {GearEffects.invoke(p,s,a);return;}
+                if (first==null) first=a;
             }
+            if (first!=null) GearEffects.invoke(p,s,first);
         }
     }
     static IInventory destination(EntityPlayer p,ItemStack s) {

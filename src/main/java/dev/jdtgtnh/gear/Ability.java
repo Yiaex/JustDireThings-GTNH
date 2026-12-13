@@ -74,6 +74,10 @@ public enum Ability {
             || this == POLYMORPH_RANDOM || this == POLYMORPH_TARGET;
     }
 
+    public boolean command() {
+        return trigger == Trigger.USE || trigger == Trigger.USE_COOLDOWN || trigger == Trigger.USE_ON;
+    }
+
     public static Ability forUpgrade(String id) {
         for (Ability a : values()) if (("upgrade_" + a.key).equals(id)) return a;
         return null;

@@ -11,7 +11,7 @@ item_id: "justdirethings:polymorphic_wand"
 
 <ItemImage id="justdirethings:polymorphic_wand" scale="2" />  ·  <NeiRecipeLink id="justdirethings:polymorphic_wand">在 NEI 中查看配方</NeiRecipeLink>
 
-对生物使用，消耗 100 mB 多态流体随机化形。
+对生物随机化形，消耗 100 mB 多态流体和 10 点耐久。
 
 <RecipeFor id="justdirethings:polymorphic_wand" fallbackText="请通过 NEI 查看当前配方。" />
 

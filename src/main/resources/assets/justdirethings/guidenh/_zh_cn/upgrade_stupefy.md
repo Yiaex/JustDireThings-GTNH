@@ -11,7 +11,11 @@ item_id: "justdirethings:upgrade_stupefy"
 
 <ItemImage id="justdirethings:upgrade_stupefy" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_stupefy">在 NEI 中查看配方</NeiRecipeLink>
 
-激活以让目标生物忘记你
+## 主动能力
+
+戴上头盔，按 Shift + <KeyBind id="jdt.key.settings" /> 打开设置，左击图标后点「使用」。也可以右击图标绑定，再按 <KeyBind id="jdt.key.armor" /> 施放。
+
+准星瞄准 32 格内的一个生物，命中后它会在 5 秒内忘记你。隔墙无效，未命中不消耗能量。
 
 ## 可安装装备
 

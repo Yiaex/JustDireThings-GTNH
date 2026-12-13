@@ -154,11 +154,22 @@ final class SmelterProbe {
                 cable.connect(ForgeDirection.WEST);cable.connect(ForgeDirection.EAST);
                 test(m instanceof GtTime.Receiver && !TimeWand.valid(w.getBlock(cx-1,y,z+1),energy)
                     && !TimeWand.valid(w.getBlock(cx-1,y,z),input),"GT multi hooks and hatch exclusions "+rate+"x");
+                if (rate==8) {
+                    controller.disableWorking();
+                    test(!controller.isActive() && !controller.isAllowedToWork() && m.mMaxProgresstime==0,
+                        "GT idle multi controller disabled before cast");
+                    accelerate(cx,y,z,rate);
+                }
             }
             if(age==110) {
                 m.fixAllIssues();
                 test(m.checkStructure(true,controller) && m.mMachine && m.getRepairStatus()==m.getIdealStatus(),
                     "GT multi furnace "+rate+"x full structure and maintenance");
+                if (rate==8) {
+                    TimeWand.Acceleration effect=fieldAt(w,cx,y,z);
+                    test(effect!=null && effect.rate()==8 && effect.remaining()<600 && m.mMaxProgresstime==0
+                        && energy.getStoredEU()==0,"GT idle multi timer counts down without progress or power");
+                }
                 energy.setStoredEU(0);
                 ((IInventory)input).setInventorySlotContents(0,new ItemStack(Content.raw[0],4));
                 controller.enableWorking();
@@ -171,7 +182,7 @@ final class SmelterProbe {
                     duration=m.mMaxProgresstime;
                     timer=controller.getTimer();
                     eut=-m.getEUtForDamageCalc();
-                    accelerate(cx,y,z,rate);
+                    if (rate!=8) accelerate(cx,y,z,rate);
                     out.println("GT multi "+rate+"x duration="+duration+" initial="+initial+" EUt="+eut);
                     if(eut<1 || eut>31)throw new AssertionError("Expected LV multi power, got "+eut);
                 }

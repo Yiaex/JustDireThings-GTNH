@@ -11,7 +11,11 @@ item_id: "justdirethings:upgrade_stupefy"
 
 <ItemImage id="justdirethings:upgrade_stupefy" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_stupefy">Show recipes in NEI</NeiRecipeLink>
 
-Activate to make the targeted mob forget you
+## Active
+
+Wear the helmet and open settings with Shift + <KeyBind id="jdt.key.settings" />. Click the ability and press Use. Right-click its icon to bind it to <KeyBind id="jdt.key.armor" />.
+
+Aim directly at one mob within 32 blocks. It forgets you for five seconds. Walls block the effect. A miss costs nothing.
 
 ## Compatible gear
 

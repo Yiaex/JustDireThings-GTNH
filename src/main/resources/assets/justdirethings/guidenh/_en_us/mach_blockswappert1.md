@@ -11,7 +11,7 @@ item_id: "justdirethings:blockswappert1"
 
 <ItemImage id="justdirethings:blockswappert1" scale="2" />  ·  <NeiRecipeLink id="justdirethings:blockswappert1">Show recipes in NEI</NeiRecipeLink>
 
-Sneak and use a Ferricore wrench on each of two swappers of the same tier. Set equal radii. Trigger one side with a redstone pulse. Both areas must be loaded and editable. Simple blocks and time crystals can move across dimensions. Mob exchange is limited to the same dimension. Inventories and network machines are protected.
+Sneak and use a Ferricore wrench on each of two swappers of the same tier. Use matching X, Y and Z lengths. Trigger one side with a redstone pulse. Both areas must be loaded and editable. Simple blocks and time crystals can move across dimensions. Mob exchange is limited to the same dimension. Inventories and network machines are protected.
 
 ## Check the setup
 

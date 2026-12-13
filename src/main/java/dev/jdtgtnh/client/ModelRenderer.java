@@ -8,6 +8,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import dev.jdtgtnh.Content;
 import dev.jdtgtnh.JustDireThings;
 import dev.jdtgtnh.item.Portals;
+import dev.jdtgtnh.machine.MachineBlock;
 import dev.jdtgtnh.machine.MachineKind;
 import dev.jdtgtnh.time.Crystals;
 import net.minecraft.block.Block;
@@ -82,7 +83,16 @@ public final class ModelRenderer implements ISimpleBlockRenderingHandler, IItemR
         }
         JdtModel model=blocks.get(b);
         if (model==null || renderer.hasOverrideBlockTexture())return renderer.renderStandardBlock(b,x,y,z);
-        model.world(t,x,y,z);
+        if (b instanceof MachineBlock && ((MachineBlock)b).kind==MachineKind.COLLECTOR) {
+            // Chunks saved with the old opaque block can still have a dark interior.
+            int light=b.getMixedBrightnessForBlock(w,x,y,z);
+            if (light==0) {
+                for (net.minecraftforge.common.util.ForgeDirection d:net.minecraftforge.common.util.ForgeDirection.VALID_DIRECTIONS)
+                    light=Math.max(light,b.getMixedBrightnessForBlock(w,x+d.offsetX,y+d.offsetY,z+d.offsetZ));
+                t.setBrightness(light);
+            }
+            model.attached(t,x,y,z,w.getBlockMetadata(x,y,z)&7);
+        } else model.world(t,x,y,z);
         return true;
     }
     private static void crystal(Tessellator t,IIcon icon,double x,double y,double z,int face) {

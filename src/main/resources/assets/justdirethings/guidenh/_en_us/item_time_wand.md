@@ -14,7 +14,7 @@ item_id: "justdirethings:time_wand"
 ## Charge and cast
 
 1. Charge with RF. Use the wand on a time fluid source or sneak-use it on a tank.
-2. Right-click a ticking block, a crop or a working GT controller. Each further click doubles the speed.
+2. Right-click a crop, ticking block or compatible GT machine. Each click doubles the speed. You can cast before inserting a recipe.
 3. Read the green bar for speed and the red bar for time. You start with 30 seconds. Each upgrade restores half of the time already spent.
 
 ## Cost per click
@@ -29,6 +29,8 @@ item_id: "justdirethings:time_wand"
 Total to 256×  **51,000 RF** + **255 mB**
 
 <SoundLink sound="justdirethings:block.note_block.iron_xylophone" volume="1" pitch="0.707107">Play 2×</SoundLink>  ·  <SoundLink sound="justdirethings:block.note_block.iron_xylophone" volume="1" pitch="1.414214">Play 256×</SoundLink>
+
+The timer starts on the first click. Idle time still counts. Extra progress starts automatically when GT processes a powered recipe.
 
 ## Does it overload the cable?
 

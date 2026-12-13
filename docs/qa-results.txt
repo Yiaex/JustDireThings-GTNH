@@ -1,7 +1,136 @@
-27c011afa80cfb0bd0317dbf1ae93f95a5b6c06661899690f3c998008d9fb343  justdirethings-gtnh-0.1.0-alpha.3.jar
+760b9f9028666ea04ec624567184257adfe7b335db764c8b42aa44261c87252f  justdirethings-gtnh-0.1.0-alpha.4.jar
 
 [New world]
 Registry 134 + 70 recipes 375 unresolved []
+PASS legacy profile keeps 1x7x11 bounds
+PASS 1331 machine sizes cover each cell once with signed offsets
+PASS 2x1x2 swap exactly four cells, leave border intact
+PASS sneak-place on compressed chest WEST face, attached to clicked container
+PASS side-mounted collector inserts into compressed chest
+PASS sneak-place on compressed chest UP face, attached to clicked container
+PASS collector model transmits skylight
+PASS wheat ghost slot whitelists wheat only
+PASS collector inserts both wheat stacks from 7x7x7, retains excluded seeds
+PASS legacy collector fixes yaw above chest without losing whitelist
+PASS CropsNH T1 registers dry and wet farmland
+PASS CropsNH T1 real crop stick placement
+PASS CropsNH T1 wheat planted
+PASS CropsNH T1 hydrated bonus growth 0 to 20
+PASS CropsNH T1 mature harvestable wheat
+PASS CropsNH T1 soil exposes no inventory
+PASS CropsNH LV waits for manual harvest
+PASS CropsNH T2 registers dry and wet farmland
+PASS CropsNH T2 real crop stick placement
+PASS CropsNH T2 wheat planted
+PASS CropsNH T2 hydrated bonus growth 0 to 40
+PASS CropsNH T2 mature harvestable wheat
+PASS CropsNH T2 soil exposes no inventory
+PASS CropsNH T2 harvest in 4t or less with original seed and stick
+PASS CropsNH T2 world harvest output centered above the soil
+PASS CropsNH T3 registers dry and wet farmland
+PASS CropsNH T3 real crop stick placement
+PASS CropsNH T3 wheat planted
+PASS CropsNH T3 hydrated bonus growth 0 to 60
+PASS CropsNH T3 mature harvestable wheat
+PASS CropsNH T3 soil exposes no inventory
+PASS CropsNH T3 harvest in 2t or less with original seed and stick
+PASS CropsNH T3 world harvest output centered above the soil
+PASS CropsNH T4 registers dry and wet farmland
+PASS CropsNH T4 real crop stick placement
+PASS CropsNH T4 wheat planted
+PASS CropsNH T4 hydrated bonus growth 0 to 80
+PASS CropsNH T4 mature harvestable wheat
+PASS CropsNH T4 soil exposes no inventory
+PASS CropsNH T4 harvest in 1t or less with original seed and stick
+PASS CropsNH T4 world harvest output centered above the soil
+PASS CropsNH breeding sticks untouched
+PASS mature wheat to Avaritiaddons chest in 12 game ticks or less
+PASS world collector has nonzero lighting
+PASS client rendered field for 36 frames
+PASS both interval clicks produced GUI sound sources 0/1/2
+PASS right click reverses left interval adjustment
+PASS GUI changes 1x1x1 through 1x1x2 to 2x1x2
+PASS survival helmet with Mind Fog installed
+PASS Mind Fog blocks distant zombie target and revenge
+PASS Mind Fog allows close detection
+PASS Mind Fog clears existing pursuit after leaving range
+PASS Mind Fog blocks legacy spider AI before pathfinding
+PASS Mind Fog hides wearer from direct slime search
+PASS disabling Mind Fog restores direct slime search
+PASS disabling Mind Fog restores both AI paths
+PASS empty helmet cannot suppress targeting
+PASS Mind Fog T1 follow range divisor 2
+PASS Mind Fog T2 follow range divisor 3
+PASS Mind Fog T3 follow range divisor 4
+PASS Mind Fog T4 follow range divisor 5
+PASS real zombie, slime and named creature present
+PASS helmet icon selects and binds NOAI without disabling it
+PASS NOAI slime alive before opening enclosure
+PASS NOAI from helmet GUI freezes named hostile and slime, protects named pig (distance 3.0/2.8071346)
+PASS NOAI pays per creature, remaining 300000 RF with cooldown
+PASS NOAI recast on cooldown cannot spend charge
+PASS NOAI rejects retaliation and new targets
+PASS frozen slime contact cannot deal damage
+PASS NOAI retained on EntityFishingZombie and EntityGrapeSlime
+PASS NOAI both subjects alive, HP 20.0/1.0 dead false/false
+PASS NOAI no path or target, path=false target=false
+PASS NOAI no horizontal motion over 26 live ticks (26t xz 0.0/0.0)
+PASS NOAI keeps normal potion timers: 200 to 174
+PASS NOAI persists through entity NBT reload
+PASS NOAI mob still takes damage
+PASS client movement WALKSPEED changes velocity, disabled stops boost
+PASS client movement RUNSPEED changes velocity, disabled stops boost
+PASS client movement SWIMSPEED changes velocity, disabled stops boost
+PASS client Elytra slows descent and clears fall distance
+PASS client armor key packet activates re-enabled NOAI in survival
+PASS Air Burst level 2 changes velocity and costs 500 RF
+PASS Void Shift travels three clear blocks for 150 RF
+PASS Basic polymorphic wand uses the Lava Repair item entity
+PASS No sampled form prevents targeted polymorph without using fluid or RF
+PASS Random polymorph ignores recorded pig and charges 100 mB and 1000 RF
+PASS Targeted polymorph retains sampled pig and charges 250 mB and 50000 RF
+PASS NOAI empty area leaves charge and cooldown untouched
+PASS Stupefy cannot see through a wall
+PASS Stupefy forgets only the aimed mob at close range
+PASS Stupefy target can return after expiry
+PASS Earthquake slows grounded mob at 50000 RF
+PASS Ground Stomp moves mob away
+PASS Jump Boost changes actual vertical velocity
+PASS Fall protection charges for actual distance: true RF=444550 baseline=9.0
+PASS Decoy starts and spends RF
+PASS Decoy redirects hostile AI
+PASS Time protection paid by worn chest
+PASS Lava immunity cancels fire damage
+PASS Air interaction selects ORESCANNER on fully upgraded celestigem_paxel
+PASS Air interaction selects OREXRAY on fully upgraded eclipsealloy_paxel
+PASS Air interaction selects MOBSCANNER on fully upgraded celestigem_sword
+PASS Air interaction selects GLOWING on fully upgraded eclipsealloy_sword
+PASS Cauterize Wounds heals six points
+PASS Smoker processes mob drop stack
+PASS Smelter then Drop Teleport delivers three cooked drops exactly once: recipe=1xitem.justdirethings.ferricore_ingot@0 linked=true chest=3xitem.justdirethings.ferricore_ingot@0 left=[] RF=499850
+PASS Epic Arrow arms one shot only
+PASS Epic, homing and phasing arrow launch
+PASS Potion arrow, Splash and Lingering consume 100 mB per canister and correct RF
+PASS Real arrow damage applies direct and splash effects
+PASS Extinguish puts out fire and charges once
+PASS Water breathing replenishes air for 500 RF
+PASS Night vision starts on a charged helmet
+PASS Night vision ends when disabled
+PASS Phase reaches clear landing beyond wall without leaving noclip enabled
+PASS Hoe width 1 skips protected and obstructed cells, tilled=1 RF=499950
+PASS Denied 3x3 soil placement rolls back blocks, tiles and charge
+PASS Hoe width 3 skips protected and obstructed cells, tilled=7 RF=499650
+PASS Hoe width 5 skips protected and obstructed cells, tilled=23 RF=498850
+PASS Hoe width 7 skips protected and obstructed cells, tilled=47 RF=497650
+PASS Lawn Mower removes tall grass
+PASS Leaf Breaker removes connected leaves in line of sight
+PASS Instant Break reaches one-tick speed: 3.6666667
+PASS Hammer starting block
+PASS Hammer breaks just 3x3 cells: 9
+PASS Tree Feller starting log
+PASS Tree Feller removes connected logs of the same type
+PASS Sky Sweeper starting sand
+PASS Sky Sweeper removes falling blocks only
 PASS Guide plateSteel gregtech:gt.metaitem.01:17305
 PASS Guide plateAluminium gregtech:gt.metaitem.01:17019
 PASS Guide plateStainlessSteel gregtech:gt.metaitem.01:17306
@@ -28,7 +157,7 @@ PASS IC2 iron furnace output, progress 0
 PASS Et Futurum smoker survives lighting and cooks beef
 PASS Furnace lit, smelted, cooled and retained 256x
 PASS Brewing stand completes ahead of control
-PASS Cactus random growth, age 9 height 1
+PASS Cactus random growth, age 0 height 2
 PASS New furnace at old position has no bonus
 PASS Wand draws 1000 mB from a time source
 PASS GT research hook bound
@@ -42,13 +171,17 @@ PASS GT paid slices advance, boundaries and configured draw preserved
 PASS GT stalled assembly line gets no extra steps
 PASS GT brick furnace hook
 PASS GT survival LV power fixture
-PASS GT idle furnace costs nothing
+PASS GT furnace idle before cast
+PASS GT pre-cast 8x on idle furnace, paid 1400 RF and 7 mB
 PASS GT cable excluded
 PASS GT source excluded
 PASS GT hooks active on basic machine
+PASS GT pre-cast leaves idle progress and EU unchanged
 PASS GT primitive blast furnace formed
 PASS GT multi hooks and hatch exclusions 1x
 PASS GT multi hooks and hatch exclusions 8x
+PASS GT idle multi controller disabled before cast
+PASS GT controller 8x bound
 PASS GT multi hooks and hatch exclusions 256x
 PASS GT 1x 1A tin line with source and load
 PASS GT 2x 1A tin line with source and load
@@ -68,7 +201,7 @@ PASS GT assembler real 32 V source, 1 A tin cable with 1 EU loss
 PASS GT assembler filter recipe 100 ticks at 30 EU/t
 PASS GT assembler 256x bound
 PASS GT primitive 256x actual recipe 1600 ticks in 7 with exact output
-PASS GT client clock labels stay centered on 6 machines
+PASS GT client clock labels stay centered on 7 machines
 POWER assembler 256x EUt=30 peak=30 paid=33 ticksAfterCast=32 EU=990 packets=34 minBuffer=545 outputs=32
 PASS GT assembler continuous supply, normal current and buffer
 PASS GT assembler 32 consecutive recipes with one normal tick each after cast
@@ -77,9 +210,9 @@ PASS GT assembler exact input slot 1
 PASS GT assembler exact input slot 2
 PASS GT multi furnace 1x full structure and maintenance
 PASS GT multi furnace 8x full structure and maintenance
+PASS GT idle multi timer counts down without progress or power
 PASS GT multi furnace 256x full structure and maintenance
 PASS GT controller 1x bound
-PASS GT controller 8x bound
 PASS GT controller 256x bound
 POWER LV 1x recipe=128 initial=1 ticks=127 paid=127 EUt=4 peak=4 EU=508 packets=17 loss=1 stalls=0 stutter=false
 PASS GT 1x one machine tick per world tick
@@ -161,7 +294,7 @@ PASS LV real right click leaves three feeds
 PASS LV place iron 0
 PASS LV place iron 1
 PASS LV two clusters after one feed
-PASS LV actual cluster harvest 7
+PASS LV actual cluster harvest 6
 PASS LV furnace four ferricore
 PASS LV craft simple clicker from furnace
 PASS LV place clicker
@@ -237,8 +370,8 @@ PASS LV no wrong activation 1xgt.metaitem.01@17305
 PASS LV two right clicks cost one ration
 PASS LV input placement
 PASS LV resource conversion in 2400 ticks plus finish check
-PASS LV actual cluster harvest 3
-PASS LV furnace whole batch 3
+PASS LV actual cluster harvest 4
+PASS LV furnace whole batch 4
 PASS LV reclaim exhausted goo for next tier
 PASS MV wrong plate rejected
 PASS MV actual Circuit_Integrated_Good and Aluminium plates
@@ -252,8 +385,8 @@ PASS MV no wrong activation 1xgt.metaitem.01@17019
 PASS MV two right clicks cost one ration
 PASS MV input placement
 PASS MV resource conversion in 1200 ticks plus finish check
-PASS MV actual cluster harvest 4
-PASS MV furnace whole batch 4
+PASS MV actual cluster harvest 3
+PASS MV furnace whole batch 3
 PASS MV reclaim exhausted goo for next tier
 PASS HV wrong plate rejected
 PASS HV accepts nano processor only for HV
@@ -285,8 +418,8 @@ PASS EV no wrong activation 1xgt.metaitem.01@17028
 PASS EV two right clicks cost one ration
 PASS EV input placement
 PASS EV resource conversion in 480 ticks plus finish check
-PASS EV actual cluster harvest 4
-PASS EV furnace whole batch 4
+PASS EV actual cluster harvest 3
+PASS EV furnace whole batch 3
 PASS EV reclaim exhausted goo for next tier
 PASS real End biome chylex.hee.world.biome.BiomeGenHardcoreEnd
 PASS real overworld to nether crystal swap
@@ -296,20 +429,28 @@ PASS End crystal stage 3
 PASS unloaded partner does not force chunks
 PASS manual wheat planting 0
 PASS supports wheat 0
-PASS soil harvest 0
+PASS soil has no inventory 0
+PASS soil maturity check without waiting for random tick 0
+PASS soil direct drop without duplicate or sideways kick 0
+PASS soil hydrated 0
 PASS manual wheat planting 1
 PASS supports wheat 1
-PASS soil harvest 1
+PASS soil has no inventory 1
+PASS soil maturity check without waiting for random tick 1
+PASS soil direct drop without duplicate or sideways kick 1
+PASS soil hydrated 1
 PASS manual wheat planting 2
 PASS supports wheat 2
-PASS soil harvest 2
-PASS soil save/load wheat 2 got 1
-PASS no duplicate harvest 2
+PASS soil has no inventory 2
+PASS soil maturity check without waiting for random tick 2
+PASS soil direct drop without duplicate or sideways kick 2
+PASS soil hydrated 2
 PASS manual wheat planting 3
 PASS supports wheat 3
-PASS soil harvest 3
-PASS soil save/load wheat 3 got 1
-PASS no duplicate harvest 3
+PASS soil has no inventory 3
+PASS soil maturity check without waiting for random tick 3
+PASS soil direct drop without duplicate or sideways kick 3
+PASS soil hydrated 3
 PASS overworld only first step
 PASS crystal growth 0
 PASS crystal growth 1
@@ -317,12 +458,12 @@ PASS crystal growth 2
 PASS crystal growth 3
 PASS mature crystal
 PASS crystal regrowth
-BENCH idle 1 avg_us=0.447 p95_us=0.500 max_us=2.000
-BENCH idle 16 avg_us=5.898 p95_us=7.900 max_us=119.500
-BENCH idle 64 avg_us=21.857 p95_us=27.600 max_us=144.000
-BENCH six 1 avg_us=0.480 p95_us=0.500 max_us=20.100
-BENCH six 16 avg_us=6.287 p95_us=8.200 max_us=105.200
-BENCH six 64 avg_us=29.595 p95_us=40.200 max_us=300.500
+BENCH idle 1 avg_us=0.444 p95_us=0.500 max_us=9.700
+BENCH idle 16 avg_us=4.330 p95_us=5.200 max_us=21.300
+BENCH idle 64 avg_us=24.536 p95_us=30.100 max_us=79.000
+BENCH six 1 avg_us=0.636 p95_us=0.600 max_us=5.100
+BENCH six 16 avg_us=7.590 p95_us=10.900 max_us=60.400
+BENCH six 64 avg_us=21.314 p95_us=26.000 max_us=114.900
 PASS benchmark all 384 faces running
 PASS blast 0
 PASS vanilla furnace burn time 0 4800
@@ -393,6 +534,7 @@ PASS smelt 3
 PASS zero unresolved inputs
 PASS all regular crafts 191 bad 0
 PASS equipment 151 ability + 33 smithing & paxel, bad 0
+PASS installed, toggled, bound and NBT-reloaded 151 combinations of 43 upgrades on 41 items
 PASS reload BREAKER
 PASS reload BREAKER_2
 PASS reload PLACER
@@ -520,7 +662,7 @@ PASS layout SWAPPER_2 66
 PASS layout GENERATOR 40
 PASS layout FUEL_GENERATOR 41
 PASS layout TRANSMITTER 53
-PASS layout COLLECTOR 63
+PASS layout COLLECTOR 64
 PASS layout ACCESSOR 37
 PASS layout HOLDER 78
 PASS layout XP 59
@@ -586,13 +728,37 @@ PASS Modern sound pool justdirethings:block.sculk.spread 5
 PASS Modern sound pool justdirethings:block.sculk.break 14
 PASS Modern sound pool justdirethings:entity.vex.death 2
 PASS Modern sound pool justdirethings:item.bucket.fill 3
+PASS Modern sound pool justdirethings:block.enchantment_table.use 3
+PASS Modern sound pool justdirethings:block.sculk_shrieker.shriek 5
+PASS Modern sound pool justdirethings:entity.illusioner.cast_spell 2
+PASS Modern sound pool justdirethings:block.lava.extinguish 1
+PASS Modern sound pool justdirethings:block.conduit.activate 1
+PASS Modern sound pool justdirethings:entity.wandering_trader.drink_milk 5
+PASS Modern sound pool justdirethings:item.mace.smash_ground 4
+PASS Modern sound pool justdirethings:item.mace.smash_ground_heavy 1
+PASS Modern sound pool justdirethings:entity.evoker.prepare_summon 1
+PASS Modern sound pool justdirethings:entity.player.breath 1
+PASS Modern sound pool justdirethings:item.totem.use 1
+PASS Modern sound pool justdirethings:item.shield.block 5
+PASS Modern sound pool justdirethings:item.hoe.till 4
+PASS Modern sound pool justdirethings:item.firecharge.use 1
+PASS Modern sound pool justdirethings:entity.player.teleport 2
+PASS Modern sound pool justdirethings:entity.ender_eye.death 2
+PASS Modern sound pool justdirethings:ui.button.click 1
 PASS Wand client audio pitches [31, 44, 50, 56, 59, 66, 74, 84, 89] expected [44, 50, 56, 59, 66, 74, 84, 89]
 PASS Time fluid pickup playback
 PASS Goo client playback justdirethings:block.fungus.place
 PASS Goo client playback justdirethings:block.sculk.spread
 PASS Goo client playback justdirethings:block.sculk.break
 PASS Goo client playback justdirethings:entity.vex.death
-Sound sources {justdirethings:entity.vex.death=[15], justdirethings:block.note_block.iron_xylophone=[31, 44, 50, 56, 59, 66, 74, 84, 89], justdirethings:block.fungus.place=[50], justdirethings:block.sculk.break=[63], justdirethings:block.sculk.spread=[31], justdirethings:beep=[75], justdirethings:item.bucket.fill=[63]}
+PASS Equipment or GUI client playback justdirethings:ui.button.click
+PASS Equipment or GUI client playback justdirethings:block.enchantment_table.use
+PASS Equipment or GUI client playback justdirethings:block.sculk_shrieker.shriek
+PASS Equipment or GUI client playback justdirethings:entity.illusioner.cast_spell
+PASS Equipment or GUI client playback justdirethings:item.hoe.till
+PASS Equipment or GUI client playback justdirethings:item.firecharge.use
+PASS Equipment or GUI client playback justdirethings:entity.player.teleport
+Sound sources {justdirethings:entity.player.teleport=[63], justdirethings:entity.vex.death=[15], justdirethings:block.note_block.iron_xylophone=[31, 44, 50, 56, 59, 66, 74, 84, 89], justdirethings:block.fungus.place=[50], justdirethings:block.sculk_shrieker.shriek=[15], justdirethings:block.sculk.break=[63], justdirethings:item.totem.use=[63], justdirethings:block.sculk.spread=[31], justdirethings:item.hoe.till=[63], justdirethings:entity.player.breath=[63], justdirethings:block.lava.extinguish=[63], justdirethings:block.enchantment_table.use=[31], justdirethings:item.firecharge.use=[7], justdirethings:entity.wandering_trader.drink_milk=[63], justdirethings:entity.illusioner.cast_spell=[47], justdirethings:item.shield.block=[63], justdirethings:beep=[75], justdirethings:entity.evoker.prepare_summon=[31, 63], justdirethings:block.conduit.activate=[63], justdirethings:item.bucket.fill=[63], justdirethings:item.mace.smash_ground_heavy=[31], justdirethings:ui.button.click=[63], justdirethings:item.mace.smash_ground=[63]}
 PASS No substituted sample when the modern sound library is missing
 PASS GuideNH local pages 167
 PASS GuideNH compiled 167
@@ -608,7 +774,12 @@ PASS Guide opens mach_basics
 PASS Guide opens mach_simple_controls
 PASS Guide opens mach_advanced_controls
 PASS Guide opens misc
-PASS Guide opens justdirethings:res_time_fluid.md
+PASS Guide opens res_time_fluid
+PASS Guide opens goo_soil
+PASS Guide opens mach_itemcollector
+PASS Guide opens upgrade_mindfog
+PASS Guide opens upgrade_noai
+PASS Guide opens justdirethings:upgrade_stupefy.md
 PASS guide navigate justdirethings:goo_tier4.md
 NEI link NeiLinkTarget[action=recipes, itemId=justdirethings:gooblock_tier4, handlerId=null] true
 PASS guide to NEI codechicken.nei.recipe.GuiCraftingRecipe
@@ -631,9 +802,10 @@ PASS saved T1 partial iron conversion
 PASS saved T2 partial iron conversion
 PASS saved T3 partial iron conversion
 PASS saved T4 partial iron conversion
+PASS saved inventory-free soil
 PASS saved paired swappers
 PASS GT saved field on active electric furnace
-FINISHED passed=607 failed=0
+FINISHED passed=779 failed=0
 
 [Second process]
 Registry 134 + 70 recipes 375 unresolved []
@@ -651,18 +823,21 @@ PASS T4 restored timing
 PASS T4 restored job completed
 PASS reloaded clicker kind, RF and owner
 PASS reloaded clicker supply and ghost filter
-PASS reloaded control, interval, radius and offset
+PASS reloaded 2x3x4 bounds, offset and interval
 PASS reloaded holder
-PASS reloaded T4 soil inventory
+PASS reloaded inventory-free T4 plot
+PASS old soil drops released exactly once: 0 wheat
+PASS all migrated drops stay on the original elevated plot
 PASS reloaded paired swappers
 PASS reloaded fluid tank
 PASS reloaded player inventory
 PASS GT reloaded exactly one 2x field and furnace
 PASS GT after reload 2 progress per one 4 EU payment, 85 to 87
 PASS GT identical replacement cannot inherit an active bonus
-FINISHED passed=23 failed=0
+FINISHED passed=25 failed=0
 
-[English client, interface checks only]
+[English client, interface extracts and full run total]
+PASS NOAI retained on EntityFireZombie and EntityCaramelSlime
 PASS Guide plateSteel gregtech:gt.metaitem.01:17305
 PASS Guide plateAluminium gregtech:gt.metaitem.01:17019
 PASS Guide plateStainlessSteel gregtech:gt.metaitem.01:17306
@@ -684,7 +859,24 @@ PASS Modern sound pool justdirethings:block.sculk.spread 5
 PASS Modern sound pool justdirethings:block.sculk.break 14
 PASS Modern sound pool justdirethings:entity.vex.death 2
 PASS Modern sound pool justdirethings:item.bucket.fill 3
-Sound sources {justdirethings:entity.vex.death=[15], justdirethings:block.note_block.iron_xylophone=[31, 44, 50, 56, 59, 66, 74, 84, 89], justdirethings:block.fungus.place=[50], justdirethings:block.sculk.break=[63], justdirethings:block.sculk.spread=[31], justdirethings:beep=[75], justdirethings:item.bucket.fill=[63]}
+PASS Modern sound pool justdirethings:block.enchantment_table.use 3
+PASS Modern sound pool justdirethings:block.sculk_shrieker.shriek 5
+PASS Modern sound pool justdirethings:entity.illusioner.cast_spell 2
+PASS Modern sound pool justdirethings:block.lava.extinguish 1
+PASS Modern sound pool justdirethings:block.conduit.activate 1
+PASS Modern sound pool justdirethings:entity.wandering_trader.drink_milk 5
+PASS Modern sound pool justdirethings:item.mace.smash_ground 4
+PASS Modern sound pool justdirethings:item.mace.smash_ground_heavy 1
+PASS Modern sound pool justdirethings:entity.evoker.prepare_summon 1
+PASS Modern sound pool justdirethings:entity.player.breath 1
+PASS Modern sound pool justdirethings:item.totem.use 1
+PASS Modern sound pool justdirethings:item.shield.block 5
+PASS Modern sound pool justdirethings:item.hoe.till 4
+PASS Modern sound pool justdirethings:item.firecharge.use 1
+PASS Modern sound pool justdirethings:entity.player.teleport 2
+PASS Modern sound pool justdirethings:entity.ender_eye.death 2
+PASS Modern sound pool justdirethings:ui.button.click 1
+Sound sources {justdirethings:entity.player.teleport=[63], justdirethings:entity.vex.death=[15], justdirethings:block.note_block.iron_xylophone=[31, 44, 50, 56, 59, 66, 74, 84, 89], justdirethings:block.fungus.place=[50], justdirethings:block.sculk_shrieker.shriek=[15], justdirethings:block.sculk.break=[63], justdirethings:item.totem.use=[63], justdirethings:block.sculk.spread=[31], justdirethings:item.hoe.till=[63], justdirethings:entity.player.breath=[63], justdirethings:block.lava.extinguish=[63], justdirethings:block.enchantment_table.use=[31], justdirethings:item.firecharge.use=[7], justdirethings:entity.wandering_trader.drink_milk=[63], justdirethings:entity.illusioner.cast_spell=[47], justdirethings:item.shield.block=[63], justdirethings:beep=[75], justdirethings:entity.evoker.prepare_summon=[31, 63], justdirethings:block.conduit.activate=[63], justdirethings:item.bucket.fill=[63], justdirethings:item.mace.smash_ground_heavy=[31], justdirethings:ui.button.click=[63], justdirethings:item.mace.smash_ground=[63]}
 PASS GuideNH local pages 167
 PASS GuideNH compiled 167
 PASS GuideNH screen opens
@@ -699,31 +891,181 @@ PASS Guide opens mach_basics
 PASS Guide opens mach_simple_controls
 PASS Guide opens mach_advanced_controls
 PASS Guide opens misc
-PASS Guide opens justdirethings:res_time_fluid.md
+PASS Guide opens res_time_fluid
+PASS Guide opens goo_soil
+PASS Guide opens mach_itemcollector
+PASS Guide opens upgrade_mindfog
+PASS Guide opens upgrade_noai
+PASS Guide opens justdirethings:upgrade_stupefy.md
+FINISHED passed=779 failed=0
 
-[Load a fixture created by 0.1.0-alpha.2]
+[Load a fixture created by 0.1.0-alpha.3]
 Registry 134 + 70 recipes 375 unresolved []
-PASS T1 restored partial job 2195
+PASS T1 restored partial job 2239
 PASS T1 restored timing
 PASS T1 restored job completed
-PASS T2 restored partial job 1990
+PASS T2 restored partial job 2078
 PASS T2 restored timing
 PASS T2 restored job completed
-PASS T3 restored partial job 1375
+PASS T3 restored partial job 1595
 PASS T3 restored timing
 PASS T3 restored job completed
-PASS T4 restored partial job 350
+PASS T4 restored partial job 790
 PASS T4 restored timing
 PASS T4 restored job completed
 PASS reloaded clicker kind, RF and owner
 PASS reloaded clicker supply and ghost filter
-PASS reloaded control, interval, radius and offset
+PASS converted legacy radii to 1x3x1, preserved offset and interval
 PASS reloaded holder
-PASS reloaded T4 soil inventory
+PASS reloaded inventory-free T4 plot
+PASS old soil drops released exactly once: 27 wheat
+PASS all migrated drops stay on the original elevated plot
 PASS reloaded paired swappers
 PASS reloaded fluid tank
 PASS reloaded player inventory
 PASS GT reloaded exactly one 2x field and furnace
-PASS GT after reload 2 progress per one 4 EU payment, 72 to 74
+PASS GT after reload 2 progress per one 4 EU payment, 113 to 115
 PASS GT identical replacement cannot inherit an active bonus
-FINISHED passed=23 failed=0
+FINISHED passed=25 failed=0
+
+[Extra equipment, including farm and field checks]
+Registry 134 + 70 recipes 375 unresolved []
+PASS legacy profile keeps 1x7x11 bounds
+PASS 1331 machine sizes cover each cell once with signed offsets
+PASS 2x1x2 swap exactly four cells, leave border intact
+PASS sneak-place on compressed chest WEST face, attached to clicked container
+PASS side-mounted collector inserts into compressed chest
+PASS sneak-place on compressed chest UP face, attached to clicked container
+PASS collector model transmits skylight
+PASS wheat ghost slot whitelists wheat only
+PASS collector inserts both wheat stacks from 7x7x7, retains excluded seeds
+PASS legacy collector fixes yaw above chest without losing whitelist
+PASS CropsNH T1 registers dry and wet farmland
+PASS CropsNH T1 real crop stick placement
+PASS CropsNH T1 wheat planted
+PASS CropsNH T1 hydrated bonus growth 0 to 20
+PASS CropsNH T1 mature harvestable wheat
+PASS CropsNH T1 soil exposes no inventory
+PASS CropsNH LV waits for manual harvest
+PASS CropsNH T2 registers dry and wet farmland
+PASS CropsNH T2 real crop stick placement
+PASS CropsNH T2 wheat planted
+PASS CropsNH T2 hydrated bonus growth 0 to 40
+PASS CropsNH T2 mature harvestable wheat
+PASS CropsNH T2 soil exposes no inventory
+PASS CropsNH T2 harvest in 4t or less with original seed and stick
+PASS CropsNH T2 world harvest output centered above the soil
+PASS CropsNH T3 registers dry and wet farmland
+PASS CropsNH T3 real crop stick placement
+PASS CropsNH T3 wheat planted
+PASS CropsNH T3 hydrated bonus growth 0 to 60
+PASS CropsNH T3 mature harvestable wheat
+PASS CropsNH T3 soil exposes no inventory
+PASS CropsNH T3 harvest in 2t or less with original seed and stick
+PASS CropsNH T3 world harvest output centered above the soil
+PASS CropsNH T4 registers dry and wet farmland
+PASS CropsNH T4 real crop stick placement
+PASS CropsNH T4 wheat planted
+PASS CropsNH T4 hydrated bonus growth 0 to 80
+PASS CropsNH T4 mature harvestable wheat
+PASS CropsNH T4 soil exposes no inventory
+PASS CropsNH T4 harvest in 1t or less with original seed and stick
+PASS CropsNH T4 world harvest output centered above the soil
+PASS CropsNH breeding sticks untouched
+PASS mature wheat to Avaritiaddons chest in 12 game ticks or less
+PASS world collector has nonzero lighting
+PASS client rendered field for 36 frames
+PASS both interval clicks produced GUI sound sources 0/1/2
+PASS right click reverses left interval adjustment
+PASS GUI changes 1x1x1 through 1x1x2 to 2x1x2
+PASS survival helmet with Mind Fog installed
+PASS Mind Fog blocks distant zombie target and revenge
+PASS Mind Fog allows close detection
+PASS Mind Fog clears existing pursuit after leaving range
+PASS Mind Fog blocks legacy spider AI before pathfinding
+PASS Mind Fog hides wearer from direct slime search
+PASS disabling Mind Fog restores direct slime search
+PASS disabling Mind Fog restores both AI paths
+PASS empty helmet cannot suppress targeting
+PASS Mind Fog T1 follow range divisor 2
+PASS Mind Fog T2 follow range divisor 3
+PASS Mind Fog T3 follow range divisor 4
+PASS Mind Fog T4 follow range divisor 5
+PASS real zombie, slime and named creature present
+PASS helmet icon selects and binds NOAI without disabling it
+PASS NOAI slime alive before opening enclosure
+PASS NOAI from helmet GUI freezes named hostile and slime, protects named pig (distance 3.0/3.0)
+PASS NOAI pays per creature, remaining 300000 RF with cooldown
+PASS NOAI recast on cooldown cannot spend charge
+PASS NOAI rejects retaliation and new targets
+PASS frozen slime contact cannot deal damage
+PASS NOAI retained on EntityZombie and EntitySlime
+PASS NOAI both subjects alive, HP 20.0/1.0 dead false/false
+PASS NOAI no path or target, path=false target=false
+PASS NOAI no horizontal motion over 26 live ticks (26t xz 0.0/0.0)
+PASS NOAI keeps normal potion timers: 200 to 174
+PASS NOAI persists through entity NBT reload
+PASS NOAI mob still takes damage
+PASS client movement WALKSPEED changes velocity, disabled stops boost
+PASS client movement RUNSPEED changes velocity, disabled stops boost
+PASS client movement SWIMSPEED changes velocity, disabled stops boost
+PASS client Elytra slows descent and clears fall distance
+PASS client armor key packet activates re-enabled NOAI in survival
+PASS Air Burst level 2 changes velocity and costs 500 RF
+PASS Void Shift travels three clear blocks for 150 RF
+PASS Basic polymorphic wand uses the Lava Repair item entity
+PASS No sampled form prevents targeted polymorph without using fluid or RF
+PASS Random polymorph ignores recorded pig and charges 100 mB and 1000 RF
+PASS Targeted polymorph retains sampled pig and charges 250 mB and 50000 RF
+PASS NOAI empty area leaves charge and cooldown untouched
+PASS Stupefy cannot see through a wall
+PASS Stupefy forgets only the aimed mob at close range
+PASS Stupefy target can return after expiry
+PASS Earthquake slows grounded mob at 50000 RF
+PASS Ground Stomp moves mob away
+PASS Jump Boost changes actual vertical velocity
+PASS Fall protection charges for actual distance: true RF=444550 baseline=9.0
+PASS Decoy starts and spends RF
+PASS Decoy redirects hostile AI
+PASS Time protection paid by worn chest
+PASS Lava immunity cancels fire damage
+PASS Air interaction selects ORESCANNER on fully upgraded celestigem_paxel
+PASS Air interaction selects OREXRAY on fully upgraded eclipsealloy_paxel
+PASS Air interaction selects MOBSCANNER on fully upgraded celestigem_sword
+PASS Air interaction selects GLOWING on fully upgraded eclipsealloy_sword
+PASS Cauterize Wounds heals six points
+PASS Smoker processes mob drop stack
+PASS Smelter then Drop Teleport delivers three cooked drops exactly once: recipe=1xitem.justdirethings.ferricore_ingot@0 linked=true chest=3xitem.justdirethings.ferricore_ingot@0 left=[] RF=499850
+PASS Epic Arrow arms one shot only
+PASS Epic, homing and phasing arrow launch
+PASS Potion arrow, Splash and Lingering consume 100 mB per canister and correct RF
+PASS Real arrow damage applies direct and splash effects
+PASS Extinguish puts out fire and charges once
+PASS Water breathing replenishes air for 500 RF
+PASS Night vision starts on a charged helmet
+PASS Night vision ends when disabled
+PASS Phase reaches clear landing beyond wall without leaving noclip enabled
+PASS Hoe width 1 skips protected and obstructed cells, tilled=1 RF=499950
+PASS Denied 3x3 soil placement rolls back blocks, tiles and charge
+PASS Hoe width 3 skips protected and obstructed cells, tilled=7 RF=499650
+PASS Hoe width 5 skips protected and obstructed cells, tilled=23 RF=498850
+PASS Hoe width 7 skips protected and obstructed cells, tilled=47 RF=497650
+PASS Lawn Mower removes tall grass
+PASS Leaf Breaker removes connected leaves in line of sight
+PASS Instant Break reaches one-tick speed: 3.6666667
+PASS Hammer starting block
+PASS Hammer breaks just 3x3 cells: 9
+PASS Tree Feller starting log
+PASS Tree Feller removes connected logs of the same type
+PASS Sky Sweeper starting sand
+PASS Sky Sweeper removes falling blocks only
+PASS Time Protection suppresses a real crystal roll for 5000 RF
+PASS Disabled Time Protection allows the crystal effect without paying
+PASS Arm a single Epic Arrow for subsequent hits
+PASS Epic Arrow redirects once after damage, excludes first target and charges only once
+PASS Lingering alone spends 50 mB and 1000 RF without immediate splash
+PASS Homing turns toward an off-axis hostile on the next world tick
+PASS Phase crosses a solid block while the control stops, block remains intact
+PASS No lingering pulse during the first 15 ticks
+PASS Lingering cloud affects a different mob after 20 live ticks
+FINISHED passed=138 failed=0

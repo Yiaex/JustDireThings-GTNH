@@ -13,7 +13,11 @@ item_id: "justdirethings:celestigem_hoe"
 
 储能上限为 10,000 RF。首次使用前请先充电。 <ItemImage id="justdirethings:energytransmitter" scale="1" /> [能量传输器](mach_energytransmitter.md)
 
-开启锄头功能，对上方为空气的泥土、草方块或耕地右击。四格内放水保持湿润。各阶土壤都会额外促生普通作物。MV 起，成熟且有种子时自动收获并补种。HV 和 EV 还会把收成存入九格库存，空手潜行右击取出。
+<ItemImage id="justdirethings:goosoil_tier1" scale="1" /> [凝胶土壤](goo_soil.md)  ·  <ItemImage id="justdirethings:itemcollector" scale="1" /> [物品拾取器](mach_itemcollector.md)
+
+开启 JDT 锄头，右击泥土、草方块或耕地。四格内放水可催生普通作物和 CropsNH 作物。用作物架时先放架再播种，仍需满足作物自身的生长条件。
+
+LV 手动收获。MV、HV、EV 分别每 4、2、1 刻检查成熟度。普通作物留一粒种子补种，架上作物保留原植株和属性。杂交架、杂草和病株不动。收成直接掉在田里。
 
 ## 可用升级
 

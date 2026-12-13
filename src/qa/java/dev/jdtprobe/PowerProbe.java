@@ -38,6 +38,7 @@ final class PowerProbe {
     private final float yaw, pitch;
     private final ItemStack oldItem;
     private SmelterProbe smelters;
+    private ItemStack precast;
     private LoadProbe load;
     private final Lane[] lanes = new Lane[5];
     private int age;
@@ -108,13 +109,20 @@ final class PowerProbe {
             test(!player.capabilities.isCreativeMode,"GT survival LV power fixture");
         }
         if(age==24){
-            ItemStack rod=wand();
+            ItemStack rod=precast=wand();
             TimeWand t=(TimeWand)rod.getItem();
-            cast(player,world,rod,x,y,z);
-            test(fieldAt(world,x,y,z)==null && t.getEnergyStored(rod)==100000 && t.amount(rod)==1000,"GT idle furnace costs nothing");
+            test(!lanes[2].base.isActive() && lanes[2].machine.mMaxProgresstime==0,"GT furnace idle before cast");
+            for (int i=0;i<3;i++) cast(player,world,rod,x,y,z);
+            TimeWand.Acceleration clock=fieldAt(world,x,y,z);
+            test(clock!=null && clock.rate()==8 && t.getEnergyStored(rod)==98600 && t.amount(rod)==993,
+                "GT pre-cast 8x on idle furnace, paid 1400 RF and 7 mB");
             test(!TimeWand.valid(world.getBlock(x,y-1,z),world.getTileEntity(x,y-1,z)),"GT cable excluded");
             test(!TimeWand.valid(world.getBlock(x,y-1,z+1),world.getTileEntity(x,y-1,z+1)),"GT source excluded");
             test(lanes[0].machine instanceof GtTime.Receiver,"GT hooks active on basic machine");
+        }
+        if(age==25){
+            test(lanes[2].machine.mProgresstime==0 && lanes[2].base.getStoredEU()==0 && fieldAt(world,x,y,z)!=null,
+                "GT pre-cast leaves idle progress and EU unchanged");
         }
         if(age>=26){
             boolean all=smelters.step(age);
@@ -210,7 +218,8 @@ final class PowerProbe {
                 previous=initial=machine.mProgresstime;
                 previousTimer=base.getTimer();
                 if(eu<=0 || eu>32 || eu>32-cable.mCableLossPerMeter)throw new AssertionError("LV recipe needs "+eu);
-                ItemStack rod=wand();
+                boolean early=rate==8 && !outage;
+                ItemStack rod=early?precast:wand();
                 TimeWand t=(TimeWand)rod.getItem();
                 if(rate==2){
                     PortConfig.enableGregTechTimeWand=false;
@@ -221,7 +230,7 @@ final class PowerProbe {
                     cast(player,world,empty,x,y,z);
                     test(fieldAt(world,x,y,z)==null,"GT empty wand leaves no acceleration");
                 }
-                for(int n=2;n<=rate;n*=2)cast(player,world,rod,x,y,z);
+                if (!early) for(int n=2;n<=rate;n*=2)cast(player,world,rod,x,y,z);
                 TimeWand.Acceleration field=fieldAt(world,x,y,z);
                 test((rate==1?field==null:field!=null && field.rate()==rate)
                     && t.getEnergyStored(rod)==100000-200*(rate-1) && t.amount(rod)==1000-(rate-1),

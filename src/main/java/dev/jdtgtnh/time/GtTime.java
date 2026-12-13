@@ -71,7 +71,8 @@ public final class GtTime {
 
     public static boolean mayCast(TileEntity tile, EntityPlayer player) {
         IMetaTileEntity m = target(tile);
-        return m != null && permits(tile, player.getUniqueID()) && m.isAccessAllowed(player) && working(m);
+        // The clock may already be running when a recipe starts. Only offer() tests for work.
+        return m != null && permits(tile, player.getUniqueID()) && m.isAccessAllowed(player);
     }
 
     private static boolean working(IMetaTileEntity m) {

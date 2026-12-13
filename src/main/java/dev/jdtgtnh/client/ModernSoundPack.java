@@ -47,6 +47,11 @@ final class ModernSoundPack implements IResourcePack {
             names = new String[count];
             for (int i = 0; i < count; ++i) names[i] = count == 1 ? path : path + (i + 1);
         }
+        Cue(String event, String channel, String... paths) {
+            id = event;
+            category = channel;
+            names = paths;
+        }
     }
 
     private static final Cue[] CUES = {
@@ -57,7 +62,24 @@ final class ModernSoundPack implements IResourcePack {
         new Cue(JdtSounds.STEP, "block", "item/plant/netherwart", 6),
         new Cue(JdtSounds.SPREAD, "block", "block/sculk/spread", 5),
         new Cue(JdtSounds.CONVERT, "block", "block/sculk/break", 14),
-        new Cue(JdtSounds.EXHAUST, "block", "mob/vex/death", 2)
+        new Cue(JdtSounds.EXHAUST, "block", "mob/vex/death", 2),
+        new Cue(JdtSounds.ENCHANT, "player", "block/enchantment_table/enchant", 3),
+        new Cue(JdtSounds.SHRIEK, "player", "block/sculk_shrieker/shriek", 5),
+        new Cue(JdtSounds.FORGET, "player", "mob/evocation_illager/cast", 2),
+        new Cue(JdtSounds.CAUTERIZE, "player", "random/fizz", 1),
+        new Cue(JdtSounds.PROTECT, "player", "block/conduit/activate", 1),
+        new Cue(JdtSounds.CLEANSE, "player", "mob/wandering_trader/drink_milk", 5),
+        new Cue(JdtSounds.STOMP, "player", "item/mace/smash_ground", 4),
+        new Cue(JdtSounds.QUAKE, "player", "item/mace/smash_ground_heavy", 1),
+        new Cue(JdtSounds.SUMMON, "player", "mob/evocation_illager/prepare_summon", 1),
+        new Cue(JdtSounds.BREATHE, "player", "random/breath", 1),
+        new Cue(JdtSounds.TOTEM, "player", "item/totem/use_totem", 1),
+        new Cue(JdtSounds.SHIELD, "player", "item/shield/block", 5),
+        new Cue(JdtSounds.TILL, "block", "item/hoe/till", 4),
+        new Cue(JdtSounds.BURST, "player", "mob/ghast/fireball4", 1),
+        new Cue(JdtSounds.BLINK, "player", "mob/endermen/portal", "mob/endermen/portal2"),
+        new Cue(JdtSounds.GATE, "player", "entity/endereye/dead", 2),
+        new Cue(JdtSounds.CLICK, "master", "random/click_stereo", 1)
     };
 
     private final Map<String, File> samples = new HashMap<>();
@@ -138,8 +160,11 @@ final class ModernSoundPack implements IResourcePack {
             if (cue.id.equals(JdtSounds.STEP)) {
                 sounds.add(variant(name, 0.90F, 0.9F));
                 sounds.add(variant(name, 1.12F, 0.9F));
+            } else if (cue.id.equals(JdtSounds.GATE)) {
+                sounds.add(variant(name, 1F, 1.3F));
             } else {
-                sounds.add(variant(name, cue.id.equals(JdtSounds.SPREAD) ? 0.9F : 1F, 1F));
+                sounds.add(variant(name, cue.id.equals(JdtSounds.SPREAD) ? 0.9F : 1F,
+                    cue.id.equals(JdtSounds.SHRIEK) ? 0.85F : cue.id.equals(JdtSounds.PROTECT) ? 0.90F : 1F));
             }
         }
         if (sounds.size() == 0) return;

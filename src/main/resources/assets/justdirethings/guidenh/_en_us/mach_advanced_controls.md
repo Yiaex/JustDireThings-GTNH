@@ -10,13 +10,14 @@ navigation:
 
 ## Set a work area
 
-The first row sets X, Y and Z radii, from 0 to 5. The second moves the center up to 16 blocks per axis. Use the area button to check the outline before starting.
+Set the length of each side in blocks, from 1 to 11. Even lengths extend one extra block toward positive coordinates. The second row shifts the area up to 16 blocks per axis. Check the outline before starting.
 
-| Radii X / Y / Z | Shape | Blocks |
+| Size X / Y / Z | Shape | Blocks |
 | --- | --- | --- |
-| 0 / 0 / 0 | Single point | 1 |
-| 1 / 0 / 1 | 3 × 3 floor | 9 |
-| 1 / 1 / 1 | 3 × 3 × 3 cube | 27 |
+| 1 / 1 / 1 | One block | 1 |
+| 1 / 1 / 2 | Two along Z | 2 |
+| 2 / 1 / 2 | 2 × 2 floor | 4 |
+| 3 / 3 / 3 | 3 × 3 × 3 cube | 27 |
 
 ## Filters
 

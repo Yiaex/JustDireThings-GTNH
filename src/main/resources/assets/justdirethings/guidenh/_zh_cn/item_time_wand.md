@@ -14,7 +14,7 @@ item_id: "justdirethings:time_wand"
 ## 充能与施放
 
 1. 给手杖充 RF。对准时间流体源右击吸取，或潜行右击装有时间流体的储罐。
-2. 右击作物、熔炉等方块，或正在加工的 GT 单方块和多方块主机。每点一次，倍率翻倍。
+2. 对作物、熔炉、GT 加工机或多方块主机右击，每点一次倍率翻倍。可以先加速，再放入原料。
 3. 绿条表示倍率，红条表示剩余时间。初始 30 秒，每次升档补回已用时间的一半。
 
 ## 每次升档的消耗
@@ -29,6 +29,8 @@ item_id: "justdirethings:time_wand"
 升至 256 倍共需  **51,000 RF** + **255 mB**
 
 <SoundLink sound="justdirethings:block.note_block.iron_xylophone" volume="1" pitch="0.707107">试听 2 倍</SoundLink>  ·  <SoundLink sound="justdirethings:block.note_block.iron_xylophone" volume="1" pitch="1.414214">试听 256 倍</SoundLink>
+
+第一次右击就开始计时，等待原料也会消耗剩余时间。机器开工并成功扣电后，额外进度才生效。
 
 ## 导线会过载吗
 

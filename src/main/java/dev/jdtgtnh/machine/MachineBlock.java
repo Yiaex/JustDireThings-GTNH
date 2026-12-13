@@ -24,6 +24,12 @@ public final class MachineBlock extends Block {
     MachineBlock(MachineKind kind) {
         super(Material.iron);
         this.kind = kind;
+        // Block calls isOpaqueCube() before the subclass has a kind. Undo the cached
+        // full-cube lighting for the multipart models, which sample light inside this cell.
+        if (model()) {
+            fullBlock = false;
+            setLightOpacity(0);
+        }
         setHardness(3F);
         setResistance(8F);
         setStepSound(soundTypeMetal);
@@ -70,10 +76,17 @@ public final class MachineBlock extends Block {
         TileEntity t = world.getTileEntity(x, y, z);
         return t instanceof MachineTile ? (MachineTile)t : null;
     }
+    @Override public int onBlockPlaced(World w, int x, int y, int z, int side, float a, float b, float c, int meta) {
+        if (kind == MachineKind.COLLECTOR) return side >= 0 && side < 6 ? side : 1;
+        return super.onBlockPlaced(w, x, y, z, side, a, b, c, meta);
+    }
     @Override public void onBlockPlacedBy(World w, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
-        int face = BlockPistonBase.determineOrientation(w, x, y, z, placer);
-        if (placer.isSneaking()) face ^= 1;
-        w.setBlockMetadataWithNotify(x, y, z, face, 3);
+        // A sneak-click is required on most chests. It must not invert this attachment.
+        if (kind != MachineKind.COLLECTOR) {
+            int face = BlockPistonBase.determineOrientation(w, x, y, z, placer);
+            if (placer.isSneaking()) face ^= 1;
+            w.setBlockMetadataWithNotify(x, y, z, face, 3);
+        }
         MachineTile t = at(w, x, y, z);
         if (t == null || w.isRemote) return;
         if (placer instanceof EntityPlayer) t.owner = placer.getUniqueID();

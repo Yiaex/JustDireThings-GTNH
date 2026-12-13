@@ -25,11 +25,32 @@ STAGE_DATA = (
      ("钛", "灵魂沙或末影之眼", "钛", "蚀空合金")),
 )
 
+ARMOR_KEYS = ('Shift + <KeyBind id="jdt.key.settings" />', '<KeyBind id="jdt.key.armor" />')
+ACTIVATE = (
+    'Wear the helmet and open settings with %s. Click the ability and press Use. Right-click its icon to bind it to %s.' % ARMOR_KEYS,
+    '戴上头盔，按 %s 打开设置，左击图标后点「使用」。也可以右击图标绑定，再按 %s 施放。' % ARMOR_KEYS,
+)
+HELMET = {
+    "mindfog": (
+        ["## Passive", "Wear the helmet and leave Mind Fog enabled. A mob with a 40-block follow range can detect you within 20, 13.3, 10 or 8 blocks at LV, MV, HV or EV.",
+         "Approach a zombie, then retreat beyond that distance. It should lose you. Nearby enemies can still attack. Powered helmets need at least 50 RF."],
+        ["## 被动能力", "戴好头盔并开启脑雾。假设怪物原本能在 40 格内发现你，换上 LV、MV、HV、EV 头盔后，距离分别缩到 20、约 13、10、8 格。",
+         "走近一只僵尸，再退到缩短后的距离之外，它会丢失目标。贴身时仍会挨打。电力头盔至少要有 50 RF。"]),
+    "stupefy": (
+        ["## Active", ACTIVATE[0], "Aim directly at one mob within 32 blocks. It forgets you for five seconds. Walls block the effect. A miss costs nothing."],
+        ["## 主动能力", ACTIVATE[1], "准星瞄准 32 格内的一个生物，命中后它会在 5 秒内忘记你。隔墙无效，未命中不消耗能量。"]),
+    "noai": (
+        ["## Active · permanent", ACTIVATE[0], "Stand within five blocks of the mobs. Each costs 100,000 RF, nearest first. A full helmet can stop five. Cooldown is 120 seconds.",
+         "Affected mobs stay disabled across saves. They can still fall and take damage. Named hostiles are affected. Bosses, villagers, named passive mobs, pets and passengers are protected."],
+        ["## 主动能力 · 永久生效", ACTIVATE[1], "走到目标五格内，按距离从近到远生效。每只消耗 100,000 RF，满电最多五只，冷却 120 秒。",
+         "读档后仍生效，生物能下落和受伤。命名的敌怪也会中招。首领、村民、命名的友好生物、宠物和骑乘中的生物受保护。"]),
+}
+
 # Controls, pricing, scope and unlocks specific to 1.7.10.
 TEXT = {
     "soil": (
-        "Use an enabled hoe on dirt, grass or farmland with air above it. Keep water within four blocks. Each tier gives ordinary crops extra growth ticks. MV and above harvest and replant mature vanilla crops if a seed is available. HV and EV store drops in nine slots. Sneak and right-click with an empty hand to collect them.",
-        "开启锄头功能，对上方为空气的泥土、草方块或耕地右击。四格内放水保持湿润。各阶土壤都会额外促生普通作物。MV 起，成熟且有种子时自动收获并补种。HV 和 EV 还会把收成存入九格库存，空手潜行右击取出。"),
+        "Till dirt, grass or farmland with an enabled JDT hoe. Water within four blocks speeds up crops and CropsNH sticks. Place sticks first, then plant. CropsNH growth conditions still apply.\n\nLV needs manual harvesting. MV, HV and EV check every 4, 2 and 1 ticks. Mature field crops reserve one seed for replanting. Sticks keep their plant and stats. Breeding sticks, weeds and sick plants are left alone. All produce drops on the ground.",
+        "开启 JDT 锄头，右击泥土、草方块或耕地。四格内放水可催生普通作物和 CropsNH 作物。用作物架时先放架再播种，仍需满足作物自身的生长条件。\n\nLV 手动收获。MV、HV、EV 分别每 4、2、1 刻检查成熟度。普通作物留一粒种子补种，架上作物保留原植株和属性。杂交架、杂草和病株不动。收成直接掉在田里。"),
     "bow": (
         "Sneak and right-click to open the settings. Fit potion canisters into the slots on the right. With Potion Arrow active, a shot uses 25 mB. Splash adds 25 mB and Lingering adds 50 mB.",
         "潜行右击打开设置，将药水罐放在右侧槽位。启用药箭后每箭消耗 25 mB，喷溅追加 25 mB，滞留再追加 50 mB。"),
@@ -37,8 +58,8 @@ TEXT = {
         "Supply RF, choose a target type and set the area. For several goo blocks, choose right-click block mode. Use the filter row to restrict the targets and keep a matching feed in the center slot.",
         "接通 RF，选择目标类型并调整范围。为多块凝胶补料时，选择右击方块，把饲料放在中间槽位，用过滤栏限制目标。"),
     "swap": (
-        "Sneak and use a Ferricore wrench on each of two swappers of the same tier. Set equal radii. Trigger one side with a redstone pulse. Both areas must be loaded and editable. Simple blocks and time crystals can move across dimensions. Mob exchange is limited to the same dimension. Inventories and network machines are protected.",
-        "用核源铁扳手潜行右击两台同级替换器配对。两端设置相同半径，在一侧给红石脉冲。两端必须已加载且允许修改。普通方块和时间水晶可跨维交换，生物只在同维交换。带库存的方块和网络机器受到保护。"),
+        "Sneak and use a Ferricore wrench on each of two swappers of the same tier. Use matching X, Y and Z lengths. Trigger one side with a redstone pulse. Both areas must be loaded and editable. Simple blocks and time crystals can move across dimensions. Mob exchange is limited to the same dimension. Inventories and network machines are protected.",
+        "用核源铁扳手潜行右击两台同级替换器配对。两端设置相同的 X、Y、Z 尺寸，在一侧给红石脉冲。两端必须已加载且允许修改。普通方块和时间水晶可跨维交换，生物只在同维交换。带库存的方块和网络机器受到保护。"),
     "mach_player_accessor": (
         "Only the owner can configure access. Automation starts locked. Choose hotbar, backpack, all 36 main slots or insert only. Access stops while the owner is offline.",
         "仅物主能配置，默认关闭物流访问。可开放快捷栏、背包、全部 36 格，或只允许放入。物主离线时停止访问。"),
@@ -94,8 +115,8 @@ TEXT.update({
         "Connect an RF source and adjust the area. The transmitter charges nearby machines and equipment. Use the player button to restrict wireless charging to the owner.",
         "接入 RF 电源后调节范围，给附近的机器和装备充电。玩家按钮可以将无线充电限制为仅物主。"),
     "mach_itemcollector": (
-        "Put an inventory behind the collector. Adjust its area and filter, then choose instant pickup or wait for the pickup delay. Items that do not fit stay in the world.",
-        "在拾取器背面接入容器。设置范围和过滤，再选择立即收集或等拾取冷却结束。装不下的部分会留在原地。"),
+        "Sneak-place the collector on the chest face where you want it. Its base points at the container. Use the output button to change this direction. Start with a 7 × 7 × 7 area, Ignore redstone and instant pickup. Add wheat to the allow list to collect wheat and leave seeds. Excess items remain on the ground.",
+        "潜行右击箱子顶部或侧面放置拾取器，底座贴着箱子。旧机器可用输出方向按钮指定容器。先用 7 × 7 × 7、忽略红石、立即拾取，打开线框确认覆盖田地。白名单放小麦就只收小麦，种子留在地上。箱满时剩余物品也会留在地上。"),
     "item_pocket_generator": (
         "Right-click to insert fuel. Sneak and right-click to pause or resume charging. Carry it to charge RF equipment and compatible Baubles. Internal capacity is 1,000,000 RF.",
         "右击打开燃料槽，潜行右击暂停或恢复。随身携带就能给 RF 装备和兼容的饰品充电。储能上限为 1000000 RF。"),
@@ -226,6 +247,7 @@ def build_book(source, dest):
                 if key.endswith("_bow"):
                     body.append(TEXT["bow"][locale])
                 if key.endswith("_hoe"):
+                    body.append(quick("goo_soil") + '  ·  ' + quick("mach_itemcollector"))
                     body.append(TEXT["soil"][locale])
                 if upgrades[item]:
                     body.extend(["## " + ("Compatible upgrades" if en else "可用升级"), links(upgrades[item])])
@@ -233,13 +255,21 @@ def build_book(source, dest):
             elif parent == "upgrades":
                 ability = key[len("upgrade_"):]
                 description = strings.get("justdirethings." + ability + ".detailtext")
-                if description:
+                if ability in HELMET:
+                    body.extend(HELMET[ability][locale])
+                elif description:
                     body.append(description)
                 else:
                     body.append(patchouli(e["pages"][0]["text"]))
                 if ability in ("instabreak", "hammer", "oreminer"):
                     body.append("Tool level, block permissions and harvest rules still apply." if en
                                 else "仍需满足采掘等级、方块权限和采收条件。")
+                if ability == "hammer":
+                    body += [("On a hoe, right-click to till the selected square. Blocked and protected cells are skipped."
+                              if en else "装在锄头上可以右击开垦方形田地。上方有障碍或无权限的格子会被跳过。"), quick("goo_soil")]
+                if ability in ("orescanner", "orexray", "lawnmower"):
+                    body.append("Right-click the ability icon in settings to pick the default action for right-clicking air."
+                        if en else "复合工具有多种主动能力时，在设置里右击图标绑定，对空右击优先使用绑定的能力。")
                 body.extend(["## " + ("Compatible gear" if en else "可安装装备"), links(allowed[item]), quick("upgrade_basics")])
             elif key[5:] in HINTS and parent == "items":
                 body.append(strings["jdt.item." + HINTS[key[5:]] + "_hint"])

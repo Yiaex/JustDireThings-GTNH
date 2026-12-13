@@ -4,7 +4,7 @@ package dev.jdtgtnh;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-/** Events, sources and pitches used by JDT's TimeWand and GooBlock. */
+/** Events from JDT's TimeWand, GooBlock, AbilityMethods and LivingEntityEvents. */
 public final class JdtSounds {
     private JdtSounds() {}
 
@@ -16,6 +16,23 @@ public final class JdtSounds {
     public static final String PLACE = JustDireThings.PREFIX + "block.fungus.place";
     public static final String BREAK = JustDireThings.PREFIX + "block.fungus.break";
     public static final String STEP = JustDireThings.PREFIX + "block.fungus.step";
+    public static final String ENCHANT = JustDireThings.PREFIX + "block.enchantment_table.use";
+    public static final String SHRIEK = JustDireThings.PREFIX + "block.sculk_shrieker.shriek";
+    public static final String FORGET = JustDireThings.PREFIX + "entity.illusioner.cast_spell";
+    public static final String CAUTERIZE = JustDireThings.PREFIX + "block.lava.extinguish";
+    public static final String PROTECT = JustDireThings.PREFIX + "block.conduit.activate";
+    public static final String CLEANSE = JustDireThings.PREFIX + "entity.wandering_trader.drink_milk";
+    public static final String STOMP = JustDireThings.PREFIX + "item.mace.smash_ground";
+    public static final String QUAKE = JustDireThings.PREFIX + "item.mace.smash_ground_heavy";
+    public static final String SUMMON = JustDireThings.PREFIX + "entity.evoker.prepare_summon";
+    public static final String BREATHE = JustDireThings.PREFIX + "entity.player.breath";
+    public static final String TOTEM = JustDireThings.PREFIX + "item.totem.use";
+    public static final String SHIELD = JustDireThings.PREFIX + "item.shield.block";
+    public static final String TILL = JustDireThings.PREFIX + "item.hoe.till";
+    public static final String BURST = JustDireThings.PREFIX + "item.firecharge.use";
+    public static final String BLINK = JustDireThings.PREFIX + "entity.player.teleport";
+    public static final String GATE = JustDireThings.PREFIX + "entity.ender_eye.death";
+    public static final String CLICK = JustDireThings.PREFIX + "ui.button.click";
 
     public static final Block.SoundType FUNGUS = new Block.SoundType("fungus", 1F, 1F) {
         @Override public String getDigResourcePath() { return BREAK; }

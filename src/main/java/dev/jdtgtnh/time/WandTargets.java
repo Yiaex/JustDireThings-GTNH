@@ -55,6 +55,7 @@ public final class WandTargets {
         }
         // A rejected GT tile must never fall through to the generic ticker.
         if (GtTime.isGT(tile)) return GtTime.target(tile) == null ? Mode.NONE : Mode.GT;
+        if (block instanceof dev.jdtgtnh.goo.SoilBlock) return Mode.RANDOM;
         if (tile != null) {
             if (tile instanceof MachineTile) {
                 MachineKind k = ((MachineTile)tile).kind;

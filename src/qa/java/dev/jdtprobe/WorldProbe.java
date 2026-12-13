@@ -10,6 +10,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.item.crafting.*;
 import net.minecraft.client.Minecraft;
 import codechicken.nei.guihook.GuiContainerManager;
@@ -56,6 +57,9 @@ public class WorldProbe {
     EntityPlayerMP user;
     int serverAfter;
     private PowerProbe power;
+    private volatile FieldProbe field;
+    private boolean fieldDone;
+    volatile int buttonSounds;
     private WandProbe general;
     private boolean generalDone;
     private SpecialProbe reloadedField;
@@ -230,10 +234,12 @@ public class WorldProbe {
     int guideTicks;
     static final String GUIDE_ROOT="com.hfstudio.guidenh.guide.";
     static final String[] TOUR={"goo_basics","item_time_wand","mach_clickert1","res_time_crystal","tools","upgrade_basics",
-        "mach_basics","mach_simple_controls","mach_advanced_controls","misc","res_time_fluid"};
+        "mach_basics","mach_simple_controls","mach_advanced_controls","misc","res_time_fluid",
+        "goo_soil","mach_itemcollector","upgrade_mindfog","upgrade_noai","upgrade_stupefy"};
     private final Map<String,Set<Integer>> soundSources=new HashMap<>();
     @SubscribeEvent public void hear(net.minecraftforge.client.event.sound.PlaySoundSourceEvent event) {
         if (event.sound==null || !JustDireThings.ID.equals(event.sound.getSoundLocation().getResourceDomain())) return;
+        if (JdtSounds.CLICK.equals(event.sound.getSoundLocation().toString())) buttonSounds++;
         soundSources.computeIfAbsent(event.sound.getSoundLocation().toString(), ignored->new TreeSet<>())
             .add(Math.round(63F*event.sound.getPitch()));
     }
@@ -259,10 +265,14 @@ public class WorldProbe {
             test(Content.goo[i].stepSound.getPlaceSound().equals(JdtSounds.PLACE),"Fungus placement "+(i+1));
         }
         if (!Boolean.getBoolean("jdt.testSounds")) return;
-        int[] variants={1,6,6,12,5,14,2,3};
+        int[] variants={1,6,6,12,5,14,2,3,3,5,2,1,1,5,4,1,1,1,1,5,4,1,2,2,1};
         int pool=0;
         for (String name:new String[]{JdtSounds.WAND,JdtSounds.PLACE,JdtSounds.BREAK,JdtSounds.STEP,
-                JdtSounds.SPREAD,JdtSounds.CONVERT,JdtSounds.EXHAUST,JdtSounds.FILL}) {
+                JdtSounds.SPREAD,JdtSounds.CONVERT,JdtSounds.EXHAUST,JdtSounds.FILL,
+                JdtSounds.ENCHANT,JdtSounds.SHRIEK,JdtSounds.FORGET,
+                JdtSounds.CAUTERIZE,JdtSounds.PROTECT,JdtSounds.CLEANSE,JdtSounds.STOMP,JdtSounds.QUAKE,
+                JdtSounds.SUMMON,JdtSounds.BREATHE,JdtSounds.TOTEM,JdtSounds.SHIELD,JdtSounds.TILL,
+                JdtSounds.BURST,JdtSounds.BLINK,JdtSounds.GATE,JdtSounds.CLICK}) {
             net.minecraft.client.audio.SoundEventAccessorComposite event=mc.getSoundHandler().getSound(new net.minecraft.util.ResourceLocation(name));
             boolean readable=false;
             if (event!=null && event.func_148721_a()>0) {
@@ -281,6 +291,9 @@ public class WorldProbe {
         test(soundSources.containsKey(JdtSounds.FILL),"Time fluid pickup playback");
         for(String event:new String[]{JdtSounds.PLACE,JdtSounds.SPREAD,JdtSounds.CONVERT,JdtSounds.EXHAUST})
             test(soundSources.containsKey(event),"Goo client playback "+event);
+        for(String event:new String[]{JdtSounds.CLICK,JdtSounds.ENCHANT,JdtSounds.SHRIEK,JdtSounds.FORGET,
+                JdtSounds.TILL,JdtSounds.BURST,JdtSounds.BLINK})
+            test(soundSources.containsKey(event),"Equipment or GUI client playback "+event);
         out.println("Sound sources "+soundSources);
         java.lang.reflect.Constructor<?> pack=Class.forName("dev.jdtgtnh.client.ModernSoundPack").getDeclaredConstructor(File.class);
         pack.setAccessible(true);
@@ -524,15 +537,15 @@ public class WorldProbe {
         }
         MachineTile c=machine(w,CLICKER_2,x,y,z+3,1);
         c.owner=user.getUniqueID();c.rf=42071;c.settings.redstone=3;c.settings.interval=87;
-        c.settings.radius[1]=1;c.settings.offset[0]=-2;
+        c.settings.size=new int[]{2,3,4};c.settings.offset[0]=-2;
         c.settings.filter[1]=new ItemStack(Content.feed,1,2);
         c.setInventorySlotContents(0,new ItemStack(Content.feed,19,2));c.markDirty();
         MachineTile h=machine(w,HOLDER,x+2,y,z+3,1);
         h.owner=user.getUniqueID();h.setInventorySlotContents(22,new ItemStack(Items.apple,13));
         h.markDirty();
         w.setBlock(x+4,y,z+3,Gear.SOIL[3],7,2);
-        SoilBlock.Storage soil=(SoilBlock.Storage)w.getTileEntity(x+4,y,z+3);
-        soil.setInventorySlotContents(2,new ItemStack(Items.wheat,27));soil.markDirty();
+        test(w.getTileEntity(x+4,y,z+3) instanceof SoilBlock.Plot &&
+            !(w.getTileEntity(x+4,y,z+3) instanceof IInventory),"saved inventory-free soil");
         MachineTile swap=machine(w,SWAPPER,x+6,y,z+3,1);
         MachineTile swap2=machine(w,SWAPPER,x+8,y,z+3,1);
         swap.owner=swap2.owner=user.getUniqueID();
@@ -568,11 +581,26 @@ public class WorldProbe {
         MachineTile c=(MachineTile)w.getTileEntity(x,y,z+3);
         test(c.kind==CLICKER_2 && c.rf==42071 && p.getUniqueID().equals(c.owner),"reloaded clicker kind, RF and owner");
         test(matches(c.getStackInSlot(0),new ItemStack(Content.feed,19,2)) && matches(c.settings.filter[1],new ItemStack(Content.feed,1,2)),"reloaded clicker supply and ghost filter");
-        test(c.settings.redstone==3 && c.settings.interval==87 && c.settings.radius[1]==1 && c.settings.offset[0]==-2,"reloaded control, interval, radius and offset");
+        boolean legacy=Boolean.getBoolean("jdt.oldSoil");
+        test(c.settings.redstone==3 && c.settings.interval==87 && java.util.Arrays.equals(c.settings.size,
+            legacy?new int[]{1,3,1}:new int[]{2,3,4}) && c.settings.offset[0]==-2,
+            legacy?"converted legacy radii to 1x3x1, preserved offset and interval":"reloaded 2x3x4 bounds, offset and interval");
         MachineTile h=(MachineTile)w.getTileEntity(x+2,y,z+3);
         test(h.kind==HOLDER && matches(h.getStackInSlot(22),new ItemStack(Items.apple,13)),"reloaded holder");
-        SoilBlock.Storage soil=(SoilBlock.Storage)w.getTileEntity(x+4,y,z+3);
-        test(wheat(soil)==27,"reloaded T4 soil inventory");
+        TileEntity soil=w.getTileEntity(x+4,y,z+3);
+        test(soil instanceof SoilBlock.Plot && !(soil instanceof IInventory),"reloaded inventory-free T4 plot");
+        soil.updateEntity();
+        soil.updateEntity();
+        int migrated=0, centered=0;
+        for (Object o:w.getEntitiesWithinAABB(EntityItem.class,AxisAlignedBB.getBoundingBox(x+1,y-2,z,x+8,y+4,z+7))) {
+            EntityItem e=(EntityItem)o;
+            if (e.isDead || e.getEntityItem().getItem()!=Items.wheat) continue;
+            migrated+=e.getEntityItem().stackSize;
+            if (Math.abs(e.posX-(x+4.5))<0.01 && Math.abs(e.posZ-(z+3.5))<0.01 &&
+                e.motionX==0 && e.motionZ==0) centered+=e.getEntityItem().stackSize;
+        }
+        test(migrated==(legacy?27:0),"old soil drops released exactly once: "+migrated+" wheat");
+        test(centered==migrated,"all migrated drops stay on the original elevated plot");
         MachineTile a=(MachineTile)w.getTileEntity(x+6,y,z+3),b=(MachineTile)w.getTileEntity(x+8,y,z+3);
         test(MachineTile.resolve(a.partner)==b && MachineTile.resolve(b.partner)==a,"reloaded paired swappers");
         MachineTile liquid=(MachineTile)w.getTileEntity(x+10,y,z+3);
@@ -682,7 +710,7 @@ public class WorldProbe {
                 test(user.openContainer instanceof MachineContainer,"open machine window");
                 phase=1;
             }
-            if (serverAfter==90 && ack<1 && n<1000) {serverAfter--;return;}
+            if (serverAfter==90 && ack<1 && n<2200) {serverAfter--;return;}
             if (serverAfter==90) {
                 test(gui.settings.redstone==1,"client redstone click to server");
                 phase=0;
@@ -751,7 +779,14 @@ public class WorldProbe {
     @SubscribeEvent public void render(TickEvent.RenderTickEvent event) {
         Minecraft mc=Minecraft.getMinecraft();
         if (done || phase==0 || event.phase!=TickEvent.Phase.END || mc.thePlayer==null) return;
-        if(lastPhase!=phase){lastPhase=phase;shotTicks=0;mc.gameSettings.hideGUI=phase==3 || phase==23;mc.ingameGUI.getChatGUI().clearChatMessages();}
+        if(lastPhase!=phase){lastPhase=phase;shotTicks=0;mc.gameSettings.hideGUI=phase==3 || phase==23 || phase==40;mc.ingameGUI.getChatGUI().clearChatMessages();}
+        if (phase==40 && (mc.currentScreen!=null || mc.thePlayer.posY<110 || field==null || !field.fieldReady(mc))) return;
+        if (phase==41 && !(mc.currentScreen instanceof dev.jdtgtnh.client.MachineGui)) return;
+        if (phase==42 && !(mc.currentScreen instanceof dev.jdtgtnh.client.EquipmentGui)) return;
+        if (phase>=40 && phase<=43 && field!=null) {
+            try {field.client(this,mc,phase,shotTicks);}
+            catch(Throwable t) {t.printStackTrace(out);failed++;phase=0;}
+        }
         if (phase==23 && (mc.currentScreen!=null || mc.thePlayer.rotationPitch<89F || mc.theWorld.loadedEntityList.stream().noneMatch(e->e instanceof TimeWand.Acceleration)))return;
         if (phase==1 && !(mc.currentScreen instanceof dev.jdtgtnh.client.MachineGui))return;
         if (phase==2 && !(mc.currentScreen instanceof dev.jdtgtnh.client.EquipmentGui))return;
@@ -847,9 +882,13 @@ public class WorldProbe {
             try{handbook(mc);}catch(Throwable t){t.printStackTrace(out);failed++;phase=0;mc.displayGuiScreen(null);guideDone=true;}
         }
         if(n%200==0){out.println("Client tick "+n+" screen "+mc.currentScreen);out.flush();}
-        if((done && ++after==20) || n==3200) {
+        if((done && ++after==20) || n==5200) {
             out.println("Exit");out.close();
-            if(mc.theWorld!=null){mc.theWorld.sendQuittingDisconnectingPacket();mc.loadWorld(null);}
+            if(mc.theWorld!=null) {
+                mc.theWorld.sendQuittingDisconnectingPacket();
+                mc.loadWorld(null);
+                mc.displayGuiScreen(new net.minecraft.client.gui.GuiMainMenu());
+            }
             mc.shutdown();
         }
     }
@@ -858,6 +897,22 @@ public class WorldProbe {
         WorldServer w=(WorldServer)event.world;
         EntityPlayerMP p=(EntityPlayerMP)w.playerEntities.get(0);
         if(p.ticksExisted<20)return;
+        if(resume==null && !fieldDone && !Boolean.getBoolean("jdt.powerOnly") && !Boolean.getBoolean("jdt.wandOnly")) {
+            try {
+                if(field==null)field=new FieldProbe(w,p);
+                if(!field.tick(this))return;
+            } catch(Throwable ex){ex.printStackTrace(out);failed++;}
+            try {if(field!=null)field.restore(this);}catch(Throwable ex){ex.printStackTrace(out);failed++;}
+            fieldDone=true;
+            out.println("Field complete passed="+passed+" failed="+failed);
+            out.flush();
+            if(Boolean.getBoolean("jdt.fieldOnly")) {
+                started=true;
+                out.println("FINISHED passed="+passed+" failed="+failed);
+                out.flush();done=true;
+            }
+            return;
+        }
         if(resume==null && !generalDone && !Boolean.getBoolean("jdt.powerOnly")) {
             try {
                 if(general==null)general=new WandProbe(w,p);
@@ -944,6 +999,16 @@ public class WorldProbe {
             if(!e.isDead && e.getEntityItem().getItem()==item)count+=e.getEntityItem().stackSize;
         }
         return count;
+    }
+    static boolean harvestCentered(World w,int x,int y,int z) {
+        boolean found=false;
+        for(Object o:w.getEntitiesWithinAABB(EntityItem.class,AxisAlignedBB.getBoundingBox(x,y,z,x+1,y+1,z+1))){
+            EntityItem e=(EntityItem)o;
+            if(e.isDead || e.getEntityItem().getItem()!=Items.wheat)continue;
+            if(e.motionX!=0 || e.motionZ!=0 || Math.abs(e.posX-x-0.5)>0.01 || Math.abs(e.posZ-z-0.5)>0.01)return false;
+            found=true;
+        }
+        return found;
     }
     void actions(WorldServer w, EntityPlayerMP p, int x, int y, int z) {
         guardX=x+1;guardY=y;guardZ=z;
@@ -1068,14 +1133,14 @@ public class WorldProbe {
         w.setBlockToAir(x-1,y,z);
         MachineTile tx=machine(w,TRANSMITTER,x,y,z,1);
         MachineTile rx=machine(w,PLACER_2,x+2,y,z,1);
-        tx.settings.radius=new int[]{2,0,0};tx.rf=1000;
+        tx.settings.size=new int[]{5,1,1};tx.rf=1000;
         tx.updateEntity();
         test(tx.rf==0 && rx.rf==980,"wireless 1000 RF over two blocks nets 980");
         MachineTile gen=machine(w,GENERATOR,x-1,y,z,5);
         gen.rf=1000;gen.updateEntity();
         test(gen.rf==0 && tx.rf==1000,"adjacent generator output 1000 RF");
         MachineTile l=machine(w,SWAPPER_2,x,y,z,1),r=machine(w,SWAPPER_2,x+4,y,z,1);
-        l.settings.radius[2]=r.settings.radius[2]=1;
+        l.settings.size[2]=r.settings.size[2]=3;
         l.rf=149;l.settings.redstone=0;l.settings.interval=1;
         l.owner=r.owner=p.getUniqueID();
         for(int k=-1;k<=1;k++)w.setBlock(x,y+1,z+k,Blocks.wool,k+1,3);
@@ -1356,6 +1421,9 @@ public class WorldProbe {
     }
     static void equipment(WorldServer w) {
         int a=0,other=0,bad=0;
+        EnumSet<Ability> covered=EnumSet.noneOf(Ability.class);
+        Set<Item> items=new HashSet<>();
+        int configured=0;
         for(Map.Entry<String,IRecipe> e:Crafting.REGISTERED.entrySet()){
             if(!(e.getValue() instanceof EquipmentRecipe))continue;
             EquipmentRecipe r=(EquipmentRecipe)e.getValue();
@@ -1374,10 +1442,28 @@ public class WorldProbe {
                 ok=!r.matches(g,w)&&result.getTagCompound().getInteger("JdtQA")==123;
                 ItemStack duplicate=CraftingManager.getInstance().findMatchingRecipe(g,w);
                 ok&=duplicate==null;
+                String id=Item.itemRegistry.getNameForObject(g.getStackInSlot(1).getItem());
+                Ability action=Ability.forUpgrade(id.substring(id.indexOf(':')+1));
+                if (action!=null && Abilities.active(result,action) && Abilities.choices(result).contains(action)) {
+                    ItemStack sample=result.copy();
+                    Abilities.toggle(sample,action,false);
+                    ok &= !Abilities.active(sample,action);
+                    if (!action.command()) Abilities.toggle(sample,action,false);
+                    Abilities.bind(sample,action);
+                    ItemStack saved=ItemStack.loadItemStackFromNBT(sample.writeToNBT(new NBTTagCompound()));
+                    ok &= Abilities.bound(saved)==action && Abilities.active(saved,action);
+                    Abilities.bind(saved,action);
+                    ok &= Abilities.bound(saved)==null;
+                    Abilities.tag(saved).setBoolean("JdtToolOff",true);
+                    ok &= !Abilities.active(saved,action);
+                    if (ok) {configured++;items.add(result.getItem());covered.add(action);}
+                } else ok=false;
             }
             if(!ok){out.println("EQUIPMENT error "+e.getKey()+" result="+result);bad++;}
         }
         test(a==151&&other==33&&bad==0,"equipment "+a+" ability + "+other+" smithing & paxel, bad "+bad);
+        test(configured==151 && items.size()==41 && covered.size()==43,
+            "installed, toggled, bound and NBT-reloaded "+configured+" combinations of "+covered.size()+" upgrades on "+items.size()+" items");
     }
     void openMachine(WorldServer w,EntityPlayerMP p){
         int x=(int)Math.floor(p.posX)+2,y=Math.max(4,(int)p.posY),z=(int)Math.floor(p.posZ);
@@ -1784,16 +1870,17 @@ public class WorldProbe {
                 w.getBlock(x,y+1,z)==Blocks.wheat && Blocks.wheat.canBlockStay(w,x,y+1,z),"manual wheat planting "+i);
             w.setBlockMetadataWithNotify(x,y+1,z,7,3);
             test(soil.canSustainPlant(w,x,y,z,ForgeDirection.UP,(net.minecraftforge.common.IPlantable)Blocks.wheat),"supports wheat "+i);
-            for(int k=0;k<12 && w.getBlockMetadata(x,y+1,z)==7;k++) soil.updateTick(w,x,y,z,w.rand);
-            test(w.getBlockMetadata(x,y,z)==7 && w.getBlock(x,y+1,z)==Blocks.wheat && w.getBlockMetadata(x,y+1,z)==(i==0?7:0),"soil harvest "+i);
-            if(i>=2) {
-                SoilBlock.Storage inv=(SoilBlock.Storage)w.getTileEntity(x,y,z);
-                NBTTagCompound save=new NBTTagCompound();
-                inv.writeToNBT(save);inv.readFromNBT(save);
-                test(wheat(inv)==1,"soil save/load wheat "+i+" got "+wheat(inv));
-                soil.updateTick(w,x,y,z,w.rand);
-                test(wheat(inv)==1,"no duplicate harvest "+i);
-            }
+            int before=countWorld(w,x,y+1,z,Items.wheat);
+            TileEntity plot=w.getTileEntity(x,y,z);
+            test(!(plot instanceof IInventory),"soil has no inventory "+i);
+            if(i==0)soil.updateTick(w,x,y,z,w.rand);
+            else for(int k=0;k<16 && w.getBlockMetadata(x,y+1,z)==7;k++)plot.updateEntity();
+            test(w.getBlock(x,y+1,z)==Blocks.wheat && w.getBlockMetadata(x,y+1,z)==(i==0?7:0),"soil maturity check without waiting for random tick "+i);
+            if(plot!=null) for (int k=0;k<8;k++) plot.updateEntity();
+            test(countWorld(w,x,y+1,z,Items.wheat)-before==(i==0?0:1) && (i==0 || harvestCentered(w,x,y+1,z)),
+                "soil direct drop without duplicate or sideways kick "+i);
+            soil.updateTick(w,x,y,z,w.rand);
+            test(w.getBlockMetadata(x,y,z)==7,"soil hydrated "+i);
             w.setBlockToAir(x,y+1,z);w.setBlockToAir(x,y,z);
         }
         w.setBlockToAir(x,y,z+1);

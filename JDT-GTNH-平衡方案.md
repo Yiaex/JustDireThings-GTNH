@@ -1,6 +1,6 @@
 # Just Dire Things × GT New Horizons
 
-当前版本的配方与兼容范围见[使用说明](README.md)和[验证记录](docs/verification.md)。以下保留最初的平衡设计及验收目标。
+当前版本的配方与兼容范围见[使用说明](README.md)和[验证记录](docs/verification.md)。以下保留最初的平衡设计及验收目标。自 0.1.0-alpha.4 起，四阶耕地都支持 CropsNH，收获物直接掉落，取消原计划中的耕地库存。时间手杖支持对空闲 GT 加工机预先施放，机器正常开工后才增加进度。
 
 **移植设计稿 0.2　|　GTNH 2.9.2　|　2026-12-12**
 

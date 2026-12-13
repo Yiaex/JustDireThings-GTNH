@@ -101,7 +101,10 @@ public final class Abilities {
         return null;
     }
     public static void bind(ItemStack s,Ability a) {
-        if (installed(s,a)) tag(s).setString("JdtBound",a==bound(s)?"":a.key);
+        if (!installed(s,a)) return;
+        boolean bind=a!=bound(s);
+        tag(s).setString("JdtBound",bind?a.key:"");
+        if (bind && a.command()) tag(s).removeTag("JdtOff."+a.key);
     }
 
     public static void install(ItemStack stack, Ability ability) {
@@ -116,7 +119,8 @@ public final class Abilities {
             tag(stack).setInteger("JdtLevel." + ability.key, level);
             tag(stack).removeTag("JdtOff." + ability.key);
         } else {
-            tag(stack).setBoolean("JdtOff." + ability.key, active(stack, ability));
+            String key="JdtOff." + ability.key;
+            tag(stack).setBoolean(key,!tag(stack).getBoolean(key));
         }
     }
 

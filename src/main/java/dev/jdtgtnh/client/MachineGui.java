@@ -63,8 +63,9 @@ public final class MachineGui extends GuiContainer {
         if (advanced) {
             for (int a=0;a<3;a++) {
                 int x=25+a*50;
-                button(10+2*a,x,12,11,12,"-");
-                button(11+2*a,x+29,12,11,12,"+");
+                String tip=tr("dimensions",s.span(0),s.span(1),s.span(2));
+                button(10+2*a,x,12,11,12,"-").tooltip=tip;
+                button(11+2*a,x+29,12,11,12,"+").tooltip=tip;
                 button(16+2*a,x,27,11,12,"-");
                 button(17+2*a,x+29,27,11,12,"+");
             }
@@ -95,6 +96,9 @@ public final class MachineGui extends GuiContainer {
         } else if (kind==DROPPER || kind==DROPPER_2) {
             icon(5,advanced?44:56,row,"senditems",mode,s.mode!=0);
         } else if (kind==COLLECTOR) {
+            net.minecraftforge.common.util.ForgeDirection out=tile.front().getOpposite();
+            icon(35,98,62,"direction-"+out.name().toLowerCase(Locale.ROOT),
+                tr("output_side",StatCollector.translateToLocal("jdt.waila.side."+out.ordinal())),true);
             icon(5,116,62,"item",mode,s.mode!=0);
         } else if (kind==TRANSMITTER) {
             icon(31,116,62,"player",tr(status[9]>0?"owner":"everyone"),status[9]>0);
@@ -128,7 +132,11 @@ public final class MachineGui extends GuiContainer {
             for (Object o:buttonList) {
                 if (!(o instanceof JdtButton)) continue;
                 JdtButton b=(JdtButton)o;
-                if (b.right>=0 && b.over(x,y)) {send(b.right);return;}
+                if (b.right>=0 && b.enabled && b.over(x,y)) {
+                    b.playPressSound(mc.getSoundHandler());
+                    send(b.right);
+                    return;
+                }
             }
         }
         super.mouseClicked(x,y,button);
@@ -194,7 +202,7 @@ public final class MachineGui extends GuiContainer {
             for (int a=0;a<3;a++) {
                 int x=45+50*a;
                 center("XYZ".substring(a,a+1),x,24);
-                center(""+s.radius[a],x,34);
+                center(""+s.span(a),x,34);
                 center(""+s.offset[a],x,49);
             }
         }

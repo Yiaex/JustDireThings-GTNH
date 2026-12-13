@@ -13,6 +13,8 @@ item_id: "justdirethings:upgrade_orexray"
 
 令周围所有矿石显形
 
+复合工具有多种主动能力时，在设置里右击图标绑定，对空右击优先使用绑定的能力。
+
 ## 可安装装备
 
 <ItemImage id="justdirethings:eclipsealloy_paxel" scale="1" /> [蚀空合金镐尖斧](tool_eclipsealloy_paxel.md)  ·  <ItemImage id="justdirethings:eclipsealloy_pickaxe" scale="1" /> [蚀空合金镐](tool_eclipsealloy_pickaxe.md)

@@ -23,9 +23,11 @@ navigation:
 | <KeyBind id="jdt.key.settings" /> | 打开手持装备设置 |
 | Shift + <KeyBind id="jdt.key.settings" /> | 优先打开身上穿的盔甲 |
 | <KeyBind id="jdt.key.use" /> | 使用手持物品绑定的能力，未绑定时切换工具开关 |
-| <KeyBind id="jdt.key.armor" /> | 使用身上各件盔甲绑定的能力 |
+| <KeyBind id="jdt.key.armor" /> | 使用各件盔甲绑定的能力。尚未绑定时打开盔甲设置 |
 
-左击切换能力开关，按住 Shift 左击只选中。右击绑定，再右击取消。可调档的能力用加减按钮调整。可在控制选项里改键。
+左击被动能力切换开关。主动能力先左击选中，再点「使用」施放。Shift 左击可开关主动能力。右击图标绑定或解绑，加减按钮调档。
+
+<ItemImage id="justdirethings:upgrade_mindfog" scale="1" /> [脑雾](upgrade_mindfog.md)  ·  <ItemImage id="justdirethings:upgrade_stupefy" scale="1" /> [一忘皆空](upgrade_stupefy.md)  ·  <ItemImage id="justdirethings:upgrade_noai" scale="1" /> [意识摧毁](upgrade_noai.md)
 
 <ItemImage id="justdirethings:energytransmitter" scale="1" /> [能量传输器](mach_energytransmitter.md)  ·  <ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [工具](tools.md)  ·  <ItemImage id="justdirethings:ferricore_chestplate" scale="1" /> [盔甲](armor.md)  ·  <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [升级](upgrades.md)
 

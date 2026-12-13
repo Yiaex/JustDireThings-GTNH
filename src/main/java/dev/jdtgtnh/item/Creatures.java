@@ -6,6 +6,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import dev.jdtgtnh.Content;
 import dev.jdtgtnh.JustDireThings;
+import dev.jdtgtnh.JdtSounds;
 import dev.jdtgtnh.energy.Chargeable;
 import dev.jdtgtnh.gear.Abilities;
 import dev.jdtgtnh.gear.Ability;
@@ -150,30 +151,42 @@ public final class Creatures {
             if (!high) setMaxDurability(200);
         }
         @Override public int capacity(){return advanced?1000000:0;}
+        @Override public boolean hasCustomEntity(ItemStack s){return Abilities.active(s,Ability.LAVAREPAIR);}
+        @Override public Entity createEntity(World w,Entity old,ItemStack s){
+            return new dev.jdtgtnh.gear.LavaRepair(w,old,s);
+        }
         @Override public boolean onLeftClickEntity(ItemStack s,EntityPlayer p,Entity target) {
             if (target instanceof EntityLiving) itemInteractionForEntity(s,p,(EntityLiving)target);
             return true;
         }
         @Override public boolean itemInteractionForEntity(ItemStack s,EntityPlayer p,EntityLivingBase target) {
+            return change(s,p,target,null);
+        }
+        /** Direct interactions use the recorded form. The equipment menu requests a specific ability. */
+        public boolean change(ItemStack s,EntityPlayer p,EntityLivingBase target,Ability requested) {
             if (p.worldObj.isRemote) return true;
             if (!(target instanceof EntityLiving) || !valid((EntityLiving)target,p)) return false;
             EntityLiving mob=(EntityLiving)target;
             World w=p.worldObj;
             String original=EntityList.getEntityString(mob);
-            if (!form(original) || mob.isChild()) {message(p,"invalid_mob");return true;}
-            if (advanced && p.isSneaking()) {
+            if (!form(original) || mob.isChild()) {message(p,"invalid_mob");return requested==null;}
+            if (advanced && p.isSneaking() && requested==null) {
                 Abilities.tag(s).setString("JdtForm",original);
                 if (target instanceof EntitySheep) Abilities.tag(s).setInteger("JdtWool",((EntitySheep)target).getFleeceColor());
                 message(p,"form",original);
                 return true;
             }
             String type=advanced && s.hasTagCompound()?s.getTagCompound().getString("JdtForm"):"";
-            boolean known=form(type);
+            boolean known=requested!=Ability.POLYMORPH_RANDOM && form(type);
+            if (!known && requested==Ability.POLYMORPH_TARGET) {
+                message(p,"poly2_hint");
+                return false;
+            }
             Ability ability=known?Ability.POLYMORPH_TARGET:Ability.POLYMORPH_RANDOM;
-            int cost=advanced?250:100;
-            if (!Abilities.active(s,ability) || !Abilities.pay(s,p,1,50000,true) || !p.capabilities.isCreativeMode && amount(s)<cost) {
+            int cost=known?250:100;
+            if (!Abilities.use(s,p,ability,true) || !p.capabilities.isCreativeMode && amount(s)<cost) {
                 message(p,"poly_need",cost);
-                return true;
+                return requested==null;
             }
             if (!known) {
                 String[] pool=mob instanceof IMob ? HOSTILE:FRIENDS;
@@ -181,7 +194,7 @@ public final class Creatures {
                 type=pool[start].equals(original)?pool[(start+1)%pool.length]:pool[start];
             }
             if (!form(type)) return false;
-            for (int i=0;i<5;i++) if (mob.getEquipmentInSlot(i)!=null) {message(p,"invalid_mob");return true;}
+            for (int i=0;i<5;i++) if (mob.getEquipmentInSlot(i)!=null) {message(p,"invalid_mob");return requested==null;}
             Entity replacement=EntityList.createEntityByName(type,w);
             if (!(replacement instanceof EntityLiving)) return false;
             EntityLiving changed=(EntityLiving)replacement;
@@ -191,11 +204,12 @@ public final class Creatures {
             changed.setHealth(Math.max(1,changed.getMaxHealth()*mob.getHealth()/Math.max(1,mob.getMaxHealth())));
             if (Travel.fits(w,changed,mob.posX,mob.posY,mob.posZ) && w.spawnEntityInWorld(changed)) {
                 mob.setDead();
-                Abilities.pay(s,p,1,50000,false);
+                Abilities.use(s,p,ability,false);
                 if (!p.capabilities.isCreativeMode) drain(s,cost,true);
-                w.playSoundAtEntity(changed,"mob.endermen.portal",0.7F,1.1F);
+                w.playSoundAtEntity(changed,JdtSounds.FORGET,0.5F,0.75F);
+                return true;
             }
-            return true;
+            return requested==null;
         }
         @Override @SideOnly(Side.CLIENT) @SuppressWarnings("unchecked")
         public void addInformation(ItemStack s,EntityPlayer p,List list,boolean more) {

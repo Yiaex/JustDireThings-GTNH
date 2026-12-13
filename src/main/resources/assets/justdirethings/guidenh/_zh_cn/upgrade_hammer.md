@@ -15,6 +15,10 @@ item_id: "justdirethings:upgrade_hammer"
 
 仍需满足采掘等级、方块权限和采收条件。
 
+装在锄头上可以右击开垦方形田地。上方有障碍或无权限的格子会被跳过。
+
+<ItemImage id="justdirethings:goosoil_tier1" scale="1" /> [凝胶土壤](goo_soil.md)
+
 ## 可安装装备
 
 <ItemImage id="justdirethings:blazegold_hoe" scale="1" /> [烈焰金锄](tool_blazegold_hoe.md)  ·  <ItemImage id="justdirethings:blazegold_pickaxe" scale="1" /> [烈焰金镐](tool_blazegold_pickaxe.md)  ·  <ItemImage id="justdirethings:blazegold_shovel" scale="1" /> [烈焰金锹](tool_blazegold_shovel.md)

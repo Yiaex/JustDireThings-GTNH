@@ -13,6 +13,8 @@ item_id: "justdirethings:upgrade_orescanner"
 
 Show the location of nearby ores
 
+Right-click the ability icon in settings to pick the default action for right-clicking air.
+
 ## Compatible gear
 
 <ItemImage id="justdirethings:blazegold_pickaxe" scale="1" /> [Blazegold Pickaxe](tool_blazegold_pickaxe.md)  ·  <ItemImage id="justdirethings:celestigem_paxel" scale="1" /> [Celestigem Paxel](tool_celestigem_paxel.md)

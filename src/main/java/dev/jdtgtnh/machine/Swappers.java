@@ -16,7 +16,7 @@ final class Swappers {
     private Swappers() {}
     static boolean run(MachineTile left) {
         MachineTile right=MachineTile.resolve(left.partner);
-        if (!left.swapAllowed(right) || !Arrays.equals(left.settings.radius,right.settings.radius)) return false;
+        if (!left.swapAllowed(right) || !Arrays.equals(left.settings.size,right.settings.size)) return false;
         AxisAlignedBB a=left.area(), b=right.area();
         World wa=left.getWorld(), wb=right.getWorld();
         if (wa==wb && a.intersectsWith(b)) return false;

@@ -29,7 +29,8 @@ dependencies { testImplementation("junit:junit:4.13.2") }
 val instance = providers.gradleProperty("gtnhInstance").orElse(providers.environmentVariable("GTNH_INSTANCE"))
 val apiMods = listOf("CoFHCore", "NotEnoughItems", "CodeChickenCore", "Waila", "BaublesExpanded",
     "gregtech", "gtnhlib", "etfuturum", "guidenh", "+unimixins-all",
-    "industrialcraft-2", "appliedenergistics2", "structurelib", "modularui", "modularui2", "OpenComputers")
+    "industrialcraft-2", "appliedenergistics2", "structurelib", "modularui", "modularui2", "OpenComputers",
+    "cropsnh", "IguanaTweaksTConstruct")
 val modsDir = instance.map {
     val dir = file(it)
     if (dir.resolve(".minecraft").isDirectory) dir.resolve(".minecraft/mods") else dir.resolve("mods")
@@ -50,7 +51,7 @@ tasks.named<JavaCompile>("compileJava") {
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-    // Only unobfuscated GregTech names are targeted. No MCP refmap is generated.
+    // GT names are stable. Equipment mixins list both MCP and SRG selectors explicitly.
     options.compilerArgs.add("-proc:none")
 }
 
@@ -67,6 +68,8 @@ tasks.withType<org.gradle.jvm.tasks.Jar>().configureEach {
     isReproducibleFileOrder = true
 }
 tasks.jar {
+    manifest.attributes["FMLCorePlugin"] = "dev.jdtgtnh.asm.EquipmentHooks"
+    manifest.attributes["FMLCorePluginContainsFMLMod"] = "true"
     manifest.attributes["Implementation-Version"] = project.version.toString()
     manifest.attributes["Implementation-License"] = "GPL-3.0-only"
     into("META-INF") { from("LICENSE", "LICENSE-GTNH-template.txt", "NOTICE.md") }

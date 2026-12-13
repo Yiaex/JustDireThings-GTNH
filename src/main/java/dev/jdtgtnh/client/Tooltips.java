@@ -63,6 +63,9 @@ public final class Tooltips {
         if (upgrade!=null) {
             String detail="justdirethings."+EquipmentGui.key(upgrade)+".detailtext";
             if (StatCollector.canTranslate(detail)) lines.add("§7"+StatCollector.translateToLocal(detail));
+            if (upgrade==Ability.MINDFOG) lines.add("§e"+tr("fog"));
+            if (upgrade==Ability.NOAI) lines.add("§e"+StatCollector.translateToLocal("jdt.gear.noai_hint"));
+            if (upgrade.command()) lines.add("§b"+tr("activate",key(GearKeys.SETTINGS)));
             if (!GuiScreen.isShiftKeyDown()) {lines.add("§8"+tr("shift_gear"));return;}
             for (Item other:Content.items.values()) if(Abilities.compatible(other,upgrade)) lines.add("§b"+name(other));
             return;

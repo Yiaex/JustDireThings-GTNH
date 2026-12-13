@@ -79,8 +79,24 @@ public final class EquipmentGui extends GuiContainer {
             add(16+selected,139,26,14,14,"+");
         }
         boolean wide=menu.tanks!=null && menu.tanks.getSizeInventory()>2;
-        add(32+selected,wide?63:100,44,32,14,tr("bind")).highlighted=Abilities.bound(s)==a;
-        add(48+selected,wide?97:134,44,35,14,tr(a.trigger==Ability.Trigger.USE || a.trigger==Ability.Trigger.USE_COOLDOWN?"use":"flip"));
+        boolean bound=Abilities.bound(s)==a;
+        JdtButton binding=add(32+selected,wide?63:100,44,32,14,tr(bound?"unbind":"bind"));
+        binding.highlighted=bound;
+        binding.tooltip=tr(bound?"bound_key":"binding",activationKey(s));
+        JdtButton action=add(48+selected,wide?97:134,44,35,14,tr(a.command()?"use":"flip"));
+        if (a.command()) action.tooltip=usage(s,a);
+    }
+    private static String activationKey(ItemStack stack) {
+        return net.minecraft.client.settings.GameSettings.getKeyDisplayString(
+            (stack.getItem() instanceof Gear.Armor?GearKeys.ARMOR:GearKeys.USE).getKeyCode());
+    }
+    private String usage(ItemStack s,Ability a) {
+        if (s.getItem() instanceof Gear.Armor && menu.index<36) return tr("equip_first");
+        if (!Abilities.active(s,a)) return tr("switch_on");
+        int left=Abilities.remaining(s,a,menu.wearer.worldObj.getTotalWorldTime());
+        if (left>0) return tr("wait",(left+19)/20);
+        if (!Abilities.use(s,menu.wearer,a,true)) return tr("low");
+        return tr("activate",name(a));
     }
     @Override public void initGui() {super.initGui();controls();}
     @Override public void updateScreen() {super.updateScreen();controls();}
@@ -89,10 +105,19 @@ public final class EquipmentGui extends GuiContainer {
             for (Object o:buttonList) {
                 if (!(o instanceof JdtButton)) continue;
                 JdtButton b=(JdtButton)o;
-                if (!b.over(x,y) || b.id>=16) continue;
+                if (!b.over(x,y) || b.id>=16 || button>1) continue;
                 selected=b.id;
-                if (button==1) {send(b.right);return;}
-                if (isShiftKeyDown()) {controls();return;}
+                if (button==1) {b.playPressSound(mc.getSoundHandler());send(b.right);controls();return;}
+                List<Ability> available=Abilities.choices(menu.current());
+                if (selected>=available.size()) return;
+                Ability a=available.get(selected);
+                // Selecting an active ability used to disable it immediately before Use.
+                if (a.command() && !isShiftKeyDown() || !a.command() && isShiftKeyDown()) {
+                    if (a.command() && Gear.enabled(menu.current()) && !Abilities.active(menu.current(),a)) send(b.id);
+                    b.playPressSound(mc.getSoundHandler());
+                    controls();
+                    return;
+                }
                 break;
             }
             if (x>=guiLeft+44 && x<guiLeft+116 && y>=guiTop+66 && y<guiTop+82) {
@@ -156,8 +181,15 @@ public final class EquipmentGui extends GuiContainer {
                 Ability a=Abilities.choices(s).get(b.id);
                 String desc="justdirethings."+key(a)+".detailtext";
                 if (StatCollector.canTranslate(desc))lines.add(StatCollector.translateToLocal(desc));
-                lines.add("§7"+(Abilities.capacity(s)>0?a.energy+" RF":tr("wear",a.durability)));
-                lines.add("§7"+tr("footer"));
+                if (a==Ability.MINDFOG) lines.add("§e"+tr("fog_range",Gear.tier(s.getItem())+1));
+                if (a==Ability.NOAI) lines.add("§e"+tr("noai_hint"));
+                String cost=Abilities.capacity(s)>0?a.energy+" RF":tr("wear",a.durability);
+                if (a==Ability.NOAI || a==Ability.DEBUFFREMOVER || a==Ability.EARTHQUAKE) cost=tr("each",cost);
+                if (a==Ability.MINDFOG) cost=tr("reserve",cost);
+                lines.add((Abilities.active(s,a)?"§a"+tr("enabled"):"§c"+tr("disabled"))+"  §7"+cost);
+                if (a.command()) lines.add("§b"+usage(s,a));
+                lines.add("§7"+tr(a.command()?"active_footer":"footer"));
+                if (Abilities.bound(s)==a) lines.add("§a"+tr("bound_key",activationKey(s)));
             }
             drawHoveringText(lines,mx,my);
             break;

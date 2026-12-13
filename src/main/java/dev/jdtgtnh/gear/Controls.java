@@ -57,10 +57,21 @@ public final class Controls implements IMessageHandler<Controls.Key,IMessage> {
                     else p.openGui(JustDireThings.instance,1,p.worldObj,slot,0,0);
                 } else Abilities.tag(s).setBoolean("JdtToolOff",Gear.enabled(s));
             } else if (action==2) {
+                boolean bound=false;
                 for (int i=36;i<40;i++) {
                     ItemStack s=EquipmentContainer.equipment(p,i);
                     Ability a=Abilities.bound(s);
-                    if (a!=null) GearEffects.invoke(p,s,a);
+                    if (a!=null) {
+                        bound=true;
+                        GearEffects.invoke(p,s,a);
+                    }
+                }
+                if (!bound) {
+                    GearEffects.message(p,"unbound");
+                    for (int i=39;i>=36;i--) if (Abilities.configurable(EquipmentContainer.equipment(p,i))) {
+                        p.openGui(JustDireThings.instance,1,p.worldObj,i,0,0);
+                        break;
+                    }
                 }
             } else {
                 for (int i=39;i>=36;i--) if (Abilities.configurable(EquipmentContainer.equipment(p,i))) {

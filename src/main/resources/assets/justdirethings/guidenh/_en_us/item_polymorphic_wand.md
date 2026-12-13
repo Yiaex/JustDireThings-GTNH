@@ -11,7 +11,7 @@ item_id: "justdirethings:polymorphic_wand"
 
 <ItemImage id="justdirethings:polymorphic_wand" scale="2" />  ·  <NeiRecipeLink id="justdirethings:polymorphic_wand">Show recipes in NEI</NeiRecipeLink>
 
-Use on a mob to change its form. Costs 100 mB.
+Randomly change a mob for 100 mB and 10 durability.
 
 <RecipeFor id="justdirethings:polymorphic_wand" fallbackText="Check this item in NEI." />
 

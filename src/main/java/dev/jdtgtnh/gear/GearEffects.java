@@ -3,9 +3,11 @@ package dev.jdtgtnh.gear;
 import java.util.List;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import dev.jdtgtnh.JustDireThings;
+import dev.jdtgtnh.JdtSounds;
 import dev.jdtgtnh.item.Creatures;
 import dev.jdtgtnh.item.MotionWand;
 import net.minecraft.entity.Entity;
@@ -27,9 +29,11 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import static dev.jdtgtnh.gear.Ability.*;
 
@@ -68,12 +72,13 @@ public final class GearEffects {
     }
     public static boolean invoke(EntityPlayer p,ItemStack s,Ability a) {
         if (p==null || p.worldObj.isRemote || !p.isEntityAlive() || p instanceof FakePlayer
-                || a==null || !Abilities.installed(s,a) || !equipped(p,s)) return false;
-        if (a.trigger!=Ability.Trigger.USE && a.trigger!=Ability.Trigger.USE_COOLDOWN && a.trigger!=Ability.Trigger.USE_ON) {
+                || a==null || !Abilities.installed(s,a)) return false;
+        if (!equipped(p,s)) {message(p,"equip_first");return false;}
+        if (!a.command()) {
             Abilities.toggle(s,a,false);
             return true;
         }
-        if (!Abilities.active(s,a)) return false;
+        if (!Abilities.active(s,a)) {message(p,"switch_on");return false;}
         World w=p.worldObj;
         long now=w.getTotalWorldTime();
         int left=Abilities.remaining(s,a,now);
@@ -89,7 +94,7 @@ public final class GearEffects {
             case POLYMORPH_RANDOM: case POLYMORPH_TARGET: {
                 EntityLiving mob=look(p,5);
                 return mob!=null && s.getItem() instanceof Creatures.Wand
-                    && ((Creatures.Wand)s.getItem()).itemInteractionForEntity(s,p,mob);
+                    && ((Creatures.Wand)s.getItem()).change(s,p,mob,a);
             }
             case LAWNMOWER: case LEAFBREAKER: return ToolEffects.clear(p,s,a);
             case ORESCANNER: case OREXRAY: case MOBSCANNER: case GLOWING:
@@ -98,14 +103,17 @@ public final class GearEffects {
                 if (Abilities.tag(s).getBoolean("JdtEpic")) return false;
                 if (!Abilities.use(s,p,a,false)) return false;
                 Abilities.tag(s).setBoolean("JdtEpic",true);
+                w.playSoundAtEntity(p,JdtSounds.SUMMON,1F,0.5F);
                 break;
             case CAUTERIZEWOUNDS:
                 if (p.getHealth()>=p.getMaxHealth() || !spend(p,s,a)) return false;
                 p.heal(6F);
+                w.playSoundAtEntity(p,JdtSounds.CAUTERIZE,1F,1F);
                 break;
             case INVULNERABILITY:
                 if (!spend(p,s,a)) return false;
                 Abilities.tag(s).setLong("JdtInvulnerable",now+200);
+                w.playSoundAtEntity(p,JdtSounds.PROTECT,1F,1F);
                 break;
             case GROUNDSTOMP:
                 if (!spend(p,s,a)) return false;
@@ -118,15 +126,20 @@ public final class GearEffects {
                     mob.addVelocity(dx*mult,0.4,dz*mult);
                     mob.velocityChanged=true;
                 }
-                w.playSoundAtEntity(p,"random.explode",0.45F,0.85F);
+                w.playSoundAtEntity(p,JdtSounds.STOMP,0.5F,1F);
+                if (w instanceof WorldServer) ((WorldServer)w).func_147487_a("cloud",p.posX,p.posY,p.posZ,20,0.5,0.2,0.5,0);
                 break;
             case STUPEFY: {
                 EntityLiving mob=look(p,32);
-                if (!eligible(mob) || !spend(p,s,a)) return false;
+                if (!eligible(mob) || frozen(mob)) {message(p,"aim");return false;}
+                if (!spend(p,s,a)) return false;
                 Abilities.tag(s).setString("JdtForget",mob.getUniqueID().toString());
                 Abilities.tag(s).setLong("JdtForgetUntil",now+100);
                 clearTarget(mob);
-                break;
+                particles(mob,"cloud");
+                w.playSoundAtEntity(p,JdtSounds.FORGET,0.5F,0.75F);
+                message(p,"forgot",mob.getCommandSenderName());
+                return true;
             }
             case DECOY: {
                 Decoy decoy=new Decoy(w);
@@ -134,6 +147,7 @@ public final class GearEffects {
                 decoy.setCustomNameTag(p.getCommandSenderName());
                 if (!w.spawnEntityInWorld(decoy)) return false;
                 if (!spend(p,s,a)) {decoy.setDead();return false;}
+                w.playSoundAtEntity(p,JdtSounds.SUMMON,1F,1F);
                 break;
             }
             case DEBUFFREMOVER: {
@@ -144,32 +158,46 @@ public final class GearEffects {
                     p.removePotionEffect(effect.id);
                     count++;
                 }
-                if (count==0) return false;
+                if (count==0) {message(p,"no_debuff");return false;}
                 Abilities.timer(s,a,now);
+                w.playSoundAtEntity(p,JdtSounds.CLEANSE,1F,1F);
                 break;
             }
             case EARTHQUAKE: case NOAI: {
                 int count=0;
-                for (EntityLiving m:near(p,5)) {
-                    if (!eligible(m) || a==EARTHQUAKE && !m.onGround) continue;
-                    if (a==NOAI && (!(m instanceof EntityCreature) || m instanceof EntityVillager
-                            || m.hasCustomNameTag() || m.getEntityData().getBoolean("JdtNoAI"))) continue;
+                List<EntityLiving> targets=near(p,5);
+                targets.sort(java.util.Comparator.comparingDouble(p::getDistanceSqToEntity));
+                for (EntityLiving m:targets) {
+                    if (!eligible(m) || frozen(m) || a==EARTHQUAKE && !m.onGround) continue;
+                    // Special Mobs / Infernal Mobs name hostile variants automatically.
+                    // A name alone must not make those mobs immune to the helmet.
+                    if (a==NOAI && (m instanceof EntityVillager || m.hasCustomNameTag() && !(m instanceof IMob))) continue;
                     if (!Abilities.use(s,p,a,false)) break;
                     if (a==EARTHQUAKE) m.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id,200,3));
                     else {
                         clearTarget(m);
                         m.getEntityData().setBoolean("JdtNoAI",true);
                         m.motionX=m.motionY=m.motionZ=0;
+                        m.moveForward=m.moveStrafing=0;
+                        m.velocityChanged=true;
                     }
+                    particles(m,"fireworksSpark");
+                    particles(m,"enchantmenttable");
                     ++count;
                 }
-                if (count==0) return false;
+                if (count==0) {message(p,"no_targets");return false;}
                 Abilities.timer(s,a,now);
+                if (a==NOAI) {
+                    w.playSoundAtEntity(p,JdtSounds.ENCHANT,1F,0.5F);
+                    w.playSoundAtEntity(p,JdtSounds.SHRIEK,1F,0.25F);
+                    message(p,"noai_result",count);
+                    return true;
+                }
+                w.playSoundAtEntity(p,JdtSounds.QUAKE,1F,0.5F);
                 break;
             }
             default: return false;
         }
-        w.playSoundAtEntity(p,"random.orb",0.5F,1.25F);
         return true;
     }
 
@@ -206,36 +234,59 @@ public final class GearEffects {
     static void clearTarget(EntityLiving m) {
         if (m.getAttackTarget()!=null) m.setAttackTarget(null);
         if (m.getAITarget()!=null) m.setRevengeTarget(null);
-        if (m instanceof EntityCreature) ((EntityCreature)m).setTarget(null);
+        if (m instanceof EntityCreature) {
+            ((EntityCreature)m).setTarget(null);
+            ((EntityCreature)m).setPathToEntity(null);
+        }
         m.getNavigator().clearPathEntity();
     }
-    @SubscribeEvent public void target(LivingSetAttackTargetEvent e) {
-        if (!(e.target instanceof EntityPlayer) || !(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
-        EntityLiving m=(EntityLiving)e.entityLiving;
-        if (!eligible(m)) return;
-        EntityPlayer p=(EntityPlayer)e.target;
+    private static void particles(EntityLiving m,String type) {
+        if (m.worldObj instanceof WorldServer) ((WorldServer)m.worldObj).func_147487_a(
+            type,m.posX,m.posY+m.getEyeHeight(),m.posZ,20,0.25,0.2,0.25,0);
+    }
+    private static boolean frozen(EntityLiving m) {
+        return m.getEntityData().getBoolean("JdtNoAI");
+    }
+    /** Shared by target tasks, the old chase AI and a helmet equipped mid-fight. */
+    public static boolean hiddenFrom(EntityLiving m,Entity target) {
+        if (!(target instanceof EntityPlayer) || m.worldObj.isRemote || !eligible(m)) return false;
+        EntityPlayer p=(EntityPlayer)target;
         ItemStack s=worn(p,STUPEFY);
         if (s!=null && s.hasTagCompound() && s.getTagCompound().getLong("JdtForgetUntil")>p.worldObj.getTotalWorldTime()
-                && m.getUniqueID().toString().equals(s.getTagCompound().getString("JdtForget"))) {clearTarget(m);return;}
+                && m.getUniqueID().toString().equals(s.getTagCompound().getString("JdtForget"))) return true;
         s=worn(p,MINDFOG);
-        if (s==null || !Abilities.use(s,p,MINDFOG,true)) return;
+        if (s==null || !Abilities.use(s,p,MINDFOG,true)) return false;
         double range=m.getEntityAttribute(SharedMonsterAttributes.followRange)==null ? 16
             :m.getEntityAttribute(SharedMonsterAttributes.followRange).getAttributeValue();
-        if (m.getDistanceToEntity(p)>range/(1+Gear.tier(s.getItem()))) clearTarget(m);
+        double reduced=range/(1+Gear.tier(s.getItem()));
+        return m.getDistanceSqToEntity(p)>reduced*reduced;
     }
 
-    @SubscribeEvent public void pause(LivingEvent.LivingUpdateEvent e) {
-        if (!(e.entityLiving instanceof EntityCreature) || e.entityLiving.worldObj.isRemote) return;
-        EntityCreature m=(EntityCreature)e.entityLiving;
-        if (!m.isEntityAlive() || !m.getEntityData().getBoolean("JdtNoAI")) return;
-        // Keep the base entity tick and timers (fire, air, damage and potion expiry) running.
-        m.motionX=m.motionZ=0;
-        m.moveForward=m.moveStrafing=0;
-        clearTarget(m);
-        m.onEntityUpdate();
-        m.moveEntity(0,-0.08,0);
-        m.motionY=0;
-        e.setCanceled(true);
+    @SubscribeEvent public void target(LivingSetAttackTargetEvent e) {
+        if (e.target==null || !(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
+        EntityLiving m=(EntityLiving)e.entityLiving;
+        if (frozen(m) || hiddenFrom(m,e.target)) clearTarget(m);
+    }
+
+    @SubscribeEvent public void tickTargets(LivingEvent.LivingUpdateEvent e) {
+        if (!(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
+        EntityLiving m=(EntityLiving)e.entityLiving;
+        if (frozen(m)) {
+            m.motionX=m.motionZ=0;
+            if (m.motionY>0) m.motionY=0;
+            m.moveForward=m.moveStrafing=0;
+            clearTarget(m);
+            return;
+        }
+        if (hiddenFrom(m,m.getAttackTarget()) || hiddenFrom(m,m.getAITarget())
+            || m instanceof EntityCreature && hiddenFrom(m,((EntityCreature)m).getEntityToAttack())) clearTarget(m);
+    }
+
+    // Slimes can deal collision damage without acquiring an attack target or running an AI task.
+    @SubscribeEvent(priority=EventPriority.HIGHEST) public void contact(LivingAttackEvent e) {
+        Entity attacker=e.source.getSourceOfDamage();
+        if (attacker instanceof EntityLiving && !attacker.worldObj.isRemote && frozen((EntityLiving)attacker))
+            e.setCanceled(true);
     }
 
     public static final class Decoy extends EntityCreature {

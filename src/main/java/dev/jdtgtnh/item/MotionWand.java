@@ -2,6 +2,7 @@ package dev.jdtgtnh.item;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import dev.jdtgtnh.Content;
+import dev.jdtgtnh.JdtSounds;
 import dev.jdtgtnh.energy.Chargeable;
 import dev.jdtgtnh.gear.Abilities;
 import dev.jdtgtnh.gear.Ability;
@@ -73,7 +74,7 @@ public final class MotionWand extends Portable implements Chargeable {
         p.motionZ=look.zCoord*speed;
         p.velocityChanged=true;
         p.fallDistance=0;
-        p.worldObj.playSoundAtEntity(p,"mob.ghast.fireball",0.5F,1.4F);
+        p.worldObj.playSoundAtEntity(p,JdtSounds.BURST,0.5F,0.125F);
         return true;
     }
     public static MovingObjectPosition trace(EntityPlayer p,double length) {
@@ -97,6 +98,7 @@ public final class MotionWand extends Portable implements Chargeable {
         int n=Math.max(1,(int)Math.ceil(Math.sqrt(p.getDistanceSq(x,y,z))));
         if (n>limit+3 || !Abilities.pay(s,p,n,n*50,true)) return false;
         if (!Travel.move(p,Travel.position(p.worldObj,x,y,z),false)) return false;
+        p.worldObj.playSoundAtEntity(p,JdtSounds.BLINK,1F,1F);
         return Abilities.pay(s,p,n,n*50,false);
     }
     public static boolean open(EntityPlayer p,ItemStack s,int x,int y,int z,int side) {
@@ -121,10 +123,10 @@ public final class MotionWand extends Portable implements Chargeable {
                 t.meta=cell.meta;
                 t.markDirty();
                 Abilities.use(s,p,Ability.ECLIPSEGATE,false);
+                if (!worked) w.playSoundEffect(x+0.5,y+0.5,z+0.5,JdtSounds.GATE,1F,1F);
                 worked=true;
             }
         }
-        if (worked) w.playSoundAtEntity(p,"mob.endermen.portal",0.7F,0.8F);
         return worked;
     }
     public static final class Gate extends Block {

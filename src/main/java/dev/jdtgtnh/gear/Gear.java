@@ -4,13 +4,16 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Locale;
 import java.util.Map;
+import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import dev.jdtgtnh.Content;
+import dev.jdtgtnh.JdtSounds;
 import dev.jdtgtnh.JustDireThings;
 import dev.jdtgtnh.energy.Chargeable;
 import dev.jdtgtnh.goo.SoilBlock;
+import dev.jdtgtnh.world.WorldAccess;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -29,9 +32,9 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ISpecialArmor;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.EnumHelper;
-import net.minecraftforge.event.entity.player.UseHoeEvent;
+import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 public final class Gear {
     private static final int[] LEVELS = {2, 3, 3, 4};
@@ -97,7 +100,7 @@ public final class Gear {
             register(i, "bow_" + name, new Bow(i));
             for (int slot = 0; slot < 4; slot++) register(i, name + "_" + ARMOR[slot], new Armor(armor, slot));
         }
-        GameRegistry.registerTileEntity(SoilBlock.Storage.class, JustDireThings.PREFIX + "soil");
+        GameRegistry.registerTileEntity(SoilBlock.Plot.class, JustDireThings.PREFIX + "soil");
     }
 
     public static final class Tool extends ItemTool implements Chargeable {
@@ -168,17 +171,44 @@ public final class Gear {
             float hitX, float hitY, float hitZ) {
             if (!p.capabilities.isCreativeMode && !usable(s)) return false;
             if (!enabled(s)) return super.onItemUse(s, p, w, x, y, z, face, hitX, hitY, hitZ);
-            if (face == 0 || !p.canPlayerEdit(x, y, z, face, s) || !w.canMineBlock(p, x, y, z)
-                || !w.isAirBlock(x, y + 1, z)) return false;
-            Block b = w.getBlock(x, y, z);
-            if (b != Blocks.grass && b != Blocks.dirt && b != Blocks.farmland) return false;
-            UseHoeEvent event = new UseHoeEvent(p, s, w, x, y, z);
-            if (MinecraftForge.EVENT_BUS.post(event)) return false;
-            if (event.getResult() == cpw.mods.fml.common.eventhandler.Event.Result.ALLOW) return true;
-            if (!w.isRemote && w.setBlock(x, y, z, SOIL[tier(this) - 1], 0, 3)) {
-                s.damageItem(1, p);
-                w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "step.gravel", 0.8F, 1.0F);
+            if (face==0 || !canTill(s,p,w,x,y,z,face)) return false;
+            if (w.isRemote) return true;
+            int radius=Abilities.level(s,Ability.HAMMER);
+            if (!till(s,p,w,x,y,z,face,false)) return false;
+            // Check the clicked block first. A protected neighbor must not spend charge.
+            for (int i=-radius;i<=radius;i++) for (int j=-radius;j<=radius;j++) {
+                if (i==0 && j==0) continue;
+                if (s.stackSize<=0 || !p.capabilities.isCreativeMode && !usable(s)) break;
+                if (canTill(s,p,w,x+i,y,z+j,face)) till(s,p,w,x+i,y,z+j,face,true);
             }
+            w.playSoundEffect(x+0.5,y+0.5,z+0.5,JdtSounds.TILL,1F,1F);
+            return true;
+        }
+
+        private boolean canTill(ItemStack s,EntityPlayer p,World w,int x,int y,int z,int face) {
+            if (!WorldAccess.loaded(w,x,y+1,z) || !w.isAirBlock(x,y+1,z)) return false;
+            Block b=w.getBlock(x,y,z);
+            return (b==Blocks.grass || b==Blocks.dirt || b==Blocks.farmland)
+                && p.canPlayerEdit(x,y,z,face,s) && w.canMineBlock(p,x,y,z);
+        }
+
+        private boolean till(ItemStack s,EntityPlayer p,World w,int x,int y,int z,int face,boolean neighbor) {
+            // UseHoeEvent is for ordinary farmland (super.onItemUse). This mode places
+            // special soil. Forge checks the center click and batches placement for
+            // rollback. Mirror the click for neighbors, without firing a harvest
+            // event: Et Futurum charges extra hoe wear on every BreakEvent.
+            Block original=w.getBlock(x,y,z);
+            int meta=w.getBlockMetadata(x,y,z);
+            if (neighbor) {
+                PlayerInteractEvent click=ForgeEventFactory.onPlayerInteract(
+                    p,PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK,x,y,z,face,w);
+                if (click.isCanceled() || click.useItem==Event.Result.DENY || click.useBlock==Event.Result.DENY
+                        || p.getHeldItem()!=s || !p.capabilities.isCreativeMode && !usable(s)) return false;
+            }
+            if (w.getBlock(x,y,z)!=original || w.getBlockMetadata(x,y,z)!=meta || !w.isAirBlock(x,y+1,z)
+                    || w.getTileEntity(x,y,z)!=null
+                    || !w.setBlock(x,y,z,SOIL[tier(this)-1],0,3)) return false;
+            s.damageItem(1,p);
             return true;
         }
     }

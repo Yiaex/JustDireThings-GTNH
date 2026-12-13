@@ -13,6 +13,8 @@ item_id: "justdirethings:upgrade_orexray"
 
 See all nearby ores
 
+Right-click the ability icon in settings to pick the default action for right-clicking air.
+
 ## Compatible gear
 
 <ItemImage id="justdirethings:eclipsealloy_paxel" scale="1" /> [Eclipse Alloy Paxel](tool_eclipsealloy_paxel.md)  ·  <ItemImage id="justdirethings:eclipsealloy_pickaxe" scale="1" /> [Eclipse Alloy Pickaxe](tool_eclipsealloy_pickaxe.md)

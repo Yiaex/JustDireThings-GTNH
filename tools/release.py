@@ -55,7 +55,8 @@ def check_jar(upstream=None):
         if (meta["modid"], meta["version"], meta["mcversion"]) != ("justdirethings", VERSION, "1.7.10"):
             raise ValueError("Unexpected Forge metadata")
         expected = {"META-INF/MANIFEST.MF", "META-INF/LICENSE-JDT.txt", "pack.mcmeta", "mcmod.info"}
-        expected.add("mixins.justdirethings.gt.json")
+        configs = ("mixins.justdirethings.gt.json", "mixins.justdirethings.equipment.json")
+        expected.update(configs)
         for notice in ("LICENSE", "LICENSE-GTNH-template.txt", "NOTICE.md"):
             entry = "META-INF/" + notice
             if jar.read(entry) != (ROOT / notice).read_bytes():
@@ -63,8 +64,17 @@ def check_jar(upstream=None):
             expected.add(entry)
         if meta["license"] != "GPL-3.0-only" or "GNU GENERAL PUBLIC LICENSE" not in (ROOT / "LICENSE").read_text("utf-8"):
             raise ValueError("Expected the complete GPL version 3 license")
-        if jar.read("mixins.justdirethings.gt.json") != (RES / "mixins.justdirethings.gt.json").read_bytes():
-            raise ValueError("Missing or obsolete GTNH mixin config")
+        for config in configs:
+            if jar.read(config) != (RES / config).read_bytes():
+                raise ValueError("Missing or obsolete mixin config: " + config)
+        manifest = jar.read("META-INF/MANIFEST.MF").decode("utf-8").splitlines()
+        if ("FMLCorePlugin: dev.jdtgtnh.asm.EquipmentHooks" not in manifest
+                or "FMLCorePluginContainsFMLMod: true" not in manifest):
+            raise ValueError("Forge cannot find equipment hooks")
+        for hook in ("asm/EquipmentHooks", "early/LegacyTargetMixin", "early/DirectTargetMixin",
+                     "early/MovementMixin", "integration/CropsNH", "integration/IguanaTools", "goo/SoilBlock$Plot"):
+            if f"dev/jdtgtnh/{hook}.class" not in files:
+                raise ValueError("Missing integration class: " + hook)
         if "dev/jdtgtnh/GregTechMixins.class" not in files or "dev/jdtgtnh/mixin/BasicMachineMixin.class" not in files:
             raise ValueError("Missing GregTech time wand hooks")
         seen = set()

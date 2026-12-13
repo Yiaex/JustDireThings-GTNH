@@ -8,10 +8,12 @@ import dev.jdtgtnh.fluid.Fluids;
 import dev.jdtgtnh.world.InventoryTile;
 import dev.jdtgtnh.world.WorldAccess;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
@@ -38,7 +40,7 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
     public int[] partner = new int[0];
     public NBTTagCompound snapshot;
     public int restoring, restorationDelay, instability, vent;
-    private boolean lastPowered, pending;
+    private boolean lastPowered, pending, legacyCollector;
     private int cooldown, flash;
     private long lastSwap = Long.MIN_VALUE;
     private static final int[] EMPTY = new int[0];
@@ -62,6 +64,15 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         return kind == TRANSMITTER || kind == XP || kind == COLLECTOR ? ForgeDirection.UNKNOWN : front();
     }
     public AxisAlignedBB area() { return settings.bounds(xCoord, yCoord, zCoord, origin()); }
+    /** The base of the collector is the output. Never load a neighboring chunk to query it. */
+    public IInventory collectorTarget() {
+        if (kind!=COLLECTOR || worldObj==null) return null;
+        ForgeDirection d=front().getOpposite();
+        int x=xCoord+d.offsetX,y=yCoord+d.offsetY,z=zCoord+d.offsetZ;
+        if (!WorldAccess.loaded(worldObj,x,y,z)) return null;
+        TileEntity target=worldObj.getTileEntity(x,y,z);
+        return target instanceof IInventory && !target.isInvalid() ? (IInventory)target : null;
+    }
     @Override @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
     public AxisAlignedBB getRenderBoundingBox() {
         return settings.showArea ? area().union(super.getRenderBoundingBox()) : super.getRenderBoundingBox();
@@ -107,6 +118,19 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
 
     @Override public void updateEntity() {
         if (worldObj == null || worldObj.isRemote || isInvalid() || kind == HOLDER || kind == ACCESSOR) return;
+        if (legacyCollector) {
+            // Old placements used player yaw. Keep working attachments, repair the common
+            // case of a misplaced device on a chest once, never redirect a new placement.
+            ForgeDirection d=front();
+            int x=xCoord-d.offsetX, y=yCoord-d.offsetY, z=zCoord-d.offsetZ;
+            if (WorldAccess.loaded(worldObj,x,y,z)) {
+                legacyCollector=false;
+                if (d!=ForgeDirection.UP && collectorTarget()==null
+                    && worldObj.getTileEntity(xCoord,yCoord-1,zCoord) instanceof IInventory)
+                    kind.block.rotateBlock(worldObj,xCoord,yCoord,zCoord,ForgeDirection.UP);
+                markDirty();
+            }
+        }
         if (kind == PARADOX) Paradox.tick(this);
         boolean powered = worldObj.isBlockIndirectlyGettingPowered(xCoord,yCoord,zCoord);
         if (powered && !lastPowered) pending = true;
@@ -307,6 +331,7 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         super.writeToNBT(n);
         writeView(n);
         n.setTag("settings",settings.save(true));
+        if (kind == COLLECTOR && !legacyCollector) n.setBoolean("attachedByFace", true);
         n.setBoolean("ownerOnly",settings.ownerOnly);
         n.setInteger("rf",rf);
         n.setInteger("burn",burning);
@@ -328,6 +353,7 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         readView(n);
         super.readFromNBT(n);
         settings.load(kind,n.getCompoundTag("settings"),true);
+        legacyCollector = kind == COLLECTOR && !n.getBoolean("attachedByFace");
         settings.ownerOnly = !n.hasKey("ownerOnly") || n.getBoolean("ownerOnly");
         rf = Settings.clamp(n.getInteger("rf"),kind.capacity);
         burning = Math.max(0,n.getInteger("burn"));

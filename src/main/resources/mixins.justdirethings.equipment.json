@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.5-GTNH",
+  "package": "dev.jdtgtnh.early",
+  "target": "@env(DEFAULT)",
+  "mixinextras": {"minVersion": "0.5.0"},
+  "compatibilityLevel": "JAVA_8"
+}

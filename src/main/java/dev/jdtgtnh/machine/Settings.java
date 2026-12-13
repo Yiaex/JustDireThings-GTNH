@@ -8,9 +8,9 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 /** Bounds apply on both NBT load and server-side control changes. */
 public final class Settings {
-    public static final int MAX_RADIUS = 5, MAX_OFFSET = 16, MAX_INTERVAL = 1200;
+    public static final int MAX_SIZE = 11, MAX_OFFSET = 16, MAX_INTERVAL = 1200;
     public int interval = 20, redstone, mode, amount = 1;
-    public int[] radius = new int[3], offset = new int[3];
+    public int[] size = {1, 1, 1}, offset = new int[3];
     public ItemStack[] filter = new ItemStack[9];
     public boolean blacklist, matchNBT, showArea, sneaking;
     public boolean ownerOnly = true;
@@ -18,9 +18,9 @@ public final class Settings {
     public Settings(MachineKind type) {
         if (type.swapper() || type == MachineKind.PARADOX) redstone = 3;
         if (type == MachineKind.COLLECTOR || type == MachineKind.TRANSMITTER || type == MachineKind.XP) {
-            radius[0] = radius[1] = radius[2] = 3;
+            size[0] = size[1] = size[2] = 7;
         }
-        if (type.generator() || type.sensor()) interval = 1;
+        if (type.generator() || type.sensor() || type == MachineKind.COLLECTOR) interval = 1;
         if (type == MachineKind.XP) amount = 30;
     }
     public static int clamp(int n, int max) { return Math.max(0, Math.min(n, max)); }
@@ -30,7 +30,7 @@ public final class Settings {
         redstone = clamp(redstone, 3);
         amount = Math.max(1, clamp(amount, kind == MachineKind.XP ? 999 : kind.sensor() ? 15 : 64));
         for (int a = 0; a < 3; a++) {
-            radius[a] = kind.area() ? clamp(radius[a], MAX_RADIUS) : 0;
+            size[a] = kind.area() ? Math.max(1, clamp(size[a], MAX_SIZE)) : 1;
             offset[a] = kind.area() ? Math.max(-MAX_OFFSET, Math.min(offset[a], MAX_OFFSET)) : 0;
         }
     }
@@ -50,12 +50,13 @@ public final class Settings {
         return !any || blacklist;
     }
 
-    public int span(int axis) { return 2 * radius[axis] + 1; }
+    public int span(int axis) { return size[axis]; }
     public int volume() { return span(0) * span(1) * span(2); }
     public int position(int index, int axis) {
         if (axis > 0) index /= span(0);
         if (axis > 1) index /= span(1);
-        return offset[axis] - radius[axis] + Math.floorMod(index, span(axis));
+        // For an even size the extra block is on the positive side (2 covers 0 and +1).
+        return offset[axis] - (span(axis) - 1) / 2 + Math.floorMod(index, span(axis));
     }
     public AxisAlignedBB bounds(int x, int y, int z, ForgeDirection front) {
         int ax = x + front.offsetX + position(0, 0);
@@ -70,7 +71,7 @@ public final class Settings {
         tag.setInteger("redstone", redstone);
         tag.setInteger("mode", mode);
         tag.setInteger("amount", amount);
-        tag.setIntArray("radius", radius.clone());
+        tag.setIntArray("size", size.clone());
         tag.setIntArray("offset", offset.clone());
         tag.setBoolean("showArea", showArea);
         tag.setBoolean("sneaking", sneaking);
@@ -94,8 +95,13 @@ public final class Settings {
         redstone = tag.getInteger("redstone");
         mode = tag.getInteger("mode");
         amount = tag.getInteger("amount");
-        int[] r = tag.getIntArray("radius"), o = tag.getIntArray("offset");
-        if (r.length == 3) radius = r.clone();
+        int[] lengths = tag.getIntArray("size"), o = tag.getIntArray("offset");
+        if (lengths.length == 3) size = lengths.clone();
+        else {
+            // Before alpha.4 the same settings tag on tiles, wrenches and copies held radii.
+            int[] r = tag.getIntArray("radius");
+            if (r.length == 3) for (int a = 0; a < 3; a++) size[a] = 2 * clamp(r[a], MAX_SIZE / 2) + 1;
+        }
         if (o.length == 3) offset = o.clone();
         showArea = tag.getBoolean("showArea");
         sneaking = tag.getBoolean("sneaking");

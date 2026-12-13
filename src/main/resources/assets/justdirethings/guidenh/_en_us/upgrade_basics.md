@@ -27,9 +27,11 @@ Use a single row in a crafting table. The upgraded tool keeps the installed abil
 | <KeyBind id="jdt.key.settings" /> | Configure your held tool |
 | Shift + <KeyBind id="jdt.key.settings" /> | Configure equipped armor |
 | <KeyBind id="jdt.key.use" /> | Use the bound ability, or switch the tool on or off |
-| <KeyBind id="jdt.key.armor" /> | Use bound abilities on worn armor |
+| <KeyBind id="jdt.key.armor" /> | Use each bound armor ability. If none are bound, open armor settings. |
 
-Left-click an ability to toggle it. Shift-click to select it without toggling. Right-click to bind or unbind. Use + and − to adjust a level. Reassign conflicting keys in Controls.
+Left-click a passive ability to switch it on or off. For an active ability, left-click to select it and press Use. Shift-click to switch an active ability on or off. Right-click to bind or unbind it. Use + and − to change levels.
+
+<ItemImage id="justdirethings:upgrade_mindfog" scale="1" /> [Mind Fog](upgrade_mindfog.md)  ·  <ItemImage id="justdirethings:upgrade_stupefy" scale="1" /> [Stupefy](upgrade_stupefy.md)  ·  <ItemImage id="justdirethings:upgrade_noai" scale="1" /> [Mental Obliteration](upgrade_noai.md)
 
 <ItemImage id="justdirethings:energytransmitter" scale="1" /> [Energy Transmitter](mach_energytransmitter.md)  ·  <ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [Tools](tools.md)  ·  <ItemImage id="justdirethings:ferricore_chestplate" scale="1" /> [Armor](armor.md)  ·  <ItemImage id="justdirethings:upgrade_orescanner" scale="1" /> [Ore Scanner](upgrade_orescanner.md)
 

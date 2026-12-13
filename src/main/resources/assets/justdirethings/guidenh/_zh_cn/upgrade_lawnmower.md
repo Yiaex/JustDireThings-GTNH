@@ -13,6 +13,8 @@ item_id: "justdirethings:upgrade_lawnmower"
 
 割下周围所有草丛
 
+复合工具有多种主动能力时，在设置里右击图标绑定，对空右击优先使用绑定的能力。
+
 ## 可安装装备
 
 <ItemImage id="justdirethings:blazegold_shovel" scale="1" /> [烈焰金锹](tool_blazegold_shovel.md)  ·  <ItemImage id="justdirethings:celestigem_paxel" scale="1" /> [苍穹晶镐尖斧](tool_celestigem_paxel.md)  ·  <ItemImage id="justdirethings:celestigem_shovel" scale="1" /> [苍穹晶锹](tool_celestigem_shovel.md)

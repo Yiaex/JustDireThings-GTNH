@@ -13,6 +13,8 @@ item_id: "justdirethings:upgrade_orescanner"
 
 显示周围矿石的位置
 
+复合工具有多种主动能力时，在设置里右击图标绑定，对空右击优先使用绑定的能力。
+
 ## 可安装装备
 
 <ItemImage id="justdirethings:blazegold_pickaxe" scale="1" /> [烈焰金镐](tool_blazegold_pickaxe.md)  ·  <ItemImage id="justdirethings:celestigem_paxel" scale="1" /> [苍穹晶镐尖斧](tool_celestigem_paxel.md)  ·  <ItemImage id="justdirethings:celestigem_pickaxe" scale="1" /> [苍穹晶镐](tool_celestigem_pickaxe.md)
