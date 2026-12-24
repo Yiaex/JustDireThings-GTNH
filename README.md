@@ -1,19 +1,32 @@
 # Just Dire Things · GTNH
 
-**0.1.0-alpha.4**　适配 GT New Horizons 2.9.2、Minecraft 1.7.10 和 Forge 10.13.4.1614。这个非官方移植版以 [Just Dire Things 1.6.11](https://github.com/Direwolf20-MC/JustDireThings/tree/596d7800b2f05662cbb7b8d199555ea1d79c03e5) 为参考。
+**[下载 alpha.5 测试版 JAR](https://github.com/Yiaex/JustDireThings-GTNH/releases/download/v0.1.0-alpha.5/justdirethings-gtnh-0.1.0-alpha.5.jar)** · [发布说明与源码](https://github.com/Yiaex/JustDireThings-GTNH/releases/tag/v0.1.0-alpha.5) · [SHA-256 校验](https://github.com/Yiaex/JustDireThings-GTNH/releases/download/v0.1.0-alpha.5/SHA256SUMS.txt)
 
-[下载 0.1.0-alpha.4](https://github.com/Yiaex/JustDireThings-GTNH/releases/tag/v0.1.0-alpha.4) · [时间手杖与 GT 耗电](docs/time-wand.md) · [实测记录](docs/verification.md) · [GPL-3.0](LICENSE)
+适用于 **GT New Horizons 2.9.3 和 2.9.2**，基于 Minecraft 1.7.10 和 Forge 10.13.4.1614。这个非官方移植版以 [Just Dire Things 1.6.11](https://github.com/Direwolf20-MC/JustDireThings/tree/596d7800b2f05662cbb7b8d199555ea1d79c03e5) 为参考。
 
 从 LV 的钢板和电路开始。把凝胶放在铁块旁边，用一份饲料激活，等矿簇长出来后采收。进度由 GTNH 的板材、电路和投喂材料控制，凝胶本身不用接线。
 
 ![GTNH 实测中的四档凝胶、八种矿簇、机器和传送门](docs/images/scene.png)
 
-## 试装
+## 0.1.0-alpha.5 更新
 
-1. 先在 Prism 中复制 GTNH 2.9.2 实例，保留整合包自带的 Java、Forge 和模组。首次测试建议使用新世界。
-2. 将 `justdirethings-gtnh-0.1.0-alpha.4.jar` 放进**副本**的 `.minecraft/mods`。只装一个版本。源码 ZIP、开发包和测试包不参与正常游戏。
+修复了 GTNH 2.9.3 中点击指南合成链接后仍停留在手册页的问题。现在可以从四阶凝胶等条目直接打开 NEI 配方，保留整合包自带的 GuideNH 和 NEI 即可。
+
+| 整合包 | GuideNH | NEI | 单人集成服务器测试 |
+|---|---|---|---|
+| GTNH 2.9.3 | 1.3.61 | 2.8.178 | 781 项通过，0 项失败 |
+| GTNH 2.9.2 | 1.3.60 | 2.8.176 | 781 项通过，0 项失败 |
+
+[查看配方跳转截图与测试范围](docs/verification.md) · [时间手杖与 GT 耗电](docs/time-wand.md) · [GPL-3.0](LICENSE)
+
+alpha.5 是最后一个测试版。从下一个版本起，项目将通过 GitHub Releases 发布正式版。
+
+## 安装与升级
+
+1. 退出游戏，在 Prism 中复制 GTNH 2.9.3 或 2.9.2 实例，保留整合包自带的 Java、Forge 和模组。升级前备份存档和旧版 JAR。
+2. 将 `justdirethings-gtnh-0.1.0-alpha.5.jar` 放进副本的 `.minecraft/mods`。旧版 JAR 请移到模组目录外，只保留一个版本。无需安装源码 ZIP、开发包或自动化测试包。
 3. 启动后在 NEI 搜索 `@justdirethings` 或 `原初浆凝胶`。按 **R** 查配方，按 **U** 查用途。把一本书和一块 T1 凝胶无序合成，可得到 **JDT 指南 · GTNH**。合成会用掉这块凝胶，起步时建议先保留生产用的那一块。
-4. 进入老存档前先单独备份。移除模组会导致世界中的相关方块和物品丢失。回退时请使用加装前的备份。
+4. 如需回退，请一起还原升级前的模组和存档。直接移除模组会导致世界中的相关方块和物品丢失。
 
 **从 alpha.3 升级**　旧 HV / EV 耕地第一次加载时会把原库存掉在该地块中心。升级前取出存货，或提前在田边装好拾取器和空箱子，避免掉落物超时消失。原来的机器范围会按实际覆盖格数换算，半径 3 显示为长度 7。
 
@@ -129,7 +142,7 @@
 
 - 时间手杖按服务端更新能力识别目标，另适配 IC2 的加工设备。GT 线缆、仓室、发电机、AE2 网络、命令方块与部分涉及跨区块操作的机器不接受加速。详见[适用范围](docs/time-wand.md)。
 - 替换器不搬运带库存的方块实体。远端没有加载时停止。跨维传送面向玩家，普通实体仅支持同维。高级传送收藏使用 12 个槽位。
-- 悖论快照限制了方块、生物和恢复范围，不复制外部库存或多方块结构。高不稳定度采用受控冷却。耕地接入 GTNH 2.9.2 的 CropsNH 2.0.142。其他作物架模组未验证。
+- 悖论快照限制了方块、生物和恢复范围，不复制外部库存或多方块结构。高不稳定度采用受控冷却。耕地接入 GTNH 2.9.2 和 2.9.3 的 CropsNH 2.0.142 和 2.0.143。其他作物架模组未验证。
 - 这是测试版，仍需长时间生存、领地插件、多人压力和非默认配置验证。
 
 ## 开发与验证

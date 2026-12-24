@@ -357,10 +357,15 @@ public class WorldProbe {
             Object ok=Class.forName(GUIDE_ROOT+"internal.host.scripts.NeiLinkScript").getMethod("open",
                 Class.forName(GUIDE_ROOT+"ui.GuideUiHost"),Class.forName(GUIDE_ROOT+"nei.NeiLinkTarget")).invoke(null,mc.currentScreen,target);
             out.println("NEI link "+target+" "+ok);
+            test(Boolean.TRUE.equals(ok),"GuideNH accepted NEI recipe link");
             phase=14;
         }
         if(t==160){
-            test(mc.currentScreen instanceof codechicken.nei.recipe.GuiRecipe,"guide to NEI "+mc.currentScreen);
+            test(mc.currentScreen instanceof codechicken.nei.recipe.GuiCraftingRecipe,"guide to NEI "+mc.currentScreen);
+            if (mc.currentScreen instanceof codechicken.nei.recipe.GuiCraftingRecipe) {
+                codechicken.nei.recipe.GuiCraftingRecipe gui=(codechicken.nei.recipe.GuiCraftingRecipe)mc.currentScreen;
+                test(!gui.getCurrentRecipeHandlers().isEmpty(),"GuideNH NEI recipe handlers present");
+            }
             phase=0;mc.displayGuiScreen(null);guideDone=true;
         }
     }

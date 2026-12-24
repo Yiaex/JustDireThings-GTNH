@@ -43,9 +43,9 @@ if (instance.isPresent) {
 tasks.named<JavaCompile>("compileJava") {
     doFirst {
         val jars = modsDir.orNull?.listFiles()?.map { it.name }
-            ?: throw GradleException("Set GTNH_INSTANCE or -PgtnhInstance to a GTNH 2.9.2 instance or its .minecraft folder.")
+            ?: throw GradleException("Set GTNH_INSTANCE or -PgtnhInstance to a GTNH 2.9.3 or 2.9.2 instance or its .minecraft folder.")
         val missing = apiMods.filter { mod -> jars.none { it.startsWith("$mod-") && it.endsWith(".jar") } }
-        if (missing.isNotEmpty()) throw GradleException("Missing GTNH 2.9.2 libraries in ${modsDir.get()}: $missing")
+        if (missing.isNotEmpty()) throw GradleException("Missing GTNH libraries in ${modsDir.get()}: $missing")
     }
 }
 

@@ -4,16 +4,16 @@
 
 ## 构建可加载的模组
 
-准备正常安装的 GTNH 2.9.2 客户端，另安装 JDK 17 与 25。Windows PowerShell 示例在工程目录中运行。
+准备正常安装的 GTNH 2.9.3 客户端，另安装 JDK 17 与 25。Windows PowerShell 示例在工程目录中运行。
 
 ```powershell
-$env:GTNH_INSTANCE = 'C:\Games\PrismLauncher\instances\GT_New_Horizons_2.9.2_Java_17-26'
+$env:GTNH_INSTANCE = 'C:\Games\PrismLauncher\instances\GT_New_Horizons_2.9.3_Java_17-26'
 .\gradlew.bat build
 ```
 
 也可以传入 `-PgtnhInstance=路径`，支持实例目录或其 `.minecraft`。如果 Gradle 没找到 JDK 17，可用 `"-Porg.gradle.java.installations.paths=C:/Program Files/Java/jdk-17"` 指定实际路径。非 Windows 平台使用 `./gradlew`。
 
-- 模组产物为 `build/libs/justdirethings-gtnh-0.1.0-alpha.4.jar`。打包时执行 `reobfJar`，不要把 `-dev.jar` 或 `-sources.jar` 装到整合包。
+- 模组产物为 `build/libs/justdirethings-gtnh-0.1.0-alpha.5.jar`。打包时执行 `reobfJar`，不要把 `-dev.jar` 或 `-sources.jar` 装到整合包。
 - 编译时只读取实例中的 CoFHCore、NEI、CodeChickenCore、Waila、BaublesExpanded、GregTech、GTNHLib、Et Futurum、GuideNH、UniMixins、IC2、AE2、StructureLib、ModularUI、ModularUI2、OpenComputers、CropsNH 和 IguanaTweaksTConstruct。完整整合包用于运行，构建不会向实例写入文件。
 - 初次构建需要连接 Gradle、GTNH、Forge 及 Minecraft 的依赖仓库。已准备本地 Maven 镜像时可设置 `JDT_MAVEN_MIRROR`，或传入 `-PjdtMirror=镜像目录`。镜像应包含 RFG 和修补后的 Log4j 2.0-beta9-fixed 等所需依赖。镜像与游戏依赖不会打入源码包。本次验证中 GTNH 仓库的 HTTPS 握手间歇失败，使用本地镜像完成构建。
 - `build` 默认执行 JUnit 与 `gooRegression`。若只想检查核心算法，可运行 `.\gradlew.bat check`。详细结果位于 `build/reports/tests/test`。
@@ -45,7 +45,7 @@ GT 时间手杖通过整合包自带的 UniMixins 挂接 GregTech 5.09.54.277。
 
 测试源集位于 [WorldProbe.java](../src/qa/java/dev/jdtprobe/WorldProbe.java)。它会主动创建测试世界、操作测试玩家、改动方块、抓取游戏截图和退出。**仅在单独的空白测试实例使用，普通玩家不需要安装它。**
 
-1. 复制一份 GTNH 2.9.2 安装，使用单独的游戏目录。不要复制个人存档。先在副本的游戏目录确认正常启动，再退出游戏。测试使用简体中文、窗口 1280×700 和界面缩放 2，关掉失焦暂停。
+1. 复制一份 GTNH 2.9.3 安装，使用单独的游戏目录。不要复制个人存档。先在副本的游戏目录确认正常启动，再退出游戏。测试使用简体中文、窗口 1280×700 和界面缩放 2，关掉失焦暂停。用 GuideNH 的设置关闭首次欢迎页，保证测试能直接进入手册。复测旧版 NEI 时用同一份模组和测试 JAR 在独立的 2.9.2 副本重跑。
 2. 在工程目录运行 `.\gradlew.bat build -PincludeQa qaProbeJar`。将 `build/libs` 中的正式 JAR 和 `build/qa` 中以 `-qa.jar` 结尾的测试模组一并放到副本的 `mods`。测试模组额外读取实例里的 TConstruct，使用真实匠魂工具验证挖掘速度，同时对比 IC2 和 Et Futurum 设备。耕地与拾取器的测试会使用 CropsNH 的真实作物架、Avaritiaddons 的压缩箱和玩家右击操作。测试模组单独重映射，普通构建不生成此包。
 3. 在副本的游戏目录新建空文件 `jdt-qa-sandbox`。只给该副本增加 Java 参数 `-Djdt.qa=JDT_trial01`。首次运行要求此名称尚未被存档和记录文件占用。测试程序使用固定种子的超平坦世界，在集成服务器和客户端分别进行检查。
 4. 完成后检查游戏目录的 `JDT_trial01.txt`，末尾应包含 `FINISHED`、`failed=0` 和 `Exit`，截图位于 `screenshots`。若中途崩溃或超时，不应计作通过。更换新的运行名重试。
