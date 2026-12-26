@@ -6,7 +6,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public enum MachineKind {
     BREAKER("blockbreakert1", 1), BREAKER_2("blockbreakert2", 1, 500),
     PLACER("blockplacert1", 1), PLACER_2("blockplacert2", 1, 500),
-    CLICKER("clickert1", 1), CLICKER_2("clickert2", 1, 250),
+    CLICKER("clickert1", 2), CLICKER_2("clickert2", 2, 250),
     SENSOR("sensort1", 0), SENSOR_2("sensort2", 0, 2),
     DROPPER("droppert1", 1), DROPPER_2("droppert2", 9, 25),
     FLUID_PLACE("fluidplacert1", 1, 0, 0, 8000), FLUID_PLACE_2("fluidplacert2", 1, 500, 100000, 32000),
@@ -41,7 +41,7 @@ public enum MachineKind {
     public int modes() {
         switch (this) {
             case CLICKER: case CLICKER_2: return 6;
-            case SENSOR: case SENSOR_2: return 7;
+            case SENSOR: case SENSOR_2: return 9;
             case SWAPPER: case SWAPPER_2: return 3;
             case DROPPER: case DROPPER_2: case COLLECTOR: case XP: case HOLDER: return 2;
             case ACCESSOR: return 5;

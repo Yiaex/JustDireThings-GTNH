@@ -90,6 +90,7 @@ public final class MachineBlock extends Block {
         MachineTile t = at(w, x, y, z);
         if (t == null || w.isRemote) return;
         if (placer instanceof EntityPlayer) t.owner = placer.getUniqueID();
+        if (kind==MachineKind.HOLDER) t.settings.displayPlayer=true;
         if (stack.hasTagCompound()) t.settings.load(kind, stack.getTagCompound().getCompoundTag("JdtSettings"), true);
         t.sync();
     }
@@ -101,6 +102,7 @@ public final class MachineBlock extends Block {
         if (world.isRemote) return true;
         MachineTile tile = at(world, x, y, z);
         if (tile == null || !tile.canConfigure(player)) return true;
+        if (Paradox.absorb(tile,player)) return true;
         if (kind.tank > 0 && held != null && TankIO.transfer(tile, player, held)) return true;
         if (kind == MachineKind.HOLDER && player.isSneaking()) {
             tile.swapInventory(player);
@@ -114,6 +116,10 @@ public final class MachineBlock extends Block {
         return axis != ForgeDirection.UNKNOWN && world.setBlockMetadataWithNotify(x, y, z, axis.ordinal(), 3);
     }
     @Override public boolean canProvidePower() { return kind.sensor(); }
+    @Override public int isProvidingStrongPower(IBlockAccess world,int x,int y,int z,int side) {
+        MachineTile tile=at(world,x,y,z);
+        return kind.sensor() && tile!=null && tile.settings.strong?tile.signal:0;
+    }
     @Override public int isProvidingWeakPower(IBlockAccess world, int x, int y, int z, int side) {
         MachineTile tile = at(world, x, y, z);
         return tile == null || !kind.sensor() ? 0 : tile.signal;

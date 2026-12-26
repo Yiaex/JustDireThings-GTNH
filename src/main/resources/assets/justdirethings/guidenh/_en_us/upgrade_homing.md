@@ -11,6 +11,8 @@ item_id: "justdirethings:upgrade_homing"
 
 <ItemImage id="justdirethings:upgrade_homing" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_homing">Show recipes in NEI</NeiRecipeLink>
 
+T0 tracks hostiles and provoked neutrals. T1 tracks attackers only. T2 also targets other mobs. Players and tamed pets are excluded from targeting.
+
 Arrows seek their targets
 
 ## Compatible gear

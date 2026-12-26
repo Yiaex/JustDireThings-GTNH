@@ -1,5 +1,7 @@
 package dev.jdtgtnh.client;
 
+import dev.jdtgtnh.Balance;
+
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -43,8 +45,17 @@ public final class Tooltips {
         if (s==null || s.getItem()==null) return;
         Item item=s.getItem();
         List<String> lines=e.toolTip;
+        if (item==Content.find("time_wand")) lines.add("§b"+tr("server_rate",Balance.RATE.hint(),tr(Balance.FAKE.hint()==0?"deny_fake":"allow_fake")));
+        if (item==Content.find("polymorphic_wand") || item==Content.find("polymorphic_wand_v2")) {
+            boolean advanced=item==Content.find("polymorphic_wand_v2");
+            lines.add("§b"+tr("random_cost",Balance.RANDOM_MB.hint(),advanced?Balance.RANDOM_RF.hint()+" RF":tr("wear10")));
+            if (advanced) lines.add("§b"+tr("target_cost",Balance.TARGET_MB.hint(),Balance.TARGET_RF.hint()));
+        }
+        if (item==Content.find("pocket_generator")) lines.add("§b"+Balance.POCKET_OUTPUT.hint()+" RF/t");
         if(item instanceof ItemBlock) {
             Block block=Block.getBlockFromItem(item);
+            if (block==Content.blocks.get("time_crystal_budding_block"))
+                lines.add("§b"+tr("stages",Balance.dimensions(1),Balance.dimensions(2),Balance.dimensions(3)));
             if(block instanceof GooBlock) {
                 int tier=((GooBlock)block).tier;
                 String food=new ItemStack(Content.feed,1,tier-1).getDisplayName();
@@ -52,6 +63,13 @@ public final class Tooltips {
                 lines.add("§7"+tr("feed",food));
             } else if(block instanceof MachineBlock) {
                 MachineKind kind=((MachineBlock)block).kind;
+                if (kind==MachineKind.PARADOX) {
+                    lines.add("§b"+tr("per_block",Balance.BLOCK_RF.hint(),Balance.BLOCK_MB.hint(),Balance.BLOCK_HEAT.hint()/4.0));
+                    lines.add("§b"+tr("per_mob",Balance.MOB_RF.hint(),Balance.MOB_MB.hint(),Balance.MOB_HEAT.hint()/4.0));
+                }
+                if (kind==MachineKind.ACCESSOR && !Balance.dimensions(0).equals("[]")) lines.add("§b"+tr("denied",Balance.dimensions(0)));
+                if (kind==MachineKind.TRANSMITTER) lines.add("§b"+tr("wireless",Balance.TRANSFER.hint(),Balance.LOSS.hint()));
+                if (kind.generator()) lines.add("§b"+(kind==MachineKind.GENERATOR?Balance.OUTPUT:Balance.LIQUID_OUTPUT).hint()+" RF/t");
                 if(kind.cost>0) lines.add("§b"+tr("operation",kind.cost));
                 if(kind.capacity>0) lines.add("§7"+tr("capacity",kind.capacity));
                 if(kind.tank>0) lines.add("§7"+tr("tank",kind.tank));

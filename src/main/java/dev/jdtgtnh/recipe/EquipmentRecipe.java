@@ -33,6 +33,9 @@ public final class EquipmentRecipe extends ShapedOreRecipe {
         this.paxel = paxel;
     }
 
+    public boolean installation() {return ability!=null;}
+    public boolean composite() {return paxel;}
+
     private static Item resolve(JsonObject row, String key) {
         Item item = Ingredients.named(row.get(key).getAsString());
         if (item == null) throw new IllegalStateException(row.get("name") + ": " + row.get(key));

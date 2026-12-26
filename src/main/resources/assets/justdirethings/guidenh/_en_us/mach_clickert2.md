@@ -11,6 +11,8 @@ item_id: "justdirethings:clickert2"
 
 <ItemImage id="justdirethings:clickert2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:clickert2">Show recipes in NEI</NeiRecipeLink>
 
+Select action and target separately. Right-click a lever empty-handed. For bows select right click and air, put the bow in the main slot and arrows in the second slot. Adjust hold ticks at the top left with left/right click and Shift for steps of 10. Use 20 for bows and at least 32 for apples. Interrupting cancels the shot. F+ shows click direction.
+
 Supply RF, choose a target type and set the area. For several goo blocks, choose right-click block mode. Use the filter row to restrict the targets and keep a matching feed in the center slot.
 
 ## Check the setup

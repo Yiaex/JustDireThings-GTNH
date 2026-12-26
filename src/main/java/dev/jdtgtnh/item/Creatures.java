@@ -1,10 +1,14 @@
 package dev.jdtgtnh.item;
 
+import dev.jdtgtnh.Balance;
+
 import java.util.List;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import dev.jdtgtnh.Content;
+import dev.jdtgtnh.PortConfig;
+import dev.jdtgtnh.world.Claims;
 import dev.jdtgtnh.JustDireThings;
 import dev.jdtgtnh.JdtSounds;
 import dev.jdtgtnh.energy.Chargeable;
@@ -32,8 +36,6 @@ import net.minecraftforge.common.util.FakePlayer;
 
 public final class Creatures {
     private static final String CAPTURE="JdtCreature";
-    private static final String[] FRIENDS={"Pig","Sheep","Cow","Chicken","MushroomCow"};
-    private static final String[] HOSTILE={"Skeleton","Zombie","Spider","Creeper","Enderman","Blaze","Witch"};
     private Creatures() {}
     public static void register() {
         Content.item("creaturecatcher",new Catcher());
@@ -48,12 +50,14 @@ public final class Creatures {
     private static boolean valid(EntityLiving mob,EntityPlayer p) {
         if (p==null || p instanceof FakePlayer || mob instanceof IBossDisplayData || mob instanceof IInventory
             || !mob.isEntityAlive() || mob.getParts()!=null || mob.getLeashed() || mob.ridingEntity!=null || mob.riddenByEntity!=null
+            || mob instanceof net.minecraft.entity.passive.EntityHorse
             || mob instanceof EntityTameable && ((EntityTameable)mob).isTamed()) return false;
         int x=MathHelper.floor_double(mob.posX), y=MathHelper.floor_double(mob.posY), z=MathHelper.floor_double(mob.posZ);
-        return mob.worldObj==p.worldObj && WorldAccess.loaded(p.worldObj,x,y,z) && p.worldObj.canMineBlock(p,x,y,z)
+        return mob.worldObj==p.worldObj && Claims.permits(p.worldObj,x,y,z,p.getUniqueID()) && WorldAccess.loaded(p.worldObj,x,y,z) && p.worldObj.canMineBlock(p,x,y,z)
             && p.canPlayerEdit(x,y,z,1,p.getHeldItem()) && EntityList.getEntityString(mob)!=null;
     }
     public static boolean capture(ItemStack stack,EntityLiving mob,EntityPlayer p) {
+        if (!PortConfig.capturable.contains("*") && !PortConfig.capturable.contains(EntityList.getEntityString(mob))) return false;
         if (mob.worldObj.isRemote || !valid(mob,p) || stack.stackSize!=1 || stack.hasTagCompound() && stack.getTagCompound().hasKey(CAPTURE)) return false;
         NBTTagCompound data=new NBTTagCompound();
         if (!mob.writeToNBTOptional(data) || !data.hasKey("id")) return false;
@@ -66,9 +70,9 @@ public final class Creatures {
     public static boolean release(ItemStack s,World w,EntityPlayer p,double x,double y,double z) {
         if (w.isRemote || p==null || p instanceof FakePlayer || p.worldObj!=w || !s.hasTagCompound() || !s.getTagCompound().hasKey(CAPTURE,10)) return false;
         int bx=MathHelper.floor_double(x),by=MathHelper.floor_double(y),bz=MathHelper.floor_double(z);
-        if (!WorldAccess.loaded(w,bx,by,bz) || !w.canMineBlock(p,bx,by,bz) || !p.canPlayerEdit(bx,by,bz,1,s)) return false;
+        if (!Claims.permits(w,bx,by,bz,p.getUniqueID()) || !WorldAccess.loaded(w,bx,by,bz) || !w.canMineBlock(p,bx,by,bz) || !p.canPlayerEdit(bx,by,bz,1,s)) return false;
         NBTTagCompound data=(NBTTagCompound)s.getTagCompound().getCompoundTag(CAPTURE).copy();
-        if (data.hasKey("Riding")) return false;
+        if (data.hasKey("Riding") || data.hasKey("Passengers")) return false;
         Entity mob=EntityList.createEntityFromNBT(data,w);
         if (!(mob instanceof EntityLiving) || mob instanceof IBossDisplayData || mob instanceof IInventory || !mob.isEntityAlive()) return false;
         mob.dimension=w.provider.dimensionId;
@@ -137,9 +141,15 @@ public final class Creatures {
             if (carried==null || !(carried.getItem() instanceof Catcher)) setDead();
         }
     }
-    private static boolean form(String name) {
-        for (String id:FRIENDS) if (id.equals(name)) return true;
-        for (String id:HOSTILE) if (id.equals(name)) return true;
+    private static boolean fragile(EntityLiving mob) {
+        if (mob instanceof EntitySheep && ((EntitySheep)mob).getSheared()) return true;
+        if (mob instanceof net.minecraft.entity.passive.EntityPig && ((net.minecraft.entity.passive.EntityPig)mob).getSaddled()) return true;
+        // Witchery records original dimensions on ordinary GTNH mobs at spawn.
+        // Never erase other Forge data or copy the old species' dimensions.
+        for (Object key:mob.getEntityData().getKeySet())
+            if (!"WITCInitialHeight".equals(key) && !"WITCInitialWidth".equals(key)) return true;
+        if (!mob.getActivePotionEffects().isEmpty()) return true;
+        for (int i=0;i<5;i++) if (mob.getEquipmentInSlot(i)!=null) return true;
         return false;
     }
     public static final class Wand extends Vessel implements Chargeable {
@@ -169,43 +179,53 @@ public final class Creatures {
             EntityLiving mob=(EntityLiving)target;
             World w=p.worldObj;
             String original=EntityList.getEntityString(mob);
-            if (!form(original) || mob.isChild()) {message(p,"invalid_mob");return requested==null;}
+            java.util.Set<String> pool=mob instanceof IMob?PortConfig.hostileForms:PortConfig.friendlyForms;
+            if ((!pool.contains(original) && !PortConfig.directedForms.contains(original)) || mob.isChild()) {message(p,"invalid_mob");return requested==null;}
             if (advanced && p.isSneaking() && requested==null) {
+                if (!PortConfig.directedForms.contains(original)) {message(p,"invalid_mob");return true;}
                 Abilities.tag(s).setString("JdtForm",original);
                 if (target instanceof EntitySheep) Abilities.tag(s).setInteger("JdtWool",((EntitySheep)target).getFleeceColor());
                 message(p,"form",original);
                 return true;
             }
             String type=advanced && s.hasTagCompound()?s.getTagCompound().getString("JdtForm"):"";
-            boolean known=requested!=Ability.POLYMORPH_RANDOM && form(type);
-            if (!known && requested==Ability.POLYMORPH_TARGET) {
+            boolean known=requested!=Ability.POLYMORPH_RANDOM && PortConfig.directedForms.contains(type);
+            if (!known && (requested==Ability.POLYMORPH_TARGET || requested==null && !type.isEmpty())) {
                 message(p,"poly2_hint");
                 return false;
             }
             Ability ability=known?Ability.POLYMORPH_TARGET:Ability.POLYMORPH_RANDOM;
-            int cost=known?250:100;
+            int cost=known?Balance.TARGET_MB.get():Balance.RANDOM_MB.get();
             if (!Abilities.use(s,p,ability,true) || !p.capabilities.isCreativeMode && amount(s)<cost) {
                 message(p,"poly_need",cost);
                 return requested==null;
             }
             if (!known) {
-                String[] pool=mob instanceof IMob ? HOSTILE:FRIENDS;
-                int start=w.rand.nextInt(pool.length);
-                type=pool[start].equals(original)?pool[(start+1)%pool.length]:pool[start];
+                if (!pool.contains(original)) return false;
+                java.util.List<String> options=new java.util.ArrayList<>(pool);
+                options.remove(original);
+                if (options.isEmpty()) return false;
+                type=options.get(w.rand.nextInt(options.size()));
             }
-            if (!form(type)) return false;
-            for (int i=0;i<5;i++) if (mob.getEquipmentInSlot(i)!=null) {message(p,"invalid_mob");return requested==null;}
+            if (fragile(mob)) {message(p,"invalid_mob");return false;}
             Entity replacement=EntityList.createEntityByName(type,w);
             if (!(replacement instanceof EntityLiving)) return false;
             EntityLiving changed=(EntityLiving)replacement;
+            if (changed instanceof IBossDisplayData || changed instanceof IInventory || changed.getParts()!=null
+                    || changed instanceof net.minecraft.entity.passive.EntityHorse || changed instanceof EntityTameable && ((EntityTameable)changed).isTamed()
+                    || !known && (mob instanceof IMob)!=(changed instanceof IMob)) return false;
             changed.setLocationAndAngles(mob.posX,mob.posY,mob.posZ,mob.rotationYaw,mob.rotationPitch);
             if (known && changed instanceof EntitySheep) ((EntitySheep)changed).setFleeceColor(number(s,"JdtWool")&15);
             if (mob.hasCustomNameTag()) changed.setCustomNameTag(mob.getCustomNameTag());
             changed.setHealth(Math.max(1,changed.getMaxHealth()*mob.getHealth()/Math.max(1,mob.getMaxHealth())));
             if (Travel.fits(w,changed,mob.posX,mob.posY,mob.posZ) && w.spawnEntityInWorld(changed)) {
-                mob.setDead();
-                Abilities.use(s,p,ability,false);
+                if (!mob.isEntityAlive() || !changed.isEntityAlive() || !p.capabilities.isCreativeMode && amount(s)<cost
+                        || !Abilities.use(s,p,ability,false)) {
+                    changed.setDead();return false;
+                }
                 if (!p.capabilities.isCreativeMode) drain(s,cost,true);
+                mob.setDead();
+                dev.jdtgtnh.gear.GearEffects.spark(changed,s,ability);
                 w.playSoundAtEntity(changed,JdtSounds.FORGET,0.5F,0.75F);
                 return true;
             }

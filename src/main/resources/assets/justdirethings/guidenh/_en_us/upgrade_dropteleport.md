@@ -11,6 +11,8 @@ item_id: "justdirethings:upgrade_dropteleport"
 
 <ItemImage id="justdirethings:upgrade_dropteleport" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_dropteleport">Show recipes in NEI</NeiRecipeLink>
 
+Sneak-right-click the input face of an inventory to link it. Repeat on the same face to unlink. Compressed chests and sided inventories work. Unloaded, protected, full or blocked destinations leave undelivered drops in place. Only delivered stacks cost energy.
+
 Bind tool to chest, and drops will teleport there
 
 ## Compatible gear

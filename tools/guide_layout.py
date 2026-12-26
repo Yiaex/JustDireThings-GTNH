@@ -501,4 +501,128 @@ class Book:
                 body.insert(0, picture(item, 2) + '  ·  ' + recipe_link(index, 'Show recipes in NEI' if en else '在 NEI 中查看配方'))
                 if parent in ('machines','items') and key not in ('mach_paradox',):
                     body.append(recipe(item, en))
+        if key in CONTROL_NOTES:
+            # Keep the control instructions with the first example when rebuilding GuideNH.
+            position = {'mach_advanced_controls': 0, 'mach_clickert1': 4, 'upgrade_basics': 2}.get(key, 1)
+            body.insert(position, CONTROL_NOTES[key][0 if en else 1])
+        if key in PLAY_NOTES:
+            body.append(PLAY_NOTES[key][0 if en else 1])
         return body + ['---', j(parent) + '  ·  ' + link('index', 'Home' if en else '返回首页')]
+
+
+PLAY_NOTES = {'mach_inventoryholder': ('Use the numbered button beside the armor slots to show or hide the mannequin. Ctrl + '
+                          'Shift + left-click a stored hotbar slot to change the item in its hand. The green '
+                          'frame marks the selected slot.',
+                          '盔甲槽右侧的数字按钮可显示或隐藏玩家模型。按住 Ctrl + Shift，左击存储器的快捷栏格子。绿框标出选中槽，模型会拿起其中的物品。'),
+ 'mach_energytransmitter': ('P+ shows a trail on delivery. P− hides it. Transfer limits and distance loss follow '
+                            'the server tooltip.',
+                            'P+ 在实际送电时显示粒子，P− 关闭。传输上限与距离损耗以物品提示中的服务器数值为准。'),
+ 'mach_experienceholder': ('P+ and P− toggle transfer particles. Orb collection and level control work with '
+                           'either setting.',
+                           '用 P+ 和 P− 切换粒子显示。关闭粒子后仍可收集经验球和调节等级。'),
+ 'mach_paradox': ('The timer shows seconds remaining. As the owner, sneak-use one time crystal on the machine to '
+                  'remove ten seconds. The field never takes dropped items or destroys terrain. Check the tooltip '
+                  'for server costs per block and per mob.',
+                  '倒计时以秒显示。物主拿着时间水晶潜行右击机器，每颗缩短 10 秒。悖论场不会吸走掉落物或破坏地形。恢复方块和生物的实际消耗见机器提示。'),
+ 'misc_paradox': ('The violet rings contract as cooldown ends. Only time crystals deliberately fed by the owner '
+                  'shorten the timer. Drops and nearby machines are safe.',
+                  '冷却接近结束时，紫色圆环会收缩。只有物主主动投入时间水晶才能缩短倒计时，地上的掉落物和附近机器不会被吞掉。'),
+ 'mach_advanced_controls': ('Drag from NEI onto a filter slot to copy a one-item sample. Right-click the slot to '
+                            'clear it. A filter is never an output slot.',
+                            '把 NEI 里的物品拖到过滤槽，只复制一份样本。右击清空过滤槽，样本不能取出。'),
+ 'upgrade_basics': ('Press U on an upgrade to see compatible gear. Press R on gear for installation recipes. '
+                    'Assemble a paxel in one row with a pickaxe, axe and shovel. Compatible enchantments and '
+                    'upgrades carry over.',
+                    '对升级按 U 查看适用装备，对装备按 R 查看安装配方。合成镐尖斧时，镐、斧、锹从左向右排成一行。升级和相容的附魔会保留。'),
+ 'upgrade_elytra': ('Hold forward while descending. Pitch down to dive or pull up to slow your descent. Sneaking, '
+                    'landing and entering water end the glide.',
+                    '下落时按住前进，低头俯冲，抬头减缓下降。潜行、落地或入水即可停止滑翔。'),
+ 'upgrade_phase': ('Face a thin wall and walk into it, or sneak against it. The exit needs a floor and headroom. '
+                   'Bedrock, machines, protected cells and liquids block the move. Each successful crossing costs '
+                   '50,000 RF.',
+                   '面向一格厚的墙向前走，或贴墙潜行。对面要有地面和站立空间。基岩、机器、受保护区域和液体会阻止穿越。成功穿越消耗 50,000 RF。'),
+ 'item_time_wand': ('The table uses default rates. The server sets the multiplier cap and simulated-player policy '
+                    'shown on the wand.',
+                    '表中列出默认倍率。手杖提示会显示服务器允许的最高倍率和模拟玩家策略。'),
+ 'res_time_crystal': ('Check the budding block tooltip for the dimension IDs allowed at each stage on this '
+                      'server.',
+                      '母岩的物品提示会依次列出服务器允许的三个阶段维度编号。')}
+
+CONTROL_NOTES = {
+    "item_creature_catcher": [
+        "Capture uses its own list. Pets, bosses, mounted mobs and inventories are protected. A failed release keeps the mob in the catcher.",
+        "捕捉名单独立于化形。不能捕捉宠物、首领、坐骑组合或带库存的生物。释放失败时生物仍留在球内。"
+    ],
+    "item_machine_settings_copier": [
+        "Sneak-right-click air to select area, offset, filters, redstone or timing and behavior. Right-click air to toggle that section. All start enabled. Leave only filters on to preserve timing and range.",
+        "对空潜行右击依次选择区域、偏移、过滤、红石、间隔与行为。对空普通右击切换该项。默认全开。只留过滤一项，即可在保留目标间隔和范围的同时替换样本。"
+    ],
+    "item_polymorphic_wand": [
+        "Random pools and directed forms are configured separately. Gear, extra entity data and potion effects protect a mob. Failed replacement leaves the fluid intact.",
+        "随机与定向化形分别受配置限制。带装备、自定义附加数据或药水状态的目标受到保护，替换失败不扣流体。"
+    ],
+    "item_polymorphic_wand_v2": [
+        "Random pools and directed forms are configured separately. Gear, extra entity data and potion effects protect a mob. Failed replacement leaves the fluid intact.",
+        "随机与定向化形分别受配置限制。带装备、自定义附加数据或药水状态的目标受到保护，替换失败不扣流体。"
+    ],
+    "item_portal_gun": [
+        "Linked portals rotate movement and view between the two faces. Keep the exit clear and loaded. Transit has a 30 tick cooldown. Non-player entities stay in the same dimension.",
+        "成对的门按入口和出口朝向旋转速度和视角。出口必须已加载且空间足够。通过后 30 刻内不会再次传送，普通实体仅能同维穿过。"
+    ],
+    "item_portal_gun_v2": [
+        "Open the wheel at the top of the favorites screen. Only saved destinations can be selected. Picking one closes the screen without editing favorites.",
+        "收藏页上方的圆形按钮打开快捷选择，只能选取已保存的位置，点选后直接返回游戏。"
+    ],
+    "mach_advanced_controls": [
+        "D+ compares damage and block metadata. Use items for drops and block items for blocks. Advanced clickers, sensors and swappers accept filled creature catchers as mob samples. NBT matching includes color, name and age group, ignoring position, health and UUID. No applicable samples means no restriction.",
+        "D+ 精确匹配损伤值和方块元数据。物品与掉落物用物品样本，方块用对应方块物品。高级点击器、传感器、替换器的生物目标可用装有生物的捕捉器作样本。打开 NBT 可区分颜色、名称、幼年等特征，忽略位置、血量和 UUID。没有对应类型的样本时放行。"
+    ],
+    "mach_blockswappert1": [
+        "In entity or mixed mode press E to choose mobs, hostile, friendly, young, adult or items. Each end selects its own targets. Items must be unowned and stay in the same dimension. Hover over the link button to check size or loading issues.",
+        "生物或混合模式下点 E 切换生物、敌对、友好、幼体、成年和物品。两端按各自的设置选目标，物品需在同维度且没有物主保护。配对按钮会提示尺寸不符或另一端未加载。"
+    ],
+    "mach_blockswappert2": [
+        "In entity or mixed mode press E to choose mobs, hostile, friendly, young, adult or items. Each end selects its own targets. Items must be unowned and stay in the same dimension. Hover over the link button to check size or loading issues.",
+        "生物或混合模式下点 E 切换生物、敌对、友好、幼体、成年和物品。两端按各自的设置选目标，物品需在同维度且没有物主保护。配对按钮会提示尺寸不符或另一端未加载。"
+    ],
+    "mach_clickert1": [
+        "Select action and target separately. Right-click a lever empty-handed. For bows select right click and air, put the bow in the main slot and arrows in the second slot. Adjust hold ticks at the top left with left/right click and Shift for steps of 10. Use 20 for bows and at least 32 for apples. Interrupting cancels the shot. F+ shows click direction.",
+        "分别选动作和目标。空手右击可扳动拉杆。用弓时选择右键和空气，主槽放弓，第二格放箭。左上显示按住的刻数，左键加、右键减，按住 Shift 每次改 10。拉弓可设 20，吃苹果至少设 32。中断时不释放箭。F+ 显示操作方向。"
+    ],
+    "mach_clickert2": [
+        "Select action and target separately. Right-click a lever empty-handed. For bows select right click and air, put the bow in the main slot and arrows in the second slot. Adjust hold ticks at the top left with left/right click and Shift for steps of 10. Use 20 for bows and at least 32 for apples. Interrupting cancels the shot. F+ shows click direction.",
+        "分别选动作和目标。空手右击可扳动拉杆。用弓时选择右键和空气，主槽放弓，第二格放箭。左上显示按住的刻数，左键加、右键减，按住 Shift 每次改 10。拉弓可设 20，吃苹果至少设 32。中断时不释放箭。F+ 显示操作方向。"
+    ],
+    "mach_droppert1": [
+        "The top left button sets pickup delay. Default 10 ticks, 0 allows immediate pickup, 20 is about one second. Left/right click to adjust. Hold Shift for steps of 10.",
+        "左上角设置拾取延迟，默认 10 刻。设为 0 可立即拾取，20 刻约一秒。左键增加，右键减少，按住 Shift 以 10 刻为单位。"
+    ],
+    "mach_droppert2": [
+        "The top left button sets pickup delay. Default 10 ticks, 0 allows immediate pickup, 20 is about one second. Left/right click to adjust. Hold Shift for steps of 10.",
+        "左上角设置拾取延迟，默认 10 刻。设为 0 可立即拾取，20 刻约一秒。左键增加，右键减少，按住 Shift 以 10 刻为单位。"
+    ],
+    "mach_energytransmitter": [
+        "+RF charges the slot. −RF draws up to 1000 RF per tick from it. Outputs share a 1000 RF/t budget. Enable B+ on two transmitters with the same owner to balance spare energy once per tick per node. Loss is 1% per block of Manhattan distance.",
+        "+RF 给槽内物品充电，−RF 从物品抽电，每刻最多 1000 RF。输出总预算为每刻 1000 RF。物主相同的两台都打开 B+ 后，剩余额度用于均衡。每台每刻最多参与一次，按三轴距离之和每格损失 1%。"
+    ],
+    "mach_inventoryholder": [
+        "Arrange a loadout and press Save. Middle-click a slot to update its sample or an empty slot to clear it. Manual matching checks items and NBT. Swaps also require the recorded count. Pipes start disabled. When enabled they see sampled slots only. Record 8 apples and stock 20 to allow extraction of 12.",
+        "先摆好一套装备，点「记录」。中键单击某格可更新模板，空格中键清除。手动开关限制放入的物品和 NBT，整套交换还会检查数量。管道默认关闭，开启后只访问已记录的槽，并保留样品数量。例如记录 8 个苹果，再放到 20 个，管道最多能抽出 12 个。"
+    ],
+    "mach_itemcollector": [
+        "P toggles particles only. Choose whether to wait for the dropper pickup delay.",
+        "P 开关只控制粒子。若投物器设了延迟，可选择等延迟结束再收集。"
+    ],
+    "upgrade_basics": [
+        "Press K, select an ability, click Key and press a key or an extra mouse button. Backspace clears, Esc cancels, ! indicates a conflict. Assign each ability independently. Legacy M and N still work. Conflicts do not fire multiple abilities. The top right controls particles, previews or tracking when supported.",
+        "按 K，选中能力后点 Key，再按键盘键或鼠标中键、侧键。退格解绑，Esc 取消，感叹号表示冲突。各能力可独立设置，旧的 M、N 仍有效。同键冲突时不会同时触发。右上角可切换支持的粒子、目标提示或追踪策略。"
+    ],
+    "upgrade_dropteleport": [
+        "Sneak-right-click the input face of an inventory to link it. Repeat on the same face to unlink. Compressed chests and sided inventories work. Unloaded, protected, full or blocked destinations leave undelivered drops in place. Only delivered stacks cost energy.",
+        "潜行右击容器的输入面绑定，再次点击同一面解除。也支持压缩箱和有输入限制的库存。未加载、领地权限变化、禁止输入或已满时，未送达的物品留在原处。只对实际送达的堆叠扣费。"
+    ],
+    "upgrade_homing": [
+        "T0 tracks hostiles and provoked neutrals. T1 tracks attackers only. T2 also targets other mobs. Players and tamed pets are excluded from targeting.",
+        "T0 追踪敌对生物和正在攻击你的中立生物。T1 只追踪攻击者。T2 可追踪其他生物。不会主动锁定玩家和已驯服的宠物。"
+    ]
+}

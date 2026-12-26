@@ -57,6 +57,20 @@ public class WorldProbe {
     EntityPlayerMP user;
     int serverAfter;
     private PowerProbe power;
+    private FactoryProbe factory;
+    private JourneyProbe journey;
+    private boolean journeyWorld;
+    private long watchdog;
+    @SubscribeEvent public void timing(TickEvent.ServerTickEvent e) {
+        if (factory!=null) factory.measure(e.phase);
+        if (e.phase!=TickEvent.Phase.END || !journeyWorld || !started || done) return;
+        try {
+            if (!journey.tick()) return;
+        } catch (Throwable t) {t.printStackTrace(out);failed++;}
+        journey.close();
+        out.println("FINISHED passed="+passed+" failed="+failed);out.flush();
+        done=true;
+    }
     private volatile FieldProbe field;
     private boolean fieldDone;
     volatile int buttonSounds;
@@ -401,6 +415,7 @@ public class WorldProbe {
             p.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.potion.Potion.poison.id,110,0));
             p.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.potion.Potion.moveSpeed.id,20,0));
             test(GearEffects.invoke(p,helm,Ability.DEBUFFREMOVER)&&!p.isPotionActive(net.minecraft.potion.Potion.poison)&&p.isPotionActive(net.minecraft.potion.Potion.moveSpeed),"selective debuff removal");
+            ActiveProbe.recast(p,helm,Ability.DEBUFFREMOVER);
             ItemStack pax=full("eclipsealloy_paxel");
             p.inventory.setInventorySlotContents(p.inventory.currentItem,pax);
             test(Abilities.choices(pax).size()==10 && Abilities.level(pax,Ability.HAMMER)==3,"EV paxel 10 supported abilities 7x7");
@@ -547,6 +562,7 @@ public class WorldProbe {
         c.setInventorySlotContents(0,new ItemStack(Content.feed,19,2));c.markDirty();
         MachineTile h=machine(w,HOLDER,x+2,y,z+3,1);
         h.owner=user.getUniqueID();h.setInventorySlotContents(22,new ItemStack(Items.apple,13));
+        P1Probe.save(w,user,h);
         h.markDirty();
         w.setBlock(x+4,y,z+3,Gear.SOIL[3],7,2);
         test(w.getTileEntity(x+4,y,z+3) instanceof SoilBlock.Plot &&
@@ -592,6 +608,10 @@ public class WorldProbe {
             legacy?"converted legacy radii to 1x3x1, preserved offset and interval":"reloaded 2x3x4 bounds, offset and interval");
         MachineTile h=(MachineTile)w.getTileEntity(x+2,y,z+3);
         test(h.kind==HOLDER && matches(h.getStackInSlot(22),new ItemStack(Items.apple,13)),"reloaded holder");
+        if (Boolean.getBoolean("jdt.p1reload")) {
+            P1Probe.reload(w,p,h);
+            if (Boolean.getBoolean("jdt.p1")) P1Probe.run(w,p);
+        }
         TileEntity soil=w.getTileEntity(x+4,y,z+3);
         test(soil instanceof SoilBlock.Plot && !(soil instanceof IInventory),"reloaded inventory-free T4 plot");
         soil.updateEntity();
@@ -718,6 +738,9 @@ public class WorldProbe {
             if (serverAfter==90 && ack<1 && n<2200) {serverAfter--;return;}
             if (serverAfter==90) {
                 test(gui.settings.redstone==1,"client redstone click to server");
+                ItemStack ghost=gui.settings.filter[2];
+                test(ghost!=null && ghost.stackSize==1 && ghost.getItem()==Items.wheat && user.inventory.getItemStack()==null
+                    && gui.getStackInSlot(0).stackSize==16,"P2-23 server received NEI ghost without consuming input");
                 phase=0;
                 user.closeScreen();
                 user.inventory.currentItem=0;
@@ -821,7 +844,10 @@ public class WorldProbe {
                 out.println("GUI "+mc.currentScreen+(gui==null?"":" RS="+gui.settings.redstone));
                 out.println(net.minecraft.util.ScreenShotHelper.saveScreenshot(new File("."),name+"-"+phase+"-"+shotTicks+".png",mc.displayWidth,mc.displayHeight,mc.getFramebuffer()));
                 out.flush();
-                if(mc.currentScreen instanceof dev.jdtgtnh.client.MachineGui && shotTicks==8)mc.playerController.sendEnchantPacket(mc.thePlayer.openContainer.windowId,0);
+                if(mc.currentScreen instanceof dev.jdtgtnh.client.MachineGui && shotTicks==8) {
+                    mc.playerController.sendEnchantPacket(mc.thePlayer.openContainer.windowId,0);
+                    if (phase==1) P2Probe.drag((dev.jdtgtnh.client.MachineGui)mc.currentScreen);
+                }
                 if(mc.currentScreen instanceof dev.jdtgtnh.client.EquipmentGui && shotTicks==8)mc.playerController.sendEnchantPacket(mc.thePlayer.openContainer.windowId,32);
             }catch(Throwable e){e.printStackTrace(out);}
         }
@@ -831,6 +857,11 @@ public class WorldProbe {
         name=System.getProperty("jdt.qa");
         if (name==null || !name.matches("JDT_[a-zA-Z0-9_]+") || !new File("jdt-qa-sandbox").exists()) return;
         resume=System.getProperty("jdt.resume");
+        journeyWorld=Boolean.getBoolean("jdt.journey");
+        if (journeyWorld) {
+            if (resume!=null) return;
+            net.minecraftforge.common.ForgeChunkManager.setForcedChunkLoadingCallback(this,(tickets,world)->{});
+        }
         if(resume!=null && !ownFixture(resume))return;
         if(new File("saves",name).exists() || new File(name+".txt").exists())return;
         out=new PrintStream(name+".txt","UTF-8");
@@ -843,6 +874,7 @@ public class WorldProbe {
         if(event.phase!=TickEvent.Phase.END)return;
         Minecraft mc=Minecraft.getMinecraft();
         if(mc.thePlayer!=null && mc.theWorld!=null) {
+            if (Boolean.getBoolean("jdt.visual") && !done) P2Visual.client(this,mc);
             clientDim=mc.thePlayer.dimension;
             if(targetDim==clientDim && mc.theWorld.provider.dimensionId==targetDim
                     && mc.theWorld.blockExists((int)Math.floor(mc.thePlayer.posX),4,(int)Math.floor(mc.thePlayer.posZ)))
@@ -852,26 +884,31 @@ public class WorldProbe {
             try {
                 out.println("Starting integrated server");out.flush();
                 if(resume!=null && ownFixture(resume))mc.launchIntegratedServer(resume,resume,null);
-                else mc.launchIntegratedServer(name,name,new WorldSettings(5821L,WorldSettings.getGameTypeById(1),false,false,WorldType.FLAT).setWorldName("2;7,2x3,2;1;"));
+                else if (journeyWorld) {
+                    mc.gameSettings.difficulty=EnumDifficulty.PEACEFUL;
+                    watchdog=System.currentTimeMillis()+6L*3600*1000;
+                    mc.launchIntegratedServer(name,name,JourneyProbe.settings());
+                } else mc.launchIntegratedServer(name,name,new WorldSettings(5821L,WorldSettings.getGameTypeById(1),false,false,WorldType.FLAT).setWorldName("2;7,2x3,2;1;"));
             }catch(Throwable ex){ex.printStackTrace(out);done=true;}
         }
-        if (phase>=4 && phase<=7 && !neiDone && mc.thePlayer!=null && !done) {
+        if ((phase>=4 && phase<=7 || phase==51 || phase==52) && !neiDone && mc.thePlayer!=null && !done) {
             try {
                 int k=neiTick++/42;
-                if(k>=4) {
+                if(k>=6) {
                     mc.displayGuiScreen(null);layouts(mc);phase=0;neiDone=true;
                 } else if(neiTick%42==1){
-                    phase=4+k;
-                    String kind=new String[]{"goo","liquid","mining","feeding"}[k];
+                    phase=k<4?4+k:47+k;
+                    String kind=new String[]{"goo","liquid","mining","feeding","upgrades","paxels"}[k];
                     mc.gameSettings.hideGUI=false;
                     mc.displayGuiScreen(new net.minecraft.client.gui.inventory.GuiInventory(mc.thePlayer));
                     boolean opened=codechicken.nei.recipe.GuiCraftingRecipe.openRecipeGui("justdirethings."+kind);
                     if (mc.currentScreen instanceof codechicken.nei.recipe.GuiRecipe) {
                         codechicken.nei.recipe.GuiRecipe g=(codechicken.nei.recipe.GuiRecipe)mc.currentScreen;
                         out.println("NEI "+kind+" "+g.getHandlerName()+" count "+g.getHandler().numRecipes());
-                        int expected=k==0?Transformations.ALL.stream().mapToInt(t->5-t.rule.tier).sum():new int[]{0,6,8,4}[k];
+                        int expected=k==0?Transformations.ALL.stream().mapToInt(t->5-t.rule.tier).sum():new int[]{0,6,8,4,151,2}[k];
                         test(opened && g.getHandler().numRecipes()==expected,"NEI "+kind+" "+expected+" recipes");
                     } else test(false,"NEI screen did not open for "+kind);
+                    if(k==4) P2Probe.navigation();
                     if(k==0) {
                         dev.jdtgtnh.client.NEIJustDireThingsConfig.Goo h=new dev.jdtgtnh.client.NEIJustDireThingsConfig.Goo();
                         h.loadUsageRecipes(new ItemStack(Blocks.iron_block));
@@ -886,8 +923,8 @@ public class WorldProbe {
         if(guideReady && !guideDone && !done && mc.thePlayer!=null) {
             try{handbook(mc);}catch(Throwable t){t.printStackTrace(out);failed++;phase=0;mc.displayGuiScreen(null);guideDone=true;}
         }
-        if(n%200==0){out.println("Client tick "+n+" screen "+mc.currentScreen);out.flush();}
-        if((done && ++after==20) || n==5200) {
+        if(!journeyWorld && n%200==0){out.println("Client tick "+n+" screen "+mc.currentScreen);out.flush();}
+        if((done && ++after==20) || (journeyWorld ? watchdog!=0 && System.currentTimeMillis()>watchdog : n==5200)) {
             out.println("Exit");out.close();
             if(mc.theWorld!=null) {
                 mc.theWorld.sendQuittingDisconnectingPacket();
@@ -902,6 +939,40 @@ public class WorldProbe {
         WorldServer w=(WorldServer)event.world;
         EntityPlayerMP p=(EntityPlayerMP)w.playerEntities.get(0);
         if(p.ticksExisted<20)return;
+        if (journeyWorld) {
+            try {journey=new JourneyProbe(this,w,p);started=true;}
+            catch (Throwable t) {t.printStackTrace(out);failed++;done=started=true;}
+            return;
+        }
+        if (Boolean.getBoolean("jdt.altSeed") && resume==null) {
+            try { if (!SupplyProbe.substitute(w,p)) return; } catch (Throwable t) {t.printStackTrace(out);failed++;}
+            started=done=true;
+            out.println("FINISHED passed="+passed+" failed="+failed);out.flush();return;
+        }
+        if (Boolean.getBoolean("jdt.visual") && resume==null) {
+            try {if (!P2Visual.server(this,w,p)) return;}catch(Throwable t) {t.printStackTrace(out);failed++;}
+            started=done=true;
+            out.println("FINISHED passed="+passed+" failed="+failed);out.flush();return;
+        }
+        if (Boolean.getBoolean("jdt.p2") && resume==null) {
+            if (!dev.jdtgtnh.Balance.synced() && p.ticksExisted<400) return;
+            try {P2Probe.run(w,p);}catch(Throwable t) {t.printStackTrace(out);failed++;}
+            started=done=true;
+            out.println("FINISHED passed="+passed+" failed="+failed);out.flush();return;
+        }
+        if (Boolean.getBoolean("jdt.p1") && resume==null) {
+            try {P1Probe.run(w,p);}catch(Throwable t) {t.printStackTrace(out);failed++;}
+            started=done=true;
+            out.println("FINISHED passed="+passed+" failed="+failed);out.flush();return;
+        }
+        if (Boolean.getBoolean("jdt.factory") && resume==null) {
+            try {
+                if (factory==null) factory=new FactoryProbe(w,p);
+                if (!factory.tick()) return;
+            } catch(Throwable t) {t.printStackTrace(out);failed++;}
+            started=done=true;
+            out.println("FINISHED passed="+passed+" failed="+failed);out.flush();return;
+        }
         if(resume==null && !fieldDone && !Boolean.getBoolean("jdt.powerOnly") && !Boolean.getBoolean("jdt.wandOnly")) {
             try {
                 if(field==null)field=new FieldProbe(w,p);
@@ -953,10 +1024,12 @@ public class WorldProbe {
         started=true;
         if(resume!=null){
             try {
-                if(reloadedField==null) {
+                if (Integer.getInteger("jdt.migration",0)>0) {
+                    MigrationProbe.run(w,p,resume);
+                } else if(reloadedField==null) {
                     reloaded(w,p);started=false;return;
                 }
-                reloadedField.nextTick(w,p);
+                if (reloadedField!=null) reloadedField.nextTick(w,p);
             }catch(Throwable t){t.printStackTrace(out);failed++;}
             out.println("FINISHED passed="+passed+" failed="+failed);
             out.flush();done=true;return;
@@ -1256,7 +1329,7 @@ public class WorldProbe {
         test(swapped&&w.isAirBlock(x+1,y,z)&&w.getBlock(x+4,y,z)==bud&&w.getBlockMetadata(x+4,y,z)==2,"swap budding stage 2");
         w.setBlockToAir(x+4,y,z);w.setBlockToAir(x+5,y,z);
         MachineTile par=machine(w,PARADOX,x,y,z,5);
-        w.setBlock(x+1,y,z,Blocks.cobblestone,0,2);
+        w.setBlock(x+1,y,z,Blocks.iron_ore,0,2);
         test(Paradox.capture(par)&&Paradox.count(par)==1,"safe snapshot");
         w.setBlockToAir(x+1,y,z);
         par.rf=500000;par.fill(ForgeDirection.UP,new FluidStack(Fluids.TYPES.get("time"),200),true);
@@ -1264,9 +1337,10 @@ public class WorldProbe {
         for(int i=0;i<5;i++)par.updateEntity();
         n=new NBTTagCompound();par.writeToNBT(n);par.readFromNBT(n);
         for(int i=0;i<20;i++)par.updateEntity();
-        test(w.getBlock(x+1,y,z)==Blocks.cobblestone&&par.rf==250000&&par.tank.getFluidAmount()==150,"paradox reload cost once");
+        test(w.getBlock(x+1,y,z)==Blocks.iron_ore&&par.rf==250000&&par.tank.getFluidAmount()==150,"paradox reload cost once");
         w.setBlock(x+1,y,z,Blocks.chest,0,3);
         test(!Paradox.capture(par),"no inventory snapshot");
+        ReleaseProbe.paradox(w,par,x+1,y,z);
         w.setBlockToAir(x+1,y,z);
         w.setBlockToAir(x,y,z);
     }
@@ -1841,7 +1915,7 @@ public class WorldProbe {
             test(false,"cross-dimension test placement");return;
         }
         a.owner=b.owner=c.owner=p.getUniqueID();
-        w.setBlock(x,y+1,z,seed,0,3);
+        SupplyProbe.convert(w,x,y+1,z,GooRule.AMETHYST);
         seed.updateTick(w,x,y+1,z,w.rand);
         hell.setBlock(hx,y+1,hz,Blocks.stone,0,3);
         end.setBlock(hx,y+1,hz,Blocks.cobblestone,0,3);
@@ -1855,6 +1929,7 @@ public class WorldProbe {
             end.getBlock(hx,y+1,hz)==seed && end.getBlockMetadata(hx,y+1,hz)==2,"real nether to end crystal swap");
         if(end.getBlock(hx,y+1,hz)==seed)seed.updateTick(end,hx,y+1,hz,end.rand);
         test(end.getBlockMetadata(hx,y+1,hz)==3,"End crystal stage 3");
+        SupplyProbe.finish(w,end,p,hx,y+1,hz,x,y+16,z);
         MachineTile missing=machine(w,SWAPPER,x+2,y,z,1);
         missing.partner=new int[]{1,300000,y,300000};
         test(!MachineActions.run(missing) && !end.blockExists(300000,y,300000),"unloaded partner does not force chunks");
@@ -1939,6 +2014,8 @@ public class WorldProbe {
         try{accessories(p);flying(p);}catch(Throwable ex){ex.printStackTrace(out);failed++;}
         try{lvLoop(w,p);autoFill(w,p);}catch(Throwable ex){ex.printStackTrace(out);failed++;}
         try{actions(w,p,x,192,z);}catch(Throwable ex){ex.printStackTrace(out);failed++;}finally{guard=false;}
+        try{P2Probe.run(w,p);}catch(Throwable t) {t.printStackTrace(out);failed++;}
+        try{P1Probe.run(w,p);}catch(Throwable t) {t.printStackTrace(out);failed++;}
         try{chain(w,p);}catch(Throwable ex){ex.printStackTrace(out);failed++;}
         try{dimensions(w,p,x,90,z);}catch(Throwable ex){ex.printStackTrace(out);failed++;}
         farming(w,p,x,y+30,z);

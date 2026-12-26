@@ -11,7 +11,7 @@ item_id: "justdirethings:playeraccessor"
 
 <ItemImage id="justdirethings:playeraccessor" scale="2" />  ·  <NeiRecipeLink id="justdirethings:playeraccessor">Show recipes in NEI</NeiRecipeLink>
 
-Only the owner can configure access. Automation starts locked. Choose hotbar, backpack, all 36 main slots or insert only. Access stops while the owner is offline.
+Only the owner can configure the six faces. Each starts locked. Choose hotbar, backpack, all 36 slots, insert only or armor. The top left button resets all faces. The top right restricts access to the same dimension. Access stops on death or logout. The offhand stays private. Check adjacent pipes before enabling.
 
 <ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Simple Machines](mach_simple_controls.md)
 

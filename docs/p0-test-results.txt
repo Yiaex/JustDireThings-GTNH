@@ -1,0 +1,260 @@
+JDT GTNH 0.1.0 / selected assertions
+Candidate SHA-256 4c47effb1493d005ad87689b7a64a4ce138cd7374a078f575c6da45cf36b5564
+
+GTNH 2.9.3 / ServerUtilities / 2 clients
+JDT-P0 PASS two distinct survival connections
+JDT-P0 PASS online owner only accessor
+JDT-P0 PASS guest holder denied
+JDT-P0 PASS missing UUID fails closed
+JDT-P0 PASS paradox snapshot before claim
+JDT-P0 claim SUCCESS
+JDT-P0 PASS ServerUtilities active claim
+JDT-P0 PASS claimed clicker
+JDT-P0 PASS claimed swap atomic
+JDT-P0 PASS claim added after snapshot
+JDT-P0 PASS claimed wand free refusal
+JDT-P0 PASS owner wand allowed
+JDT-P0 PASS pig present
+JDT-P0 PASS no permanent AI loss or RF debit
+JDT-P0 PASS claimed drop destination
+JDT-P0 PASS unclaimed destination exactly once
+JDT-P0 PASS two users one clock 4x
+JDT-P0 PASS unloaded destination stays unloaded
+JDT-P0 PASS GT caster pays 2x
+JDT-P0 PASS GT caster pays 4x
+JDT-P0 PASS two users one GT clock
+JDT-P0 PASS GT one paid tick after two casts
+JDT-P0 PASS logout closes accessor and holder
+JDT-P0 PASS new connection restores ownership and exact contents
+JDT-P0 END failed=0
+
+p0m3r0
+MIGRATION 3 restart 0
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 27
+PASS save before first tick preserves both pending slots
+PASS only cancelled slot pending
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+FINISHED passed=9 failed=0
+
+p0m3r1
+MIGRATION 3 restart 1
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 27
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+
+p0m3r2
+MIGRATION 3 restart 2
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 27
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+
+p0m4r0
+MIGRATION 4 restart 0
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS save before first tick preserves both pending slots
+PASS only cancelled slot pending
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+FINISHED passed=9 failed=0
+
+p0m4r1
+MIGRATION 4 restart 1
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+
+p0m4r2
+MIGRATION 4 restart 2
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+
+p0m4factory
+PASS factory paused idle holds charge
+PASS factory blocked output retains input and energy
+FACTORY GT n=1 request=8x observed=8.000x samples=80 mean=15.310ms peak=46.034ms EU=320
+PASS factory rate and energy 0
+PASS factory batches conserved 1
+FACTORY GT n=16 request=8x observed=8.000x samples=80 mean=6.661ms peak=15.547ms EU=5120
+PASS factory rate and energy 1
+PASS factory batches conserved 16
+FACTORY GT n=64 request=8x observed=8.000x samples=80 mean=6.022ms peak=10.815ms EU=20480
+PASS factory rate and energy 2
+PASS factory batches conserved 64
+FACTORY MC n=1 request=8x observed=8.000x samples=80 mean=6.295ms peak=10.664ms EU=0
+PASS factory rate and energy 3
+FACTORY MC n=16 request=8x observed=8.000x samples=80 mean=6.987ms peak=28.965ms EU=0
+PASS factory rate and energy 4
+FACTORY MC n=64 request=8x observed=7.999x samples=80 mean=6.606ms peak=25.983ms EU=0
+PASS factory rate and energy 5
+FINISHED passed=11 failed=0
+
+p0reload
+PASS reloaded clicker kind, RF and owner
+PASS reloaded clicker supply and ghost filter
+PASS reloaded 2x3x4 bounds, offset and interval
+PASS reloaded holder
+PASS reloaded inventory-free T4 plot
+PASS old soil drops released exactly once: 0 wheat
+PASS reloaded paired swappers
+PASS reloaded fluid tank
+PASS reloaded player inventory
+PASS GT reloaded exactly one 2x field and furnace
+PASS GT after reload 2 progress per one 4 EU payment, 85 to 87
+PASS GT identical replacement cannot inherit an active bonus
+FINISHED passed=25 failed=0
+
+p0m3all
+PASS GT pre-cast 8x on idle furnace, paid 1400 RF and 7 mB
+PASS GT pre-cast leaves idle progress and EU unchanged
+POWER LV 1x recipe=128 initial=1 ticks=127 paid=127 EUt=4 peak=4 EU=508 packets=17 loss=1 stalls=0 stutter=false
+POWER LV 2x recipe=128 initial=1 ticks=64 paid=64 EUt=4 peak=4 EU=256 packets=9 loss=1 stalls=0 stutter=false
+POWER LV 8x recipe=128 initial=1 ticks=16 paid=16 EUt=4 peak=4 EU=64 packets=3 loss=1 stalls=0 stutter=false
+POWER LV 256x recipe=128 initial=1 ticks=1 paid=1 EUt=4 peak=4 EU=4 packets=1 loss=1 stalls=0 stutter=false
+POWER LV 8x outage recipe=128 initial=1 ticks=123 paid=22 EUt=4 peak=4 EU=88 packets=3 loss=1 stalls=101 stutter=true
+PASS GT identical normal and accelerated EU/t
+PASS LV actual cluster harvest 7
+PASS LV actual Circuit_BasicElectronic and Steel plates
+PASS LV SlotCrafting consumes previous goo, two plates and one circuit
+PASS LV one plate + four food makes four rations
+PASS LV resource conversion in 2400 ticks plus finish check
+PASS LV actual cluster harvest 4
+PASS LV furnace whole batch 4
+PASS MV actual Circuit_Integrated_Good and Aluminium plates
+PASS MV SlotCrafting consumes previous goo, two plates and one circuit
+PASS MV one plate + four food makes four rations
+PASS MV resource conversion in 1200 ticks plus finish check
+PASS MV actual cluster harvest 3
+PASS MV furnace whole batch 3
+PASS HV actual Circuit_Integrated_Advanced and StainlessSteel plates
+PASS HV SlotCrafting consumes previous goo, two plates and one circuit
+PASS HV one plate + four food makes four rations
+PASS HV resource conversion in 960 ticks plus finish check
+PASS HV actual cluster harvest 3
+PASS EV actual Circuit_Nanocomputer and Titanium plates
+PASS EV SlotCrafting consumes previous goo, two plates and one circuit
+PASS EV one plate + four food makes four rations
+PASS EV resource conversion in 480 ticks plus finish check
+PASS EV actual cluster harvest 4
+PASS EV furnace whole batch 4
+PASS P0 conversion AMETHYST etfuturum:budding_amethyst meta=0 ticks=480
+PASS real overworld to nether crystal swap
+PASS Nether crystal stage 2
+PASS real nether to end crystal swap
+PASS End crystal stage 3
+PASS P0 mature shard on staged End seed
+PASS P0 wand consumes 2+2 ingots and one harvested shard
+PASS P0 conversion IRON minecraft:iron_block meta=0 ticks=2400
+PASS P0 conversion COAL minecraft:coal_block meta=0 ticks=2400
+PASS P0 conversion CHARCOAL justdirethings:charcoal meta=0 ticks=2400
+PASS P0 conversion GOLD minecraft:gold_block meta=0 ticks=1200
+PASS P0 conversion FUEL_TWO justdirethings:coalblock_t1 meta=0 ticks=1200
+PASS P0 conversion DIAMOND minecraft:diamond_block meta=0 ticks=960
+PASS P0 conversion FUEL_THREE justdirethings:coalblock_t2 meta=0 ticks=960
+PASS P0 conversion TITANIUM gregtech:gt.blockmetal7 meta=9 ticks=480
+PASS P0 conversion FUEL_FOUR justdirethings:coalblock_t3 meta=0 ticks=480
+PASS P0 conversion REFINE_TWO justdirethings:unrefined_t2_fluid_block meta=0 ticks=1200
+PASS P0 conversion REFINE_THREE justdirethings:unrefined_t3_fluid_block meta=0 ticks=480
+PASS P0 conversion REFINE_FOUR justdirethings:unrefined_t4_fluid_block meta=0 ticks=240
+PASS P0 conversion STABILIZE justdirethings:unstable_portal_fluid_block meta=0 ticks=480
+PASS P0 conversion RESEED justdirethings:time_crystal_block meta=0 ticks=480
+PASS P0 source to polymorphic one reagent
+PASS P0 1000 mB bucket polymorphic
+PASS P0 source to time one reagent
+PASS P0 1000 mB bucket time
+PASS P0 source to unrefined_t2 one reagent
+PASS P0 1000 mB bucket unrefined_t2
+PASS P0 source to unstable_portal one reagent
+PASS P0 source to unrefined_t3 one reagent
+PASS P0 1000 mB bucket unrefined_t3
+PASS P0 source to unrefined_t4 one reagent
+PASS P0 1000 mB bucket unrefined_t4
+PASS P0 fuel remainder one empty bucket, ticks=20000
+PASS P0 full chest preserves five drops
+PASS P0 3 inserted + 2 left
+PASS P0 unpowered breaker leaves target
+PASS blast 0
+PASS blast 1
+PASS blast 3
+PASS safe snapshot
+PASS paradox reload cost once
+PASS no inventory snapshot
+PASS P0 ore capture 0
+PASS P0 one ore paid exactly once 0
+PASS P0 rejected minecraft:iron_block
+PASS P0 rejected minecraft:diamond_block
+PASS P0 rejected minecraft:chest
+PASS P0 rejected minecraft:furnace
+PASS P0 rejected minecraft:cobblestone
+PASS P0 rejected minecraft:coal_block
+PASS P0 rejected justdirethings:inventory_holder
+PASS P0 excluded GT Iron 8032
+PASS P0 excluded GT Copper 8035
+PASS P0 restore rejected without charge 0
+PASS P0 legacy filtered 0
+PASS P0 ore capture 1
+PASS P0 one ore paid exactly once 1
+PASS P0 rejected minecraft:iron_block
+PASS P0 rejected minecraft:diamond_block
+PASS P0 rejected minecraft:chest
+PASS P0 rejected minecraft:furnace
+PASS P0 rejected minecraft:cobblestone
+PASS P0 rejected minecraft:coal_block
+PASS P0 rejected justdirethings:inventory_holder
+PASS P0 excluded GT Iron 8032
+PASS P0 excluded GT Copper 8035
+PASS P0 restore rejected without charge 1
+PASS P0 legacy filtered 1
+FINISHED passed=839 failed=0
+
+p0ball
+POWER LV 1x recipe=128 initial=1 ticks=127 paid=127 EUt=4 peak=4 EU=508 packets=17 loss=1 stalls=0 stutter=false
+POWER LV 2x recipe=128 initial=1 ticks=64 paid=64 EUt=4 peak=4 EU=256 packets=9 loss=1 stalls=0 stutter=false
+POWER LV 8x recipe=128 initial=1 ticks=16 paid=16 EUt=4 peak=4 EU=64 packets=3 loss=1 stalls=0 stutter=false
+POWER LV 256x recipe=128 initial=1 ticks=1 paid=1 EUt=4 peak=4 EU=4 packets=1 loss=1 stalls=0 stutter=false
+POWER LV 8x outage recipe=128 initial=1 ticks=123 paid=22 EUt=4 peak=4 EU=88 packets=3 loss=1 stalls=101 stutter=true
+PASS GT identical normal and accelerated EU/t
+PASS P0 conversion AMETHYST etfuturum:budding_amethyst meta=0 ticks=480
+PASS P0 mature shard on staged End seed
+PASS P0 wand consumes 2+2 ingots and one harvested shard
+PASS P0 fuel remainder one empty bucket, ticks=20000
+PASS P0 full chest preserves five drops
+PASS P0 unpowered breaker leaves target
+FINISHED passed=839 failed=0

@@ -18,7 +18,7 @@ import dev.jdtgtnh.recipe.Transformations;
     dependencies = "required-after:Forge@[10.13.4.1614,);required-after:gregtech;required-after:CoFHCore;after:etfuturum;after:NotEnoughItems;after:cropsnh")
 public final class JustDireThings {
     public static final String ID = "justdirethings";
-    public static final String VERSION = "0.1.0-alpha.5";
+    public static final String VERSION = "0.1.0";
     public static final String PREFIX = ID + ":";
     public static Logger log;
     @Mod.Instance(ID) public static JustDireThings instance;
@@ -40,6 +40,8 @@ public final class JustDireThings {
         dev.jdtgtnh.gear.GearEffects.register();
         GameRegistry.registerTileEntity(GooTile.class, PREFIX + "goo");
         dev.jdtgtnh.time.TimeWand.registerEntity();
+        cpw.mods.fml.common.registry.EntityRegistry.registerModEntity(dev.jdtgtnh.machine.ParadoxField.class,
+            "paradox_field",7,instance,64,10,false);
         GameRegistry.registerFuelHandler(Content::burnTime);
         proxy.preInit();
         log.info("[JDT] Pre-init complete on {}. {} blocks, {} standalone items.",

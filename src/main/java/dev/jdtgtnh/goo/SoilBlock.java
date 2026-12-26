@@ -56,7 +56,7 @@ public final class SoilBlock extends BlockFarmland {
         // If the chunk saves before the first tick, preserve the pending drops in that save.
         @Override public void readFromNBT(NBTTagCompound tag) {
             super.readFromNBT(tag);
-            legacy=tag.hasKey("contents",9) ? tag.getTagList("contents",10) : null;
+            legacy=tag.hasKey("contents",9) ? (NBTTagList)tag.getTagList("contents",10).copy() : null;
         }
         @Override public void writeToNBT(NBTTagCompound tag) {
             super.writeToNBT(tag);
@@ -67,9 +67,16 @@ public final class SoilBlock extends BlockFarmland {
             if (legacy==null || worldObj==null || worldObj.isRemote) return;
             NBTTagList old=legacy;
             legacy=null;
+            for (int i=0;i<old.tagCount();i++) {
+                NBTTagCompound entry=old.getCompoundTagAt(i);
+                ItemStack stack=ItemStack.loadItemStackFromNBT(entry);
+                if (stack!=null && stack.stackSize>0 && !spawnHarvest(worldObj,xCoord,yCoord+1,zCoord,stack)) {
+                    // A cancelled EntityJoinWorldEvent must not silently consume a legacy slot.
+                    if (legacy==null) legacy=new NBTTagList();
+                    legacy.appendTag(entry);
+                }
+            }
             markDirty();
-            for (int i=0;i<old.tagCount();i++) dropHarvest(worldObj,xCoord,yCoord+1,zCoord,
-                ItemStack.loadItemStackFromNBT(old.getCompoundTagAt(i)));
         }
     }
 
@@ -148,10 +155,13 @@ public final class SoilBlock extends BlockFarmland {
     // Use crop coordinates for both fresh harvests and the one-time legacy spill.
     public static void dropHarvest(World world, int x, int y, int z, ItemStack stack) {
         if (world.isRemote || stack == null || stack.stackSize <= 0) return;
+        spawnHarvest(world,x,y,z,stack);
+    }
+    private static boolean spawnHarvest(World world,int x,int y,int z,ItemStack stack) {
         EntityItem entity = new EntityItem(world, x + 0.5, y + 0.25, z + 0.5, stack);
         entity.motionX = entity.motionY = entity.motionZ = 0;
         entity.delayBeforeCanPickup = 10;
-        world.spawnEntityInWorld(entity);
+        return world.spawnEntityInWorld(entity);
     }
 
     public static Block cropSticks;

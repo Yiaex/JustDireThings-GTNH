@@ -11,7 +11,7 @@ item_id: "justdirethings:sensort2"
 
 <ItemImage id="justdirethings:sensort2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:sensort2">Show recipes in NEI</NeiRecipeLink>
 
-Select block, air, dropped item, player, hostile mob, friendly mob or liquid. Set a threshold from 1 to 15. When the count reaches the threshold the sensor emits a full redstone signal.
+Select blocks, air, item entities, players, hostile mobs, friendly mobs, fluids, children or adults. Compare the count against 0–999 using at least, above, below or equal. A match gives 15, otherwise 0. S+ also powers adjacent blocks. Filter liquids by source or flowing state.
 
 ## Check the setup
 

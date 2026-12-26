@@ -11,7 +11,9 @@ item_id: "justdirethings:polymorphic_wand_v2"
 
 <ItemImage id="justdirethings:polymorphic_wand_v2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:polymorphic_wand_v2">Show recipes in NEI</NeiRecipeLink>
 
-Sneak-use to sample a form. Targeted costs 250 mB and 50,000 RF. Random costs 100 mB and 1,000 RF.
+Random pools and directed forms are configured separately. Gear, extra entity data and potion effects protect a mob. Failed replacement leaves the fluid intact.
+
+Sneak-use to sample a form. Use to transform. Check the wand tooltip for server costs.
 
 <RecipeFor id="justdirethings:polymorphic_wand_v2" fallbackText="Check this item in NEI." />
 

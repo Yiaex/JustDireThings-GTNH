@@ -21,7 +21,7 @@ import static dev.jdtgtnh.machine.MachineKind.*;
 public final class MachineGui extends GuiContainer {
     private static final String[] RS={"redstoneignore","redstonehigh","redstonelow","redstonepulse"};
     private static final String[] CLICK={"filter-block","filter-air","entity-all","entity-all","passivemob","click-left"};
-    private static final String[] DETECT={"filter-block","filter-air","filter-item","player","entity-all","passivemob","pullfluids"};
+    private static final String[] DETECT={"filter-block","filter-air","filter-item","player","entity-all","passivemob","pullfluids","passivemob","entity-all"};
     private final MachineContainer menu;
     private final MachineTile tile;
     private final MachineKind kind;
@@ -51,15 +51,44 @@ public final class MachineGui extends GuiContainer {
         Settings s=tile.settings;
         String mode=kind.modes()>1?tr("mode."+kind.group()+"."+s.mode):"";
         if (kind==HOLDER) {
+            button(47,8,2,50,15,tr("remember")).tooltip=tr("rememberTip");
+            button(38,62,2,50,15,tr("manual")+ (status[11]>0?"+":"-")).tooltip=tr("manualTip");
+            button(39,116,2,50,15,tr("pipes")+(status[12]>0?"+":"-")).tooltip=tr("pipeTip");
             icon(5,9,21,"inv-normal",mode,s.mode==0);
+            button(66,117,21,24,16,s.displayPlayer?"#"+(s.displaySlot+1):"–").tooltip=tr("mannequin");
             icon(23,144,21,"swapitems",tr("swap"),true);
             return;
         }
         if (kind==ACCESSOR) {
-            button(5,24,41,128,18,mode);
+            button(5,8,1,78,15,mode).tooltip=tr("resetFaces");
+            button(46,90,1,78,15,tr(status[11]>0?"local":"global"));
+            for (int i=0;i<6;i++) {
+                String side=StatCollector.translateToLocal("jdt.waila.side."+i);
+                String name=side+" "+tr("mode.20."+status[15+i]);
+                button(40+i,8+i%2*82,19+i/2*16,78,15,fontRendererObj.trimStringToWidth(name,74)).tooltip=name;
+            }
             return;
         }
         boolean advanced=kind.area();
+        if (kind.filter()) button(60,154,-17,20,14,s.damage?"D+":"D-").tooltip=tr("damage");
+        if (kind.sensor()) {
+            button(48,2,-17,21,14,new String[]{">=",">","<","="}[s.compare]).tooltip=tr("compare");
+            button(49,25,-17,19,14,s.strong?"S+":"S-").tooltip=tr("strong");
+            if (s.mode==6) button(59,126,-17,26,14,"F"+s.liquid).tooltip=tr("liquid"+s.liquid);
+        }
+        if (kind==COLLECTOR || kind==XP) button(50,2,-17,21,14,s.particles?"P+":"P-").tooltip=tr("particles");
+        if (kind==DROPPER || kind==DROPPER_2) button(51,2,-17,37,14,s.delay+"t").reverse(52).tooltip=tr("delay");
+        if (kind==CLICKER || kind==CLICKER_2) button(55,2,-17,37,14,s.hold+"t").reverse(56).tooltip=tr("hold");
+        if (kind.swapper() && s.mode!=0) button(61,2,-17,34,14,"E"+s.target).tooltip=tr("target"+s.target);
+        if (kind==XP) {
+            button(62,25,-17,20,14,s.orbs?"O+":"O-").tooltip=tr("orbs");
+            button(31,139,-17,34,14,status[9]>0?"1":"*").tooltip=tr(status[9]>0?"owner":"everyone");
+        }
+        if (kind==TRANSMITTER) {
+            button(50,40,-17,21,14,s.particles?"P+":"P-").tooltip=tr("particles");
+            button(63,2,-17,36,14,s.discharge?"-RF":"+RF").tooltip=tr(s.discharge?"discharge":"charge");
+            button(64,141,-17,32,14,s.balance?"B+":"B-").tooltip=tr("balance");
+        }
         if (advanced) {
             for (int a=0;a<3;a++) {
                 int x=25+a*50;
@@ -83,16 +112,18 @@ public final class MachineGui extends GuiContainer {
         }
         if (kind.generator()) return;
         if (kind==CLICKER || kind==CLICKER_2 || kind==PLACER || kind==PLACER_2 || kind==BREAKER || kind==BREAKER_2) {
+            if (kind==CLICKER || kind==CLICKER_2)
+                button(65,130,-17,22,14,s.showActor?"F+":"F-").tooltip=tr("showActor");
             icon(34,advanced?26:20,advanced?44:38,"click-sneak",tr("sneak"),s.sneaking);
         }
         if (kind==CLICKER || kind==CLICKER_2) {
-            icon(36,advanced?44:38,advanced?44:38,s.mode==5?"click-left":"click-right",tr("action"),true);
-            icon(37,advanced?44:56,row,CLICK[s.mode],mode,true);
+            icon(36,advanced?44:38,advanced?44:38,s.left?"click-left":"click-right",tr(s.left?"left":"right"),true);
+            icon(37,advanced?44:56,row,CLICK[s.mode],tr("clickTarget"+s.mode),true);
         } else if (kind.sensor()) {
             icon(5,advanced?44:56,row,DETECT[s.mode],mode,true);
         } else if (kind.swapper()) {
             icon(5,advanced?44:56,row,new String[]{"filter-block","entity-all","target-both"}[s.mode],mode,true);
-            icon(30,advanced?98:34,row,"remove",tr(status[8]!=0?"unlink":"first_hint"),status[8]!=0);
+            icon(30,advanced?98:34,row,"remove",tr(status[8]==2?"mismatch":status[8]==3?"unloaded":status[8]!=0?"unlink":"first_hint"),status[8]!=0);
         } else if (kind==DROPPER || kind==DROPPER_2) {
             icon(5,advanced?44:56,row,"senditems",mode,s.mode!=0);
         } else if (kind==COLLECTOR) {
@@ -109,7 +140,7 @@ public final class MachineGui extends GuiContainer {
         } else if (kind==PARADOX) {
             icon(5,27,62,"target-both",mode,true);
             icon(28,116,62,"add",tr("snapshot"),true);
-            icon(29,98,62,"active",tr("restore"),status[5]>0);
+            icon(29,98,62,"active",tr("restore"),status[5]>0 && status[13]==0 && status[7]==0);
         }
         if (kind.sensor() || kind==DROPPER || kind==DROPPER_2 || kind==XP) {
             JdtButton amount=button(7,kind==XP?53:advanced?61:55,kind==XP?63:advanced?45:59,24,13,""+s.amount).reverse(6);
@@ -128,6 +159,14 @@ public final class MachineGui extends GuiContainer {
         widgets();
     }
     @Override protected void mouseClicked(int x,int y,int button) {
+        if (kind==HOLDER && button==0 && isCtrlKeyDown() && isShiftKeyDown()) {
+            int i=holderSlot(x,y);
+            if (i>=0 && i<9) {send(120+i);return;}
+        }
+        if (button==2 && kind==HOLDER) {
+            int i=holderSlot(x,y);
+            if (i>=0) {send(80+i);return;}
+        }
         if (button==1) {
             for (Object o:buttonList) {
                 if (!(o instanceof JdtButton)) continue;
@@ -146,8 +185,28 @@ public final class MachineGui extends GuiContainer {
         if (isShiftKeyDown()) {
             if (id==1||id==2)id+=2;
             if (id==6||id==7)id+=26;
+            if (id==51 || id==52 || id==55 || id==56) id+=2;
         }
         mc.playerController.sendEnchantPacket(menu.windowId,id);
+    }
+    boolean dropFilter(int x,int y,net.minecraft.item.ItemStack stack,int button) {
+        if (stack==null || button<0 || button>1) return false;
+        for (int i=menu.inputs;i<menu.firstPlayer;i++) {
+            Slot slot=menu.getSlot(i);
+            int dx=x-guiLeft-slot.xDisplayPosition,dy=y-guiTop-slot.yDisplayPosition;
+            if (dx<0 || dy<0 || dx>=16 || dy>=16) continue;
+            dev.jdtgtnh.machine.FilterDrop.send(menu.windowId,i,button==1?null:stack);
+            return true;
+        }
+        return false;
+    }
+    private int holderSlot(int x,int y) {
+        for (int i=0;i<40;i++) {
+            net.minecraft.inventory.Slot s=menu.getSlot(i);
+            int dx=x-guiLeft-s.xDisplayPosition,dy=y-guiTop-s.yDisplayPosition;
+            if (dx>=0 && dx<16 && dy>=0 && dy<16) return i;
+        }
+        return -1;
     }
     private void drawTank(int x,int y) {
         JdtTextures.bind("fluidbar");
@@ -183,6 +242,8 @@ public final class MachineGui extends GuiContainer {
             Slot slot=(Slot)o;
             boolean hint=slot.slotNumber==0 && !slot.getHasStack();
             int offset=hint && kind.group()==0?18:hint && kind.group()==2?36:hint && kind.group()==4?54:0;
+            if (kind==HOLDER && tile.settings.displayPlayer && slot.slotNumber==tile.settings.displaySlot)
+                drawRect(x+slot.xDisplayPosition-2,y+slot.yDisplayPosition-2,x+slot.xDisplayPosition+18,y+slot.yDisplayPosition+18,0xff37bb97);
             JdtTextures.slot(x+slot.xDisplayPosition,y+slot.yDisplayPosition,offset);
         }
         if (kind==GENERATOR) {
@@ -196,7 +257,7 @@ public final class MachineGui extends GuiContainer {
     }
     @Override protected void drawGuiContainerForegroundLayer(int mx,int my) {
         Settings s=tile.settings;
-        center(fontRendererObj.trimStringToWidth(StatCollector.translateToLocal(tile.getInventoryName()),xSize-48),88,6);
+        center(fontRendererObj.trimStringToWidth(StatCollector.translateToLocal(tile.getInventoryName()),kind==HOLDER || kind==ACCESSOR?128:78),88,6);
         if (kind.area()) {
             center(tr("radius"),13,34);center(tr("offset"),13,49);
             for (int a=0;a<3;a++) {
@@ -207,12 +268,12 @@ public final class MachineGui extends GuiContainer {
             }
         }
         if (kind==ACCESSOR) {
-            center(tr(status[10]!=0?"online":"offline"),88,34);
-            center(fontRendererObj.trimStringToWidth(tr("access"),159),88,93);
+            center(tr(status[10]!=0?"online":"offline"),88,92);
+
         }
-        if (kind==TRANSMITTER) center(tr("charge"),52,85);
+        if (kind==TRANSMITTER) center(tr(s.discharge?"discharge":"charge"),52,85);
         if (kind==XP) center(status[1]/20+" XP",88,104);
-        if (kind==PARADOX) center(tr("saved",status[5],status[6]/4),88,104);
+        if (kind==PARADOX) center(status[13]>0?tr("cooling",status[13]):status[7]>0?tr("restoring",status[7]):tr("saved",status[5],status[6]/4),88,104);
         if (kind==GENERATOR) {center(tr("fuel"),53,63);center(tr("charge"),53,100);}
         if (!kind.area() && kind.swapper()) center(tr(status[8]>0?"linked":"first_hint"),88,33);
         if (!kind.area() && kind.sensor())center(tr("signal",status[4]),88,33);
@@ -220,6 +281,10 @@ public final class MachineGui extends GuiContainer {
     @Override public void drawScreen(int mx,int my,float partial) {
         super.drawScreen(mx,my,partial);
         String tip=null;
+        if (kind==HOLDER) {
+            int i=holderSlot(mx,my);
+            if (i>=0 && !menu.getSlot(i).getHasStack()) tip=tr("floor",status[15+i]);
+        }
         for (Object o:buttonList) {
             if (!(o instanceof JdtButton)) continue;
             JdtButton b=(JdtButton)o;

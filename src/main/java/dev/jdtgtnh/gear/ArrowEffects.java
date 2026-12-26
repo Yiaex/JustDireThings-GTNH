@@ -29,7 +29,6 @@ import static dev.jdtgtnh.gear.Ability.*;
 /** Keep the pack's native projectile so other mods' bow, damage and pickup hooks still run. */
 public final class ArrowEffects {
     private final Set<EntityArrow> tracked=Collections.newSetFromMap(new WeakHashMap<EntityArrow,Boolean>());
-    private final List<Cloud> clouds=new ArrayList<>();
     private static final String KEY="JdtArrow";
 
     @SubscribeEvent(priority=EventPriority.LOWEST) public void launch(EntityJoinWorldEvent e) {
@@ -49,6 +48,10 @@ public final class ArrowEffects {
         }
         if (Abilities.use(bow,p,PHASE,false)) n.setBoolean("phase",true);
         if (Abilities.use(bow,p,HOMING,false)) n.setBoolean("home",true);
+        if (n.getBoolean("home") || n.getInteger("chain")>0) {
+            n.setInteger("targets",Abilities.targets(bow));
+            n.setString("shooter",p.getUniqueID().toString());
+        }
         boolean direct=Abilities.use(bow,p,POTIONARROW,true),splash=Abilities.use(bow,p,SPLASH,true),
             linger=Abilities.use(bow,p,LINGERING,true);
         int mb=(direct?25:0)+(splash?25:0)+(linger?50:0);
@@ -73,16 +76,18 @@ public final class ArrowEffects {
     @SubscribeEvent public void unload(WorldEvent.Unload e) {
         if (e.world.isRemote) return;
         tracked.removeIf(a -> a.worldObj==e.world);
-        clouds.removeIf(c -> c.world==e.world);
     }
     @SubscribeEvent public void tick(TickEvent.WorldTickEvent e) {
-        if (e.world.isRemote || e.phase!=TickEvent.Phase.START || tracked.isEmpty() && clouds.isEmpty()) return;
+        if (e.world.isRemote || e.phase!=TickEvent.Phase.START) return;
         Iterator<EntityArrow> it=tracked.iterator();
         while (it.hasNext()) {
             EntityArrow arrow=it.next();
             if (arrow.isDead || arrow.ticksExisted>600) {it.remove();continue;}
             if (arrow.worldObj!=e.world || !arrow.addedToChunk) continue;
             NBTTagCompound n=arrow.getEntityData().getCompoundTag(KEY);
+            if (arrow.shootingEntity==null && n.hasKey("shooter"))
+                for (Object o:e.world.playerEntities) if (((EntityPlayer)o).getUniqueID().toString().equals(n.getString("shooter")))
+                    arrow.shootingEntity=(EntityPlayer)o;
             if (arrow.arrowShake>0) {
                 impact(arrow,n,null);
                 it.remove();
@@ -94,27 +99,48 @@ public final class ArrowEffects {
                 if (mob!=null) {
                     Vec3 vec=Vec3.createVectorHelper(mob.posX-arrow.posX,mob.posY+mob.height/2-arrow.posY,mob.posZ-arrow.posZ).normalize();
                     double speed=Math.max(0.65,Math.sqrt(arrow.motionX*arrow.motionX+arrow.motionY*arrow.motionY+arrow.motionZ*arrow.motionZ));
-                    double t=mob.getDistanceToEntity(arrow)<4?0.95:0.25;
+                    if (!n.hasKey("cruise")) n.setDouble("cruise",speed);
+                    double dot=(arrow.motionX*vec.xCoord+arrow.motionY*vec.yCoord+arrow.motionZ*vec.zCoord)/speed;
+                    double t=dot<0.4?0.65:mob.getDistanceToEntity(arrow)<4?0.95:0.32;
+                    double next=dot<0.65?Math.max(0.55,speed*0.76):Math.min(speed+0.22,n.getDouble("cruise"));
                     arrow.motionX=(1-t)*arrow.motionX+t*speed*vec.xCoord;
                     arrow.motionY=(1-t)*arrow.motionY+t*speed*vec.yCoord;
                     arrow.motionZ=(1-t)*arrow.motionZ+t*speed*vec.zCoord;
+                    Vec3 direction=Vec3.createVectorHelper(arrow.motionX,arrow.motionY,arrow.motionZ).normalize();
+                    arrow.motionX=direction.xCoord*next;arrow.motionY=direction.yCoord*next;arrow.motionZ=direction.zCoord*next;
                     arrow.velocityChanged=true;
                 }
             }
             if (n.getBoolean("phase")) phase(arrow);
         }
-        Iterator<Cloud> linger=clouds.iterator();
+        Clouds data=Clouds.of(e.world);
+        if (data.list.isEmpty()) return;
+        data.markDirty();
+        Iterator<Cloud> linger=data.list.iterator();
         while(linger.hasNext()) {
             Cloud c=linger.next();
-            if (c.world==e.world && !c.tick()) linger.remove();
+            if (!c.tick(e.world)) linger.remove();
         }
+    }
+    private static boolean pet(EntityLivingBase mob) {
+        return mob instanceof net.minecraft.entity.passive.EntityTameable && ((net.minecraft.entity.passive.EntityTameable)mob).isTamed()
+            || mob instanceof net.minecraft.entity.passive.EntityHorse && ((net.minecraft.entity.passive.EntityHorse)mob).isTame();
+    }
+    public static boolean eligible(EntityLiving mob,EntityArrow arrow,NBTTagCompound n) {
+        if (!mob.isEntityAlive() || pet(mob) || mob==arrow.shootingEntity || n.hasKey("hit"+mob.getUniqueID())) return false;
+        boolean angry=arrow.shootingEntity!=null && (mob.getAttackTarget()==arrow.shootingEntity || mob.getAITarget()==arrow.shootingEntity);
+        int mode=n.getInteger("targets");
+        if (mode==1) return angry;
+        if (mode==2) return true;
+        if (mob instanceof net.minecraft.entity.monster.EntityPigZombie || mob instanceof net.minecraft.entity.monster.EntityEnderman)
+            return angry;
+        return mob instanceof IMob || angry;
     }
     private static EntityLiving find(EntityArrow arrow,NBTTagCompound n) {
         EntityLiving target=null;
         double best=20;
         for (EntityLiving mob:GearEffects.near(arrow,20)) {
-            if (!(mob instanceof IMob) || !mob.isEntityAlive() || mob==arrow.shootingEntity
-                || n.hasKey("hit"+mob.getEntityId()) || !n.getBoolean("phase") && !mob.canEntityBeSeen(arrow)) continue;
+            if (!eligible(mob,arrow,n) || !n.getBoolean("phase") && !mob.canEntityBeSeen(arrow)) continue;
             double d=mob.getDistanceToEntity(arrow);
             if (d<best) {best=d;target=mob;}
         }
@@ -140,10 +166,15 @@ public final class ArrowEffects {
         if (!tracked.remove(a))return;
         NBTTagCompound n=a.getEntityData().getCompoundTag(KEY);
         a.getEntityData().removeTag(KEY);
+        if ((n.getBoolean("home") || n.getInteger("chain")>0)
+                && (pet(e.entityLiving) || n.hasKey("hit"+e.entityLiving.getUniqueID()))) {
+            e.setCanceled(true);a.setDead();return;
+        }
         impact(a,n,e.entityLiving);
+        n.removeTag("potion");
         int left=n.getInteger("chain");
         if (left<=1 || !(a.shootingEntity instanceof EntityLivingBase)) return;
-        n.setBoolean("hit"+e.entityLiving.getEntityId(),true);
+        n.setBoolean("hit"+e.entityLiving.getUniqueID(),true);
         n.setInteger("chain",left-1);
         EntityLiving mob=find(a,n);
         if (mob==null) return;
@@ -173,9 +204,10 @@ public final class ArrowEffects {
                 if (t>0)apply(potion,mob,owner,t);
             }
         }
-        if (n.getBoolean("linger") && clouds.size()<128) clouds.add(new Cloud(arrow,potion,owner));
+        if (n.getBoolean("linger")) Clouds.of(arrow.worldObj).add(arrow,potion,owner);
     }
     private static void apply(ItemStack potion,EntityLivingBase mob,EntityLivingBase owner,double factor) {
+        if (pet(mob) || !mob.isEntityAlive() || Items.potionitem.getEffects(potion)==null) return;
         for (Object o:Items.potionitem.getEffects(potion)) {
             PotionEffect effect=(PotionEffect)o;
             Potion type=Potion.potionTypes[effect.getPotionID()];
@@ -184,24 +216,65 @@ public final class ArrowEffects {
             else mob.addPotionEffect(new PotionEffect(type.id,Math.max(1,(int)(effect.getDuration()*factor)),effect.getAmplifier()));
         }
     }
-    private static final class Cloud {
-        final World world;
-        final EntityLivingBase owner;
-        final ItemStack potion;
-        final double x,y,z;
-        int life=200;
-        Cloud(EntityArrow arrow,ItemStack potion,EntityLivingBase owner) {
-            world=arrow.worldObj;this.potion=potion;this.owner=owner;
-            x=arrow.posX;y=arrow.posY;z=arrow.posZ;
+    /** Per-dimension storage. No strong reference to a dimension or disconnected player. */
+    public static final class Clouds extends net.minecraft.world.WorldSavedData {
+        private final List<Cloud> list=new ArrayList<>();
+        public Clouds(String id) {super(id);}
+        public static Clouds of(World w) {
+            String id="jdt_clouds";
+            Clouds data=(Clouds)w.perWorldStorage.loadData(Clouds.class,id);
+            if (data==null) {data=new Clouds(id);w.perWorldStorage.setData(id,data);}
+            return data;
         }
-        boolean tick() {
-            if (--life<=0 || !WorldAccess.loaded(world,MathHelper.floor_double(x),MathHelper.floor_double(y),MathHelper.floor_double(z)))return false;
+        public void add(EntityArrow arrow,ItemStack potion,EntityLivingBase owner) {
+            if (list.size()>=128) return;
+            Cloud c=new Cloud();
+            c.owner=owner==null?"":owner.getUniqueID().toString();
+            c.x=arrow.posX;c.y=arrow.posY;c.z=arrow.posZ;c.potion=potion.copy();
+            list.add(c);markDirty();
+        }
+        @Override public void writeToNBT(NBTTagCompound n) {
+            net.minecraft.nbt.NBTTagList entries=new net.minecraft.nbt.NBTTagList();
+            for (Cloud c:list) {
+                NBTTagCompound tag=new NBTTagCompound();
+                tag.setDouble("x",c.x);tag.setDouble("y",c.y);tag.setDouble("z",c.z);
+                tag.setString("owner",c.owner);tag.setInteger("life",c.life);
+                tag.setTag("item",c.potion.writeToNBT(new NBTTagCompound()));
+                entries.appendTag(tag);
+            }
+            n.setTag("clouds",entries);
+        }
+        @Override public void readFromNBT(NBTTagCompound n) {
+            list.clear();
+            net.minecraft.nbt.NBTTagList entries=n.getTagList("clouds",10);
+            for (int i=0;i<Math.min(128,entries.tagCount());i++) {
+                NBTTagCompound tag=entries.getCompoundTagAt(i);
+                Cloud c=new Cloud();
+                c.x=tag.getDouble("x");c.y=tag.getDouble("y");c.z=tag.getDouble("z");
+                c.owner=tag.getString("owner");c.life=tag.getInteger("life");
+                c.potion=ItemStack.loadItemStackFromNBT(tag.getCompoundTag("item"));
+                if (c.life>0 && c.life<=200 && c.potion!=null && c.potion.getItem()==Items.potionitem) list.add(c);
+            }
+        }
+    }
+    private static final class Cloud {
+        String owner;
+        ItemStack potion;
+        double x,y,z;
+        int life=200;
+        boolean tick(World world) {
+            if (!WorldAccess.loaded(world,MathHelper.floor_double(x),MathHelper.floor_double(y),MathHelper.floor_double(z))) return true;
+            if (--life<=0) return false;
             double r=3.0*life/200;
             if (world instanceof WorldServer && life%4==0)
                 ((WorldServer)world).func_147487_a("spell",x,y,z,5,r/2,0.15,r/2,0.01);
-            if (life%20==0) for (Object o:world.getEntitiesWithinAABB(EntityLiving.class,
-                    net.minecraft.util.AxisAlignedBB.getBoundingBox(x-r,y-1,z-r,x+r,y+1,z+r)))
-                apply(potion,(EntityLiving)o,owner,0.25);
+            if (life%20==0) {
+                EntityPlayer shooter=null;
+                for (Object o:world.playerEntities) if (((EntityPlayer)o).getUniqueID().toString().equals(owner)) shooter=(EntityPlayer)o;
+                for (Object o:world.getEntitiesWithinAABB(EntityLiving.class,
+                        net.minecraft.util.AxisAlignedBB.getBoundingBox(x-r,y-1,z-r,x+r,y+1,z+r)))
+                    apply(potion,(EntityLiving)o,shooter,0.25);
+            }
             return true;
         }
     }

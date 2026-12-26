@@ -54,20 +54,16 @@ public final class ArmorEffects {
                     float speed=Abilities.level(s,mode)/(mode==SWIMSPEED?50F:p.onGround?25F:100F);
                     p.moveFlying(0,1,speed);
                 }
-                if (!p.onGround && !p.isInWater() && !p.capabilities.isFlying && p.motionY<-0.12
-                        && available(p,ELYTRA)) {
-                    Vec3 dir=p.getLookVec();
-                    p.motionY=Math.max(p.motionY,-0.12+Math.min(0,dir.yCoord*0.45));
-                    p.motionX=p.motionX*0.98+dir.xCoord*0.065;
-                    p.motionZ=p.motionZ*0.98+dir.zCoord*0.065;
-                    p.fallDistance=0;
-                }
+                glide(p);
+                if (p.onGround && p.isCollidedHorizontally && p.ticksExisted%5==0 && available(p,PHASE))
+                    Controls.NET.sendToServer(new Controls.Key(4));
             }
             return;
         }
         flight(p,data);
         if (p.isBurning() && spend(p,worn(p,EXTINGUISH),EXTINGUISH)) {
             p.extinguish();
+            GearEffects.spark(p,worn(p,EXTINGUISH),EXTINGUISH);
             w.playSoundAtEntity(p,JdtSounds.CAUTERIZE,0.5F,1F);
         }
         if (p.isInWater() && p.getAir()<150 && spend(p,worn(p,WATERBREATHING),WATERBREATHING)) {
@@ -111,22 +107,58 @@ public final class ArmorEffects {
             p.sendPlayerAbilities();
         }
     }
-    /** Move between two clear standing positions. Never set the player's noClip flag. */
-    private static void phase(EntityPlayer p) {
+    /** Called after vanilla gravity once per player tick, never from a frame callback. */
+    static void glide(EntityPlayer p) {
+        if (p.onGround || p.isInWater() || p.isOnLadder() || p.isRiding() || p.capabilities.isFlying
+                || p.motionY>=-0.08 || !available(p,ELYTRA)) return;
+        Vec3 look=p.getLookVec();
+        double horizontal=Math.hypot(look.xCoord,look.zCoord);
+        if (horizontal<0.001) return;
+        double dive=Math.max(0,-look.yCoord);
+        double speed=Math.hypot(p.motionX,p.motionZ);
+        // A dive trades altitude for speed. Pulling up trades speed back for lift.
+        double lift=Math.min(0.09,speed*0.14*Math.max(0,look.yCoord));
+        double forward=Math.min(1.15,speed*0.99+horizontal*(0.042+0.095*dive)-lift*0.65);
+        double vx=p.motionX*0.72+look.xCoord/horizontal*forward*0.28;
+        double vz=p.motionZ*0.72+look.zCoord/horizontal*forward*0.28;
+        double length=Math.hypot(vx,vz);
+        if (length>1.15) {vx*=1.15/length;vz*=1.15/length;}
+        // Keep tangential movement along a wall. Vanilla resolves any remaining corner collision.
+        for (Object raw:p.worldObj.getCollidingBoundingBoxes(p,p.boundingBox.addCoord(vx,0,vz))) {
+            net.minecraft.util.AxisAlignedBB box=(net.minecraft.util.AxisAlignedBB)raw;
+            vx=box.calculateXOffset(p.boundingBox,vx);
+            vz=box.calculateZOffset(p.boundingBox,vz);
+        }
+        p.motionX=vx;p.motionZ=vz;
+        p.motionY=Math.min(-0.03,Math.max(p.motionY,-0.105-0.47*dive)+lift);
+        p.fallDistance=0;
+    }
+
+    /** Preserve the lateral coordinate. Never disable collisions or cross an unverified cell. */
+    static void phase(EntityPlayer p) {
+        ItemStack legs=worn(p,PHASE);
+        if (!p.onGround || p.isRiding() || p.isInWater() || p.noClip || p.capabilities.isFlying
+                || !ready(p,legs,PHASE)) return;
         World w=p.worldObj;
         int y=MathHelper.floor_double(p.posY+0.001);
         int x=MathHelper.floor_double(p.posX),z=MathHelper.floor_double(p.posZ);
         Vec3 dir=p.getLookVec();
         int dx=Math.abs(dir.xCoord)>Math.abs(dir.zCoord)?(int)Math.signum(dir.xCoord):0;
         int dz=dx==0?(int)Math.signum(dir.zCoord):0;
-        if (Math.abs(dir.yCoord)>0.75 || dx==0 && dz==0
-                || Travel.fits(w,p,p.posX+dx*0.15,p.posY,p.posZ+dz*0.15)) return;
+        if (Math.abs(dir.yCoord)>0.75 || dx==0 && dz==0 || y<1 || y+1>=w.getHeight()
+                || !WorldAccess.loaded(w,x+dx,y,z+dz)
+                || w.getCollidingBoundingBoxes(p,p.boundingBox.getOffsetBoundingBox(dx*0.15,0,dz*0.15)).isEmpty()) return;
+        double lateral=dx==0?p.posX-x:p.posZ-z;
+        if (lateral<p.width/2 || lateral>1-p.width/2) return;
         for (int steps=1;steps<=4;steps++) {
             x+=dx; z+=dz;
-            if (!WorldAccess.loaded(w,x,y,z) || !w.canMineBlock(p,x,y,z)) return;
-            if (Travel.fits(w,p,x+0.5,y,z+0.5)) {
+            if (!WorldAccess.loaded(w,x,y,z) || !w.canMineBlock(p,x,y,z)
+                    || !dev.jdtgtnh.world.Claims.permits(w,x,y,z,p.getUniqueID())) return;
+            double tx=dx==0?p.posX:x+0.5,tz=dz==0?p.posZ:z+0.5;
+            if (Travel.fits(w,p,tx,y,tz)) {
                 if (steps>1 && World.doesBlockHaveSolidTopSurface(w,x,y-1,z)
-                        && Travel.move(p,Travel.position(w,x+0.5,y,z+0.5),false)) spend(p,worn(p,PHASE),PHASE);
+                        && w.checkNoEntityCollision(p.boundingBox.getOffsetBoundingBox(tx-p.posX,y-p.posY,tz-p.posZ))
+                        && Travel.move(p,Travel.position(w,tx,y,tz),false)) spend(p,legs,PHASE);
                 return;
             }
             for (int h=0;h<2;h++) {

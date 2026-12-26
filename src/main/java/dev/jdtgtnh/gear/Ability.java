@@ -1,5 +1,7 @@
 package dev.jdtgtnh.gear;
 
+import dev.jdtgtnh.Balance;
+
 import java.util.Locale;
 
 /** Costs, input modes and triggers from JDT Ability at 596d780. */
@@ -69,6 +71,10 @@ public enum Ability {
         this.key = name().equals("TIMEPROTECTION") ? "time_protection" : name().toLowerCase(Locale.ROOT);
     }
 
+    public int energyCost(boolean hint) {
+        Balance setting=this==POLYMORPH_RANDOM?Balance.RANDOM_RF:this==POLYMORPH_TARGET?Balance.TARGET_RF:null;
+        return setting==null?energy:hint?setting.hint():setting.get();
+    }
     public boolean innate() {
         return this == LAVAREPAIR || this == AIRBURST || this == VOIDSHIFT || this == ECLIPSEGATE
             || this == POLYMORPH_RANDOM || this == POLYMORPH_TARGET;

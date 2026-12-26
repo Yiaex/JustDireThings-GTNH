@@ -76,6 +76,7 @@ public final class UpgradeProbe {
         double motion=p.motionY;
         try {
             p.rotationPitch=p.rotationYaw=0;
+            ActiveProbe.guards(p);
             wands();
             helmet();
             bootsAndLegs();
@@ -97,11 +98,22 @@ public final class UpgradeProbe {
         boolean changed=p.velocityChanged;
         try {
             ItemStack moving=hold("eclipsegate_wand");
+            test(Abilities.assign(moving,AIRBURST,35) && Abilities.assign(moving,VOIDSHIFT,-96)
+                && !dev.jdtgtnh.gear.Controls.shortcut(p,36,true) && rf(moving)==100000,"P1-15 two active keys and unrelated key");
+            Abilities.tag(moving).setInteger("JdtLevel.voidshift",3);
+            // Travel accepts three higher landing positions. Block all four without
+            // obstructing the horizontal eye ray, otherwise the target moves closer.
+            for (int h:new int[]{0,2,3,4}) w.setBlock(x,y+h,z+3,Blocks.stone);
+            ActiveProbe.denied(p,moving,VOIDSHIFT,"no collision-free landing");
+            for (int h:new int[]{0,2,3,4}) w.setBlockToAir(x,y+h,z+3);
+            w.setBlock(x,y+1,z+2,Blocks.bedrock);
+            ActiveProbe.denied(p,moving,ECLIPSEGATE,"bedrock");
+            w.setBlockToAir(x,y+1,z+2);
             Abilities.tag(moving).setInteger("JdtLevel.airburst",2);
-            test(GearEffects.invoke(p,moving,AIRBURST) && Math.abs(p.motionZ-2.5)<0.001 && rf(moving)==99500,
+            test(dev.jdtgtnh.gear.Controls.shortcut(p,35,true) && Math.abs(p.motionZ-2.5)<0.001 && rf(moving)==99500,
                 "Air Burst level 2 changes velocity and costs 500 RF");
             Abilities.tag(moving).setInteger("JdtLevel.voidshift",3);
-            test(GearEffects.invoke(p,moving,VOIDSHIFT) && Math.abs(p.posZ-pz-3)<0.01 && rf(moving)==99350,
+            test(dev.jdtgtnh.gear.Controls.shortcut(p,-96,true) && Math.abs(p.posZ-pz-3)<0.01 && rf(moving)==99350,
                 "Void Shift travels three clear blocks for 150 RF");
         } finally {
             p.playerNetServerHandler.setPlayerLocation(px,py,pz,0F,0F);
@@ -114,6 +126,7 @@ public final class UpgradeProbe {
         ItemStack stack=hold("polymorphic_wand_v2");
         Creatures.Wand wand=(Creatures.Wand)stack.getItem();
         wand.fill(stack,new FluidStack(Fluids.TYPES.get("polymorphic"),500),true);
+        ActiveProbe.denied(p,stack,POLYMORPH_RANDOM,"no living target");
         p.rotationPitch=24;
         EntityPig pig=spawn(new EntityPig(w),0,2.5);
         test(!GearEffects.invoke(p,stack,POLYMORPH_TARGET) && !pig.isDead && rf(stack)==1000000 && wand.amount(stack)==500,
@@ -121,6 +134,7 @@ public final class UpgradeProbe {
         p.setSneaking(true);
         wand.itemInteractionForEntity(stack,p,pig);
         p.setSneaking(false);
+        WorldProbe.out.println("P1-19 pig Forge keys "+pig.getEntityData().getKeySet());
         boolean random=GearEffects.invoke(p,stack,POLYMORPH_RANDOM);
         EntityLiving replacement=changedMob(pig);
         test(random && pig.isDead && replacement!=null && !(replacement instanceof EntityPig)
@@ -226,6 +240,8 @@ public final class UpgradeProbe {
         w.setBlock(x+1,y,z,Blocks.tallgrass,1,3);
         test(GearEffects.invoke(p,paxel,LAWNMOWER) && w.isAirBlock(x+1,y,z),"Lawn Mower removes tall grass");
         w.setBlock(x+1,y-1,z,Blocks.quartz_block);
+        ActiveProbe.denied(p,paxel,LAWNMOWER,"no grass");
+        ActiveProbe.denied(p,paxel,LEAFBREAKER,"no leaves");
         w.setBlock(x,y+1,z+1,Blocks.leaves,4,3);
         w.setBlock(x+1,y+1,z+1,Blocks.leaves,4,3);
         test(GearEffects.invoke(p,paxel,LEAFBREAKER) && w.isAirBlock(x,y+1,z+1) && w.isAirBlock(x+1,y+1,z+1),
@@ -289,6 +305,7 @@ public final class UpgradeProbe {
         boolean used=GearEffects.invoke(p,s,STUPEFY);
         mob.setAttackTarget(p);
         test(used && mob.getAttackTarget()==null && rf(s)==495000,"Stupefy forgets only the aimed mob at close range");
+        ActiveProbe.recast(p,s,STUPEFY);
         Abilities.tag(s).setLong("JdtForgetUntil",w.getTotalWorldTime());
         mob.setAttackTarget(p);
         test(mob.getAttackTarget()==p,"Stupefy target can return after expiry");
@@ -296,13 +313,17 @@ public final class UpgradeProbe {
     }
     private void bootsAndLegs(){
         EntityZombie mob=spawn(new EntityZombie(w),2,0);
-        mob.onGround=true;
+        mob.onGround=false;
         ItemStack boots=equip(0,"boots");
+        ActiveProbe.denied(p,boots,EARTHQUAKE,"airborne target");
+        mob.onGround=true;
         test(GearEffects.invoke(p,boots,EARTHQUAKE) && mob.isPotionActive(Potion.moveSlowdown)
             && mob.getActivePotionEffect(Potion.moveSlowdown).getAmplifier()==3 && rf(boots)==450000,
             "Earthquake slows grounded mob at 50000 RF");
         test(GearEffects.invoke(p,boots,GROUNDSTOMP) && mob.motionX>0 && mob.motionY>0 && rf(boots)==445000,
             "Ground Stomp moves mob away");
+        ActiveProbe.recast(p,boots,EARTHQUAKE);
+        ActiveProbe.recast(p,boots,GROUNDSTOMP);
         p.motionY=0;
         MinecraftForge.EVENT_BUS.post(new LivingEvent.LivingJumpEvent(p));
         test(p.motionY>0.6,"Jump Boost changes actual vertical velocity");
@@ -317,6 +338,7 @@ public final class UpgradeProbe {
             "Fall protection charges for actual distance: "+fall.isCanceled()+" RF="+rf(boots)+" baseline="+baseline.distance);
         ItemStack legs=equip(1,"leggings");
         test(GearEffects.invoke(p,legs,DECOY) && rf(legs)==495000,"Decoy starts and spends RF");
+        ActiveProbe.recast(p,legs,DECOY);
         GearEffects.Decoy decoy=null;
         for(Object d:w.getEntitiesWithinAABB(GearEffects.Decoy.class,p.boundingBox.expand(1,1,1)))decoy=(GearEffects.Decoy)d;
         if(decoy!=null) {
@@ -341,11 +363,15 @@ public final class UpgradeProbe {
             int old=rf(s);
             ForgeEventFactory.onPlayerInteract(p,Action.RIGHT_CLICK_AIR,0,0,0,-1,w);
             test(Scans.current(p,s)==a && rf(s)==old-a.energy,"Air interaction selects "+a+" on fully upgraded "+id);
+            ActiveProbe.denied(p,s,a,"second scan in ten-tick lock");
         }
         ItemStack sword=p.getHeldItem();
+        p.setHealth(p.getMaxHealth());
+        ActiveProbe.denied(p,sword,CAUTERIZEWOUNDS,"full health");
         p.setHealth(p.getMaxHealth()-7);
         float before=p.getHealth();
         test(GearEffects.invoke(p,sword,CAUTERIZEWOUNDS) && p.getHealth()==before+6,"Cauterize Wounds heals six points");
+        ActiveProbe.recast(p,sword,CAUTERIZEWOUNDS);
         EntityPig victim=new EntityPig(w);
         ArrayList<EntityItem> drops=new ArrayList<>();
         drops.add(new EntityItem(w,p.posX,p.posY,p.posZ,new ItemStack(Items.porkchop,2)));
@@ -368,6 +394,33 @@ public final class UpgradeProbe {
              ore.isEmpty() && rf(pick)==499850,"Smelter then Drop Teleport delivers three cooked drops exactly once: recipe="
              +metal+" linked="+Abilities.tag(pick).hasKey("JdtDestination")+" chest="+received+" left="+ore+" RF="+rf(pick));
         w.setBlockToAir(x-2,y,z);
+        for(net.minecraft.block.Block block:new net.minecraft.block.Block[]{FieldProbe.compressedChest(),Blocks.furnace}) {
+            w.setBlock(x-2,y,z,block);
+            IInventory box=(IInventory)w.getTileEntity(x-2,y,z);
+            p.setSneaking(true);
+            ForgeEventFactory.onPlayerInteract(p,Action.RIGHT_CLICK_BLOCK,x-2,y,z,1,w);
+            p.setSneaking(false);
+            ore.clear();ore.add(new ItemStack(Items.stick,3));
+            int power=rf(pick);
+            MinecraftForge.EVENT_BUS.post(new BlockEvent.HarvestDropsEvent(x,y,z-1,w,Blocks.stone,0,0,1,ore,p,false));
+            test(ore.isEmpty() && box.getStackInSlot(0)!=null && box.getStackInSlot(0).stackSize==3 && rf(pick)==power-100,
+                "P1-16 bind top and deliver "+block.getClass().getSimpleName());
+            if (block==Blocks.furnace) {
+                box.getStackInSlot(0).stackSize=64;
+                ore.add(new ItemStack(Items.stick));power=rf(pick);
+                MinecraftForge.EVENT_BUS.post(new BlockEvent.HarvestDropsEvent(x,y,z-1,w,Blocks.stone,0,0,1,ore,p,false));
+                test(ore.size()==1 && rf(pick)==power,"P1-16 full slot free");
+                ore.clear();
+                p.setSneaking(true);
+                ForgeEventFactory.onPlayerInteract(p,Action.RIGHT_CLICK_BLOCK,x-2,y,z,0,w);
+                p.setSneaking(false);
+                power=rf(pick);
+                ore.add(new ItemStack(Items.apple));
+                MinecraftForge.EVENT_BUS.post(new BlockEvent.HarvestDropsEvent(x,y,z-1,w,Blocks.stone,0,0,1,ore,p,false));
+                test(ore.size()==1 && rf(pick)==power,"P1-16 denied face free");
+            }
+            w.setBlockToAir(x-2,y,z);
+        }
     }
     private void arrows(){
         ItemStack bow=hold("bow_eclipsealloy");
@@ -386,6 +439,7 @@ public final class UpgradeProbe {
         NBTTagCompound n=a.getEntityData().getCompoundTag("JdtArrow");
         test(n.getBoolean("phase") && n.getBoolean("home") && a.getDamage()==20 && n.getInteger("chain")==10
              && Abilities.remaining(bow,EPICARROW,w.getTotalWorldTime())==2400,"Epic, homing and phasing arrow launch");
+        ActiveProbe.recast(p,bow,EPICARROW);
         test(n.getBoolean("direct") && n.getBoolean("splash") && n.getBoolean("linger")
             && new BowSlots(bow).getStackInSlot(0).getTagCompound().getInteger("JdtPotionMB")==150 && rf(bow)==346700,
             "Potion arrow, Splash and Lingering consume 100 mB per canister and correct RF");

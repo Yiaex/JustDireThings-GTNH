@@ -19,6 +19,8 @@ Walk through walls
 
 <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
 
+Face a thin wall and walk into it, or sneak against it. The exit needs a floor and headroom. Bedrock, machines, protected cells and liquids block the move. Each successful crossing costs 50,000 RF.
+
 ---
 
 <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrades](upgrades.md)  ·  [Home](index.md)

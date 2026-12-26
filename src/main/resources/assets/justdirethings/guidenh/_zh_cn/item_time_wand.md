@@ -38,6 +38,8 @@ item_id: "justdirethings:time_wand"
 
 普通模组机器会多次运行，可能更快消耗燃料或能量。作物按随机刻生长，实际时间会浮动。导线、仓室和 AE 网络不接受加速。高负载时实际倍率受每刻耗时限制。
 
+表中列出默认倍率。手杖提示会显示服务器允许的最高倍率和模拟玩家策略。
+
 ---
 
 <ItemImage id="justdirethings:voidshift_wand" scale="1" /> [物品](items.md)  ·  [返回首页](index.md)

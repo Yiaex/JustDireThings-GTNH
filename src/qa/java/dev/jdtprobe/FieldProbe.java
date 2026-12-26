@@ -60,7 +60,7 @@ final class FieldProbe {
         old=p.getHeldItem();
         armor=p.inventory.armorInventory.clone();
     }
-    private static Block compressedChest() {
+    static Block compressedChest() {
         for (Object entry:Block.blockRegistry) {
             Block b=(Block)entry;
             if (b.getClass().getName().equals("wanion.avaritiaddons.block.chest.compressed.BlockCompressedChest")) return b;

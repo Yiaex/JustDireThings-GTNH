@@ -11,6 +11,8 @@ item_id: "justdirethings:droppert2"
 
 <ItemImage id="justdirethings:droppert2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:droppert2">Show recipes in NEI</NeiRecipeLink>
 
+The top left button sets pickup delay. Default 10 ticks, 0 allows immediate pickup, 20 is about one second. Left/right click to adjust. Hold Shift for steps of 10.
+
 Set the amount and choose whether to drop or throw the stack. Rotate the machine to change the direction.
 
 ## Check the setup

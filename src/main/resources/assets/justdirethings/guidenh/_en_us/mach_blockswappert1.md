@@ -11,6 +11,8 @@ item_id: "justdirethings:blockswappert1"
 
 <ItemImage id="justdirethings:blockswappert1" scale="2" />  ·  <NeiRecipeLink id="justdirethings:blockswappert1">Show recipes in NEI</NeiRecipeLink>
 
+In entity or mixed mode press E to choose mobs, hostile, friendly, young, adult or items. Each end selects its own targets. Items must be unowned and stay in the same dimension. Hover over the link button to check size or loading issues.
+
 Sneak and use a Ferricore wrench on each of two swappers of the same tier. Use matching X, Y and Z lengths. Trigger one side with a redstone pulse. Both areas must be loaded and editable. Simple blocks and time crystals can move across dimensions. Mob exchange is limited to the same dimension. Inventories and network machines are protected.
 
 ## Check the setup

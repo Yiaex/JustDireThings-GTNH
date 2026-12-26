@@ -9,6 +9,13 @@ import net.minecraftforge.common.config.Configuration;
 
 public final class PortConfig {
     private PortConfig() {}
+    public static Set<String> friendlyForms, hostileForms, directedForms, capturable;
+    private static Set<String> ids(Configuration cfg,String key,String defaults,String comment) {
+        Set<String> ids=new java.util.LinkedHashSet<>();
+        for (String id:cfg.getStringList(key,"creatures",defaults.split(","),comment))
+            if (!id.trim().isEmpty()) ids.add(id.trim());
+        return Collections.unmodifiableSet(ids);
+    }
     public static float deathChance;
     public static boolean showCooldowns;
     public static int overlayX, overlayY;
@@ -23,6 +30,12 @@ public final class PortConfig {
     public static void read(File file) {
         Configuration cfg = new Configuration(file);
         cfg.load();
+        Balance.read(cfg);
+        String friendly="Pig,Sheep,Cow,Chicken,MushroomCow", hostile="Skeleton,Zombie,Spider,Creeper,Enderman,Blaze,Witch";
+        friendlyForms=ids(cfg,"friendlyForms",friendly,"Random friendly pool. Exact EntityList IDs.");
+        hostileForms=ids(cfg,"hostileForms",hostile,"Random hostile pool. Exact EntityList IDs.");
+        directedForms=ids(cfg,"directedForms",friendly+","+hostile,"Forms that may be sampled for directed polymorph.");
+        capturable=ids(cfg,"capture","*","Exact EntityList IDs or * for all otherwise safe mobs. Does not block release of old captures.");
         showCooldowns = cfg.getBoolean("showCooldowns","client",true,"Show the JDT ability cooldown icons.");
         overlayX = cfg.getInt("overlayX","client",91,-500,500,"Pixels left of the screen center.");
         overlayY = cfg.getInt("overlayY","client",70,0,500,"Pixels from the bottom of the screen.");

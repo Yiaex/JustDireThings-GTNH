@@ -19,6 +19,8 @@ Built In Elytra
 
 <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrade Basics](upgrade_basics.md)
 
+Hold forward while descending. Pitch down to dive or pull up to slow your descent. Sneaking, landing and entering water end the glide.
+
 ---
 
 <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [Upgrades](upgrades.md)  ·  [Home](index.md)

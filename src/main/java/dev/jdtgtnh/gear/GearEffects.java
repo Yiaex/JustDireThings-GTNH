@@ -1,5 +1,6 @@
 package dev.jdtgtnh.gear;
 
+import dev.jdtgtnh.world.Claims;
 import java.util.List;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -108,6 +109,7 @@ public final class GearEffects {
             case CAUTERIZEWOUNDS:
                 if (p.getHealth()>=p.getMaxHealth() || !spend(p,s,a)) return false;
                 p.heal(6F);
+                spark(p,s,a);
                 w.playSoundAtEntity(p,JdtSounds.CAUTERIZE,1F,1F);
                 break;
             case INVULNERABILITY:
@@ -127,7 +129,7 @@ public final class GearEffects {
                     mob.velocityChanged=true;
                 }
                 w.playSoundAtEntity(p,JdtSounds.STOMP,0.5F,1F);
-                if (w instanceof WorldServer) ((WorldServer)w).func_147487_a("cloud",p.posX,p.posY,p.posZ,20,0.5,0.2,0.5,0);
+                if (Abilities.visual(s,a) && w instanceof WorldServer) ((WorldServer)w).func_147487_a("cloud",p.posX,p.posY,p.posZ,20,0.5,0.2,0.5,0);
                 break;
             case STUPEFY: {
                 EntityLiving mob=look(p,32);
@@ -136,7 +138,7 @@ public final class GearEffects {
                 Abilities.tag(s).setString("JdtForget",mob.getUniqueID().toString());
                 Abilities.tag(s).setLong("JdtForgetUntil",now+100);
                 clearTarget(mob);
-                particles(mob,"cloud");
+                if (Abilities.visual(s,a)) particles(mob,"cloud");
                 w.playSoundAtEntity(p,JdtSounds.FORGET,0.5F,0.75F);
                 message(p,"forgot",mob.getCommandSenderName());
                 return true;
@@ -171,7 +173,7 @@ public final class GearEffects {
                     if (!eligible(m) || frozen(m) || a==EARTHQUAKE && !m.onGround) continue;
                     // Special Mobs / Infernal Mobs name hostile variants automatically.
                     // A name alone must not make those mobs immune to the helmet.
-                    if (a==NOAI && (m instanceof EntityVillager || m.hasCustomNameTag() && !(m instanceof IMob))) continue;
+                    if (a==NOAI && (!Claims.mayDisable(p,m) || m instanceof EntityVillager || m.hasCustomNameTag() && !(m instanceof IMob))) continue;
                     if (!Abilities.use(s,p,a,false)) break;
                     if (a==EARTHQUAKE) m.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id,200,3));
                     else {
@@ -181,8 +183,10 @@ public final class GearEffects {
                         m.moveForward=m.moveStrafing=0;
                         m.velocityChanged=true;
                     }
-                    particles(m,"fireworksSpark");
-                    particles(m,"enchantmenttable");
+                    if (Abilities.visual(s,a)) {
+                        particles(m,"fireworksSpark");
+                        particles(m,"enchantmenttable");
+                    }
                     ++count;
                 }
                 if (count==0) {message(p,"no_targets");return false;}
@@ -239,6 +243,10 @@ public final class GearEffects {
             ((EntityCreature)m).setPathToEntity(null);
         }
         m.getNavigator().clearPathEntity();
+    }
+    public static void spark(net.minecraft.entity.Entity e,ItemStack s,Ability a) {
+        if (Abilities.visual(s,a) && e.worldObj instanceof WorldServer) ((WorldServer)e.worldObj).func_147487_a(
+            "spell",e.posX,e.posY+0.6,e.posZ,6,0.25,0.4,0.25,0.02);
     }
     private static void particles(EntityLiving m,String type) {
         if (m.worldObj instanceof WorldServer) ((WorldServer)m.worldObj).func_147487_a(

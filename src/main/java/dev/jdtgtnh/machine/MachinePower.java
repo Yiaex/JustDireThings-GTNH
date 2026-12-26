@@ -1,5 +1,7 @@
 package dev.jdtgtnh.machine;
 
+import dev.jdtgtnh.Balance;
+
 import cofh.api.energy.IEnergyContainerItem;
 import cofh.api.energy.IEnergyReceiver;
 import dev.jdtgtnh.Content;
@@ -32,7 +34,7 @@ public final class MachinePower {
     }
     static void generator(MachineTile m, boolean enabled) {
         if (m.kind == FUEL_GENERATOR && m.getWorld().getTotalWorldTime() % 10 == 0) TankIO.slot(m);
-        int limit = m.kind == GENERATOR ? 1000 : 5000;
+        int limit = m.kind == GENERATOR ? Balance.OUTPUT.get() : Balance.LIQUID_OUTPUT.get();
         if (enabled && m.rf < m.kind.capacity) {
             if (m.kind == GENERATOR && m.burning == 0) start(m);
             if (m.kind == FUEL_GENERATOR) {
@@ -46,7 +48,7 @@ public final class MachinePower {
                     }
                 }
             } else if (m.burning > 0) {
-                int made = Math.min(Math.min(m.burning,60*m.burnMultiplier), m.kind.capacity-m.rf);
+                int made = Math.min(Math.min(m.burning,Balance.FUEL.get()*Balance.SPEED.get()*m.burnMultiplier), m.kind.capacity-m.rf);
                 m.rf += made;
                 m.burning -= made;
                 m.onWork();
@@ -66,12 +68,12 @@ public final class MachinePower {
         ItemStack fuel = m.getStackInSlot(0);
         if (fuel == null) return;
         int ticks = TileEntityFurnace.getItemBurnTime(fuel);
-        if (ticks <= 0 || ticks > Integer.MAX_VALUE / 15) return;
+        if (ticks <= 0 || ticks > Integer.MAX_VALUE / Balance.FUEL.get()) return;
         ItemStack unit = fuel.copy();
         unit.stackSize = 1;
         ItemStack leftover = unit.getItem().getContainerItem(unit);
         if (leftover != null && fuel.stackSize > 1) return;
-        m.burning = ticks * 15;
+        m.burning = ticks * Balance.FUEL.get();
         m.burnMultiplier = multiplier(unit);
         m.decrStackSize(0,1);
         if (leftover != null) m.setInventorySlotContents(0,leftover);
@@ -90,22 +92,46 @@ public final class MachinePower {
         int moved = Settings.clamp(sink.receiveEnergy(side,max,false),max);
         return (moved * 100 + 99 - distance) / (100-distance);
     }
+    // One short trail per transmitter every five ticks, only on real delivery.
+    private static void trail(MachineTile m,double x,double y,double z) {
+        World w=m.getWorld();
+        if (!m.settings.particles || !(w instanceof net.minecraft.world.WorldServer)
+                || w.getTotalWorldTime()%5!=0 || m.lastTrail==w.getTotalWorldTime()) return;
+        m.lastTrail=w.getTotalWorldTime();
+        ((net.minecraft.world.WorldServer)w).func_147487_a("enchantmenttable",x,y,z,0,
+            m.xCoord+0.5-x,m.yCoord+0.5-y,m.zCoord+0.5-z,1);
+    }
     static void transmit(MachineTile m) {
-        int budget = Math.min(1000,m.rf);
-        if (budget <= 0) return;
-        int sent = charge(m.getStackInSlot(0),budget);
-        Settings s = m.settings;
-        World w = m.getWorld();
+        Settings s=m.settings;
+        World w=m.getWorld();
+        long now=w.getTotalWorldTime();
+        if (m.txTick==now) return;
+        m.txTick=now;
+        ItemStack battery=m.getStackInSlot(0);
+        if (s.discharge && battery!=null && battery.getItem() instanceof IEnergyContainerItem) {
+            int limit=Math.min(Balance.TRANSFER.get(),m.kind.capacity-m.rf);
+            if (limit>0) {
+                int got=Settings.clamp(((IEnergyContainerItem)battery.getItem()).extractEnergy(battery,limit,false),limit);
+                if (got>0) {m.rf+=got;m.markDirty();}
+            }
+        }
+        int budget=Math.min(Balance.TRANSFER.get(),m.rf);
+        if (budget<=0) return;
+        int sent=s.discharge?0:charge(battery,budget);
+        MachineTile peer=null;
+        int distance=0;
         if (sent < budget && w.getTotalWorldTime() % 5 == 0) {
             for (Object o : w.getEntitiesWithinAABB(EntityPlayer.class,m.area())) {
                 EntityPlayer p = (EntityPlayer)o;
                 if (s.ownerOnly && !m.isOwner(p)) continue;
+                int before=sent;
                 for (int i=0;i<p.inventory.getSizeInventory() && sent<budget;i++) {
                     int used = charge(p.inventory.getStackInSlot(i),budget-sent);
                     if (used > 0) p.inventory.markDirty();
                     sent += used;
                 }
                 if (sent<budget) sent+=dev.jdtgtnh.integration.Accessories.charge(p,null,budget-sent);
+                if (sent>before) trail(m,p.posX,p.posY+1,p.posZ);
             }
         }
         for (int k = 0; k < Math.min(s.volume(),64) && sent < budget; k++) {
@@ -117,9 +143,32 @@ public final class MachinePower {
             if (dist < 1) continue;
             int x=m.xCoord+dx, y=m.yCoord+dy, z=m.zCoord+dz;
             if (!WorldAccess.loaded(w,x,y,z) || !(w.getTileEntity(x,y,z) instanceof IEnergyReceiver)) continue;
+            TileEntity tile=w.getTileEntity(x,y,z);
+            if (tile instanceof MachineTile && ((MachineTile)tile).kind==TRANSMITTER) {
+                MachineTile other=(MachineTile)tile;
+                if (s.balance && other.settings.balance && !other.isInvalid() && other.balancedAt!=now
+                    && m.owner!=null && m.owner.equals(other.owner) && (peer==null || other.rf<peer.rf)
+                    && dev.jdtgtnh.world.Claims.permits(w,x,y,z,m.owner)) {
+                    peer=other;distance=Math.min(100,dist*Balance.LOSS.get());
+                }
+                continue;
+            }
             for (ForgeDirection face : ForgeDirection.VALID_DIRECTIONS) {
-                int used = deliver(m,x,y,z,face,budget-sent,dist);
-                if (used > 0) { sent += used; break; }
+                int used = deliver(m,x,y,z,face,budget-sent,dist*Balance.LOSS.get());
+                if (used > 0) { sent += used; trail(m,x+0.5,y+0.5,z+0.5); break; }
+            }
+        }
+        // Serve loads first. A node participates in at most one balancing edge per tick.
+        if (peer!=null && m.balancedAt!=now && sent<budget) {
+            int offer=Math.min(budget-sent,(m.rf-sent-peer.rf)/2);
+            int net=offer*(100-distance)/100;
+            if (net>0) {
+                int moved=peer.receiveEnergy(ForgeDirection.UNKNOWN,net,false);
+                if (moved>0) {
+                    trail(m,peer.xCoord+0.5,peer.yCoord+0.5,peer.zCoord+0.5);
+                    sent+=(moved*100+99-distance)/(100-distance);
+                    m.balancedAt=peer.balancedAt=now;
+                }
             }
         }
         if (sent > 0) { m.rf-=sent; m.onWork(); }

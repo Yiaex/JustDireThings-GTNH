@@ -61,14 +61,14 @@ TEXT = {
         "Sneak and use a Ferricore wrench on each of two swappers of the same tier. Use matching X, Y and Z lengths. Trigger one side with a redstone pulse. Both areas must be loaded and editable. Simple blocks and time crystals can move across dimensions. Mob exchange is limited to the same dimension. Inventories and network machines are protected.",
         "用核源铁扳手潜行右击两台同级替换器配对。两端设置相同的 X、Y、Z 尺寸，在一侧给红石脉冲。两端必须已加载且允许修改。普通方块和时间水晶可跨维交换，生物只在同维交换。带库存的方块和网络机器受到保护。"),
     "mach_player_accessor": (
-        "Only the owner can configure access. Automation starts locked. Choose hotbar, backpack, all 36 main slots or insert only. Access stops while the owner is offline.",
-        "仅物主能配置，默认关闭物流访问。可开放快捷栏、背包、全部 36 格，或只允许放入。物主离线时停止访问。"),
+        "Only the owner can configure the six faces. Each starts locked. Choose hotbar, backpack, all 36 slots, insert only or armor. The top left button resets all faces. The top right restricts access to the same dimension. Access stops on death or logout. The offhand stays private. Check adjacent pipes before enabling.",
+        "只有物主能配置。六面初始关闭，逐面选择快捷栏、背包、全部 36 格、仅放入或盔甲。左上按钮重置六面，右上按钮切换同维度限制。物主死亡或离线时暂停，副手不开放。授权前先检查相邻管道。"),
     "mach_inventoryholder": (
         "Use the swap button to exchange the hotbar or the full inventory, including the four armor slots. The Backhand slot stays with you.",
         "用交换按钮切换快捷栏，或一次交换全部 36 格与四件盔甲。Backhand 副手槽保持原样。"),
     "mach_experienceholder": (
-        "Store XP in liquid form at 20 mB per point. Buttons move 100 XP at a time or transfer all available points. Choose orb collection or keep level mode.",
-        "每点经验按 20 mB 存为液体。按钮可以一次转移 100 点或全部经验。可在收集经验球与保持等级之间切换。"),
+        "20 mB stores one XP point. Transfer 100 or all points manually. O controls orbs and P controls particles independently. Enable level adjustment and set a target. Only the owner is affected by default. Ask nearby survival players before enabling public mode.",
+        "20 mB 兑换 1 点经验。按钮可存取 100 点或全部。O 单独控制经验球，P 控制粒子。开启调级后用数字设置目标等级，默认只调整物主。切换到所有人会影响范围内其他生存玩家，请先取得同意。"),
     "mach_generatort1": (
         "Place furnace fuel in the upper slot. Each tick of burn time yields 15 RF. Ordinary fuel delivers 60 RF/t. Special coal delivers 120, 240, 480 or 960 RF/t by tier. Use the lower slot for rechargeable items.",
         "上方放熔炉燃料，每刻燃烧时间提供 15 RF。普通燃料每刻产出 60 RF，四阶特化煤分别为 120、240、480、960 RF/t。下方可放充电物品。"),
@@ -76,8 +76,8 @@ TEXT = {
         "Supply refined liquid fuel by pipe or container. The generator converts 1 mB per active tick if the output fits. Charge RF items or connect an adjacent energy receiver.",
         "用管道或容器加入精炼燃液。储能空间充足时每刻消耗 1 mB。可给物品充电，也可向相邻设备供能。"),
     "paradox": (
-        "Capture an area, then start restoration from the original machine. Each successful restoration uses 250,000 RF and 50 mB of time fluid. A target must still be empty and inside the current area. Only selected simple blocks and common mobs are eligible. Inventory contents, machine NBT and named creatures are excluded.\n\nAt 100% instability the machine pauses for 1,200 ticks to cool down.",
-        "先保存范围内的快照，再由原位置的机器启动恢复。每次成功恢复消耗 250000 RF 和 50 mB 时间流体。目标必须仍为空位，且在当前范围内。只支持选定的普通方块和常见生物，排除库存、机器数据及命名生物。\n\n不稳定度达到 100% 时机器停机冷却 1200 刻。"),
+        "Capture an area, then start restoration from the original machine. By default, each successful restoration uses 250,000 RF and 50 mB of time fluid. A target must still be empty and inside the current area. Only vanilla coal, iron, gold, diamond, emerald, lapis, redstone and quartz ores and selected unnamed mobs are eligible. GT ores, clusters, storage blocks and machines are excluded. Restart restoration if loading an older snapshot removed ineligible entries.\n\nAt 100% instability the machine pauses for 1,200 ticks to cool down.",
+        "先保存范围内的快照，再由原位置的机器启动恢复。默认每次成功恢复消耗 250000 RF 和 50 mB 时间流体。目标必须仍为空位，且在当前范围内。仅恢复原版煤、铁、金、钻石、绿宝石、青金石、红石和下界石英矿石，以及部分未命名的常见生物。GT 矿石、矿簇、储存块和机器不参与恢复。升级后旧快照会过滤不支持的记录，若在恢复中发生过滤，请重新启动恢复。\n\n不稳定度达到 100% 时机器停机冷却 1200 刻。"),
     "item_portal_gun": (
         "Right-click to fire the two ends in turn. Each shot costs 1,000 RF. Sneak and right-click to close both endpoints.",
         "右击交替放置两端，每次发射消耗 1000 RF。潜行右击同时关闭两端。"),
@@ -94,8 +94,8 @@ TEXT = {
 
 TEXT.update({
     "sensor": (
-        "Select block, air, dropped item, player, hostile mob, friendly mob or liquid. Set a threshold from 1 to 15. When the count reaches the threshold the sensor emits a full redstone signal.",
-        "选择方块、空气、掉落物、玩家、敌对生物、友好生物或流体。阈值可设为 1 到 15。数量达到阈值后输出满强度红石信号。"),
+        "Select blocks, air, item entities, players, hostile mobs, friendly mobs, fluids, children or adults. Compare the count against 0–999 using at least, above, below or equal. A match gives 15, otherwise 0. S+ also powers adjacent blocks. Filter liquids by source or flowing state.",
+        "按目标切换方块、空气、掉落物、玩家、敌对、友好、流体、幼体或成年。左上选择达到、大于、小于或等于，阈值为 0～999。按掉落物实体计数。满足时输出 15，否则为 0。S+ 同时输出强信号。流体可选全部、源或流动。"),
     "breaker": (
         "Supply the right tool for the target. The breaker uses a simulated player and respects harvest level and protection checks. Tools take wear or use RF. The GTNH 2.9.2 tool blacklist disables vanilla iron pickaxes. Use a Tinkers' steel pickaxe or a Ferricore pickaxe. Waila explains a stalled break.",
         "放入适合目标的工具。破坏器使用模拟玩家，检查采掘等级与权限。工具消耗耐久或 RF。GTNH 2.9.2 的工具黑名单禁用了原版铁镐。可用匠魂钢镐或核源铁镐，停工时查看 Waila 提示。"),

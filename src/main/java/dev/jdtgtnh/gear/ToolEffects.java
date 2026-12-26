@@ -1,5 +1,6 @@
 package dev.jdtgtnh.gear;
 
+import dev.jdtgtnh.world.Claims;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -25,7 +26,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.tileentity.TileEntityChest;
+import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -216,11 +217,15 @@ public final class ToolEffects {
         if (!Gear.isTool(s) || p instanceof FakePlayer || !Gear.enabled(s) || p.capabilities.isCreativeMode && e.action==PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) return;
         if (e.action==PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK && p.isSneaking() && Abilities.active(s,DROPTELEPORT)) {
             TileEntity target=e.world.getTileEntity(e.x,e.y,e.z);
-            if (!(target instanceof TileEntityChest) || !((TileEntityChest)target).isUseableByPlayer(p)
-                    || !e.world.canMineBlock(p,e.x,e.y,e.z)) return;
+            if (!(target instanceof IInventory) || target.isInvalid() || e.face<0 || e.face>=6
+                    || !((IInventory)target).isUseableByPlayer(p)
+                    || target instanceof ISidedInventory && ((ISidedInventory)target).getSlotsForFace(e.face).length==0
+                    || !e.world.canMineBlock(p,e.x,e.y,e.z) || !Claims.permits(e.world,e.x,e.y,e.z,p.getUniqueID())) return;
             e.setCanceled(true);
             if (e.world.isRemote) return;
             NBTTagCompound loc=Travel.position(e.world,e.x,e.y,e.z);
+            loc.setInteger("side",e.face);
+            loc.setString("block",String.valueOf(net.minecraft.block.Block.blockRegistry.getNameForObject(target.getBlockType())));
             loc.setString("owner",p.getUniqueID().toString());
             NBTTagCompound n=Abilities.tag(s);
             if (loc.equals(n.getCompoundTag(DEST))) {
@@ -255,7 +260,9 @@ public final class ToolEffects {
         if (w==null) return null;
         int x=(int)loc.getDouble("x"),y=(int)loc.getDouble("y"),z=(int)loc.getDouble("z");
         TileEntity tile=w.getTileEntity(x,y,z);
-        return tile instanceof TileEntityChest && !tile.isInvalid() && w.canMineBlock(p,x,y,z)?(IInventory)tile:null;
+        if (loc.hasKey("block") && (tile==null || !loc.getString("block").equals(net.minecraft.block.Block.blockRegistry.getNameForObject(tile.getBlockType())))) return null;
+        if (tile instanceof dev.jdtgtnh.machine.MachineTile && !((dev.jdtgtnh.machine.MachineTile)tile).isOwner(p)) return null;
+        return tile instanceof IInventory && !tile.isInvalid() && Claims.permits(w,x,y,z,p.getUniqueID()) && w.canMineBlock(p,x,y,z)?(IInventory)tile:null;
     }
     static ItemStack process(EntityPlayer p,ItemStack tool,ItemStack in,Ability heat,IInventory dest) {
         if (in==null || in.stackSize<=0) return null;
@@ -264,12 +271,16 @@ public final class ToolEffects {
             ItemStack next=FurnaceRecipes.instance().getSmeltingResult(in);
             if (next!=null && next.stackSize>0 && (long)next.stackSize*in.stackSize<=next.getMaxStackSize()
                     && Abilities.use(tool,p,heat,false)) {
+                GearEffects.spark(p,tool,heat);
                 out=next.copy();
                 out.stackSize*=in.stackSize;
             }
         }
         if (dest!=null && Abilities.use(tool,p,DROPTELEPORT,true)) {
-            ItemStack rest=InventoryTile.put(dest,out,true);
+            NBTTagCompound loc=tool.getTagCompound().getCompoundTag(DEST);
+            int side=loc.hasKey("side")?loc.getInteger("side"):1;
+            if (side<0 || side>=6) return out;
+            ItemStack rest=dev.jdtgtnh.machine.MachineActions.insert(dest,out,side);
             if (rest==null || rest.stackSize<out.stackSize) Abilities.use(tool,p,DROPTELEPORT,false);
             return rest;
         }

@@ -32,7 +32,7 @@ public final class Experience {
         if (p instanceof EntityPlayerMP) ((EntityPlayerMP)p).setPlayerHealthUpdated();
     }
     public static boolean transfer(MachineTile t, EntityPlayer p, int request) {
-        if (t.kind != MachineKind.XP || request == 0 || p.worldObj.isRemote) return false;
+        if (t.kind != MachineKind.XP || request == 0 || p.worldObj.isRemote || p.worldObj!=t.getWorld() || !p.isEntityAlive() || p instanceof net.minecraftforge.common.util.FakePlayer) return false;
         int held = total(p);
         if (held < 0) return false;
         if (request > 0) {
@@ -41,8 +41,8 @@ public final class Experience {
             t.fill(ForgeDirection.UNKNOWN,new FluidStack(Fluids.TYPES.get("xp"),n*MB_PER_POINT),true);
             set(p,held-n);
         } else {
-            int n = Math.min(-request,t.tank.getFluidAmount()/MB_PER_POINT);
-            if (n <= 0 || held > Integer.MAX_VALUE - n) return false;
+            int n = (int)Math.min(-(long)request,t.tank.getFluidAmount()/MB_PER_POINT);
+            if (n <= 0 || held > 825L+19971L*(124+7*19970)/2-1-n) return false;
             t.drain(ForgeDirection.UNKNOWN,n*MB_PER_POINT,true);
             set(p,held+n);
         }
@@ -50,7 +50,7 @@ public final class Experience {
     }
     static boolean collect(MachineTile m) {
         boolean changed = false;
-        for (Object obj : m.getWorld().getEntitiesWithinAABB(EntityXPOrb.class,m.area())) {
+        if (m.settings.orbs) for (Object obj : m.getWorld().getEntitiesWithinAABB(EntityXPOrb.class,m.area())) {
             EntityXPOrb orb = (EntityXPOrb)obj;
             int amount = orb.getXpValue();
             if (orb.isDead || amount < 1 || amount > (m.kind.tank-m.tank.getFluidAmount())/MB_PER_POINT) continue;
@@ -63,7 +63,7 @@ public final class Experience {
         if (m.settings.mode == 1) {
             for (Object obj : m.getWorld().getEntitiesWithinAABB(EntityPlayer.class,m.area())) {
                 EntityPlayer player = (EntityPlayer)obj;
-                if (!m.isOwner(player) || player.capabilities.isCreativeMode) continue;
+                if (m.settings.ownerOnly && !m.isOwner(player) || player.capabilities.isCreativeMode || !player.isEntityAlive()) continue;
                 int n = total(player);
                 int level = m.settings.amount;
                 int target = 0;
@@ -71,6 +71,8 @@ public final class Experience {
                 if (n >= 0) changed |= transfer(m,player,n-target);
             }
         }
+        if (changed && m.settings.particles) ((net.minecraft.world.WorldServer)m.getWorld()).func_147487_a(
+            "happyVillager",m.xCoord+0.5,m.yCoord+1.1,m.zCoord+0.5,4,0.25,0.1,0.25,0);
         return changed;
     }
 }

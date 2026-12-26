@@ -11,6 +11,8 @@ item_id: "justdirethings:droppert2"
 
 <ItemImage id="justdirethings:droppert2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:droppert2">在 NEI 中查看配方</NeiRecipeLink>
 
+左上角设置拾取延迟，默认 10 刻。设为 0 可立即拾取，20 刻约一秒。左键增加，右键减少，按住 Shift 以 10 刻为单位。
+
 设置每次的物品数量，在投放和抛出模式中选择。旋转机器可以改变方向。
 
 ## 运行检查

@@ -125,7 +125,7 @@ final class LiveUpgradeProbe {
             EntityArrow a=(EntityArrow)o;
             NBTTagCompound n=a.getEntityData().getCompoundTag("JdtArrow");
             if(a!=first && !a.isDead && a.shootingEntity==p && n.getInteger("chain")==9
-                    && n.getBoolean("hit"+struck.getEntityId()) && a.motionZ<0 && a.canBePickedUp==0) {
+                    && n.getBoolean("hit"+struck.getUniqueID()) && a.motionZ<0 && a.canBePickedUp==0) {
                 redirected++;
                 a.setDead();
             }

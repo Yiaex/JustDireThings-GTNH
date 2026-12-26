@@ -11,7 +11,9 @@ item_id: "justdirethings:polymorphic_wand_v2"
 
 <ItemImage id="justdirethings:polymorphic_wand_v2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:polymorphic_wand_v2">在 NEI 中查看配方</NeiRecipeLink>
 
-潜行点击记录形态。定向化形消耗 250 mB 和 50,000 RF，随机化形消耗 100 mB 和 1,000 RF。
+随机与定向化形分别受配置限制。带装备、自定义附加数据或药水状态的目标受到保护，替换失败不扣流体。
+
+潜行点击记录形态，右击化形。实际消耗以手杖上的服务器提示为准。
 
 <RecipeFor id="justdirethings:polymorphic_wand_v2" fallbackText="请通过 NEI 查看当前配方。" />
 

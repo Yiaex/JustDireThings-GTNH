@@ -1,5 +1,8 @@
 package dev.jdtgtnh.machine;
 
+import dev.jdtgtnh.Balance;
+
+import dev.jdtgtnh.world.Claims;
 import java.util.Arrays;
 import java.util.UUID;
 import cofh.api.energy.IEnergyContainerItem;
@@ -29,19 +32,67 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
     public MachineKind kind;
     public Settings settings;
     public FluidTank tank;
+    long lastTrail=Long.MIN_VALUE;
     public UUID owner;
+    // Render only a single untagged copy of each visible item. No templates or inventory NBT.
+    public final ItemStack[] appearance=new ItemStack[5];
+    public int skinEntity=-1;
+    private boolean updateAppearance() {
+        EntityPlayer player=owner==null?null:worldObj.getPlayerEntityByUUID(owner);
+        int id=player==null?-1:player.getEntityId();
+        boolean changed=id!=skinEntity;
+        skinEntity=id;
+        for (int i=0;i<5;i++) {
+            ItemStack item=getStackInSlot(i==0?settings.displaySlot:35+i), old=appearance[i];
+            if (item==null?old==null:old!=null && old.isItemEqual(item)) continue;
+            appearance[i]=item==null?null:new ItemStack(item.getItem(),1,item.getMetadata());
+            changed=true;
+        }
+        return changed;
+    }
+    private ItemStack[] samples;
+    public boolean pipes, manualFilter, localOnly;
+    // Zero means inherit the legacy common mode, 1..6 encode locked through armour.
+    public final int[] faces=new int[6];
+    public int mapping(int face) {
+        if (face<0 || face>=6) return 0;
+        return faces[face]==0 ? settings.mode : faces[face]-1;
+    }
+    public void remember(int i) {
+        samples[i]=slots[i]==null?null:slots[i].copy();
+        markDirty();
+    }
+    public int minimum(int i) {return samples[i]==null?0:samples[i].stackSize;}
+    boolean manual(int i,ItemStack stack) {
+        return !manualFilter || same(samples[i],stack);
+    }
+    ItemStack takeManual(int i,int count) {return super.decrStackSize(i,count);}
+    private boolean automation() {
+        return owner!=null && worldObj!=null && !worldObj.isRemote && !isInvalid()
+            && Claims.permits(worldObj,xCoord,yCoord,zCoord,owner);
+    }
     public int rf, signal, cursor, burning, burnMultiplier = 1;
     public boolean lit;
     public transient FakePlayer actor;
+    transient int heldTicks;
+    transient ItemStack held;
+    void cancelUse() {
+        held=null;
+        if (actor!=null) actor.clearItemInUse();
+    }
+    @Override public void onChunkUnload() {cancelUse();super.onChunkUnload();}
+    @Override public void invalidate() {cancelUse();super.invalidate();}
     transient int targetX, targetY, targetZ, targetState;
     transient float progress;
     transient String breakIssue;
     public String breakIssue() { return breakIssue; }
     public int[] partner = new int[0];
     public NBTTagCompound snapshot;
+    ParadoxField field;
     public int restoring, restorationDelay, instability, vent;
     private boolean lastPowered, pending, legacyCollector;
     private int cooldown, flash;
+    long txTick=Long.MIN_VALUE, balancedAt=Long.MIN_VALUE;
     private long lastSwap = Long.MIN_VALUE;
     private static final int[] EMPTY = new int[0];
 
@@ -52,6 +103,7 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
     }
     private void setup(MachineKind type) {
         kind = type;
+        samples=type==HOLDER?new ItemStack[40]:null;
         settings = new Settings(type);
         slots = new ItemStack[type.slots];
         tank = new FluidTank(type.tank);
@@ -75,13 +127,14 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
     }
     @Override @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
     public AxisAlignedBB getRenderBoundingBox() {
+        if (kind==HOLDER && settings.displayPlayer) return super.getRenderBoundingBox().expand(0.5,2,0.5);
         return settings.showArea ? area().union(super.getRenderBoundingBox()) : super.getRenderBoundingBox();
     }
-    public boolean isOwner(EntityPlayer p) { return p != null && (owner == null || owner.equals(p.getUniqueID())); }
+    public boolean isOwner(EntityPlayer p) { return p != null && (worldObj != null && worldObj.isRemote || p.getUniqueID().equals(owner)); }
     public boolean canConfigure(EntityPlayer p) {
         if (p == null || p instanceof FakePlayer || !isUseableByPlayer(p)) return false;
         if ((kind == ACCESSOR || kind == HOLDER || kind == PARADOX || kind.swapper() || kind == XP) && !isOwner(p)) return false;
-        return worldObj.isRemote || worldObj.canMineBlock(p,xCoord,yCoord,zCoord) && p.canPlayerEdit(xCoord,yCoord,zCoord,1,p.getHeldItem());
+        return worldObj.isRemote || Claims.permits(worldObj,xCoord,yCoord,zCoord,p.getUniqueID()) && worldObj.canMineBlock(p,xCoord,yCoord,zCoord) && p.canPlayerEdit(xCoord,yCoord,zCoord,1,p.getHeldItem());
     }
 
     public int[] address() { return new int[]{worldObj.provider.dimensionId, xCoord, yCoord, zCoord}; }
@@ -91,7 +144,7 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         return w != null && WorldAccess.loaded(w,pos[1],pos[2],pos[3]) ? MachineBlock.at(w,pos[1],pos[2],pos[3]) : null;
     }
     public boolean link(MachineTile other) {
-        if (other == null || other == this || other.kind != kind || !kind.swapper()) return false;
+        if (other == null || other == this || other.kind != kind || !java.util.Objects.equals(owner,other.owner) || !kind.swapper()) return false;
         unlink();
         other.unlink();
         partner = other.address();
@@ -108,16 +161,21 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
             t.partner = EMPTY;
             t.sync();
         }
-        markDirty();
+        sync();
     }
     boolean swapAllowed(MachineTile other) {
-        return other != null && other != this && other.kind == kind && Arrays.equals(other.partner,address())
+        return other != null && other != this && other.kind == kind && java.util.Objects.equals(owner,other.owner) && Arrays.equals(other.partner,address())
             && lastSwap != worldObj.getTotalWorldTime() && other.lastSwap != other.worldObj.getTotalWorldTime();
     }
     void swapped() { lastSwap = worldObj.getTotalWorldTime(); }
 
     @Override public void updateEntity() {
-        if (worldObj == null || worldObj.isRemote || isInvalid() || kind == HOLDER || kind == ACCESSOR) return;
+        if (worldObj == null || worldObj.isRemote || isInvalid() || kind == ACCESSOR) return;
+        if (kind==HOLDER) {
+            if (settings.displayPlayer && (worldObj.getTotalWorldTime()+xCoord+zCoord)%10==0 && updateAppearance())
+                worldObj.markBlockForUpdate(xCoord,yCoord,zCoord);
+            return;
+        }
         if (legacyCollector) {
             // Old placements used player yaw. Keep working attachments, repair the common
             // case of a misplaced device on a chest once, never redirect a new placement.
@@ -138,6 +196,10 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         boolean enabled = settings.redstone == 0 || settings.redstone == 1 && powered
             || settings.redstone == 2 && !powered || settings.redstone == 3 && pending;
         if (settings.redstone != 3) pending = false;
+        if (held!=null) {
+            if (enabled || settings.redstone==3) {MachinePlayer.advance(this);return;}
+            cancelUse();
+        }
         if (flash > 0 && --flash == 0 && lit) { lit = false; sync(); }
         if (kind.generator()) {
             MachinePower.generator(this, enabled);
@@ -167,6 +229,7 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         else markDirty();
     }
     public void reconfigure() {
+        cancelUse();
         breakIssue = null;
         progress = 0;
         settings.sanitize(kind);
@@ -185,49 +248,76 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
 
     // A newly placed accessor is closed. Owner chooses hotbar, pack, all, or insert-only.
     public EntityPlayer onlineOwner() {
-        if (worldObj == null || worldObj.isRemote || owner == null) return null;
+        if (worldObj == null || worldObj.isRemote || owner == null || !Balance.accessor(worldObj.provider.dimensionId)) return null;
         MinecraftServer server = MinecraftServer.getServer();
         if (server == null || server.getConfigurationManager() == null) return null;
         for (Object o : server.getConfigurationManager().playerEntityList) {
             EntityPlayer p = (EntityPlayer)o;
-            if (owner.equals(p.getUniqueID()) && !p.isDead && !(p instanceof FakePlayer)) return p;
+            if (owner.equals(p.getUniqueID()) && Balance.accessor(p.dimension) && !p.isDead && p.isEntityAlive() && (!localOnly || p.dimension==worldObj.provider.dimensionId) && !(p instanceof FakePlayer)) return p;
         }
         return null;
     }
-    private boolean visible(int i) {
-        return i >= 0 && i < 36 && (settings.mode == 1 && i < 9 || settings.mode == 2 && i >= 9 || settings.mode >= 3);
+    private static boolean maps(int mode,int i) {
+        if (i<0 || i>=40) return false;
+        if (i>=36) return mode==5;
+        return mode==1 && i<9 || mode==2 && i>=9 || mode==3 || mode==4;
     }
-    @Override public int getSizeInventory() { return kind == ACCESSOR && settings.mode != 0 && onlineOwner() != null ? 36 : slots.length; }
+    private boolean visible(int i,boolean take) {
+        for (int face=0;face<6;face++) {
+            int mode=mapping(face);
+            if ((!take || mode!=4) && maps(mode,i)) return true;
+        }
+        return false;
+    }
+    @Override public int getSizeInventory() {
+        if (kind!=ACCESSOR) return slots.length;
+        if (!automation() || onlineOwner()==null) return 0;
+        return visible(36,false)?40:visible(0,false)||visible(9,false)?36:0;
+    }
+    private static ItemStack playerSlot(EntityPlayer p,int i) {
+        return i<36?p.inventory.mainInventory[i]:p.inventory.armorInventory[i-36];
+    }
     @Override public ItemStack getStackInSlot(int i) {
-        if (kind != ACCESSOR) return super.getStackInSlot(i);
-        EntityPlayer p = visible(i) ? onlineOwner() : null;
-        return p == null ? null : p.inventory.getStackInSlot(i);
+        if (kind!=ACCESSOR) return super.getStackInSlot(i);
+        EntityPlayer p=visible(i,false) && automation()?onlineOwner():null;
+        return p==null?null:playerSlot(p,i);
     }
-    @Override public ItemStack decrStackSize(int i, int n) {
-        if (kind != ACCESSOR) return super.decrStackSize(i,n);
-        EntityPlayer p = visible(i) && settings.mode != 4 ? onlineOwner() : null;
-        if (p == null || n < 1) return null;
-        ItemStack result = p.inventory.decrStackSize(i,n);
+    @Override public ItemStack decrStackSize(int i,int n) {
+        if (kind==HOLDER) {
+            ItemStack here=getStackInSlot(i);
+            if (!canExtractItem(i,here,0)) return null;
+            return super.decrStackSize(i,Math.min(n,here.stackSize-minimum(i)));
+        }
+        if (kind!=ACCESSOR) return super.decrStackSize(i,n);
+        EntityPlayer p=visible(i,true) && automation()?onlineOwner():null;
+        if (p==null || n<1) return null;
+        ItemStack here=playerSlot(p,i);
+        if (here==null) return null;
+        ItemStack result=here.splitStack(Math.min(n,here.stackSize));
+        if (here.stackSize==0) setInventorySlotContents(i,null);
         p.inventory.markDirty();
         return result;
     }
-    @Override public void setInventorySlotContents(int i, ItemStack stack) {
-        if (kind != ACCESSOR) { super.setInventorySlotContents(i,stack); return; }
-        EntityPlayer p = visible(i) ? onlineOwner() : null;
-        if (p == null) return;
-        ItemStack before = p.inventory.getStackInSlot(i);
-        if (settings.mode == 4 && before != null && (!same(before,stack) || stack.stackSize < before.stackSize)) return;
-        if (stack != null && (stack.stackSize < 1 || stack.stackSize > stack.getMaxStackSize())) return;
-        p.inventory.setInventorySlotContents(i,stack);
+    @Override public void setInventorySlotContents(int i,ItemStack stack) {
+        if (kind!=ACCESSOR) {super.setInventorySlotContents(i,stack);return;}
+        EntityPlayer p=visible(i,false) && automation()?onlineOwner():null;
+        if (p==null) return;
+        ItemStack before=playerSlot(p,i);
+        if (!visible(i,true) && before!=null && (!same(before,stack) || stack.stackSize<before.stackSize)) return;
+        if (stack!=null && (!isItemValidForSlot(i,stack) || stack.stackSize<1 || stack.stackSize>stack.getMaxStackSize())) return;
+        if (i<36) p.inventory.mainInventory[i]=stack; else p.inventory.armorInventory[i-36]=stack;
         p.inventory.markDirty();
     }
     public boolean swapInventory(EntityPlayer p) {
         if (kind != HOLDER || !canConfigure(p)) return false;
         int n = settings.mode == 1 ? 9 : 40;
+        boolean changed=false;
         for (int i = 36; i < n; i++) {
             if (slots[i] != null && (slots[i].stackSize != 1 || !slots[i].getItem().isValidArmor(slots[i],39-i,p))) return false;
         }
         for (int i = 0; i < n; i++) {
+            if (manualFilter && (!manual(i,playerSlot(p,i)) || playerSlot(p,i).stackSize!=minimum(i))) continue;
+            changed=true;
             if (i>=36) {
                 // GTNH has an extra offhand slot. Never treat it as boots or overwrite it.
                 ItemStack prev=p.inventory.armorInventory[i-36];
@@ -239,32 +329,45 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
                 slots[i]=prev;
             }
         }
-        p.inventory.markDirty();
-        markDirty();
-        return true;
+        if (changed) {p.inventory.markDirty();markDirty();}
+        return changed;
     }
 
     @Override public boolean isItemValidForSlot(int slot, ItemStack stack) {
         if (stack == null) return false;
-        if (kind == ACCESSOR) return visible(slot) && onlineOwner() != null;
+        if (kind == ACCESSOR) return visible(slot,false) && automation() && onlineOwner()!=null
+            && (slot<36 || stack.stackSize==1 && stack.getItem().isValidArmor(stack,39-slot,onlineOwner()));
         if (!super.isItemValidForSlot(slot, stack)) return false;
         if (kind == HOLDER && slot >= 36) return stack.stackSize == 1 && stack.getItem().isValidArmor(stack,39-slot,null);
+        if ((kind==CLICKER || kind==CLICKER_2) && slot==1) return stack.getItem()==net.minecraft.init.Items.arrow;
         if (kind.generator() && slot == 1 || kind == TRANSMITTER) return stack.getItem() instanceof IEnergyContainerItem;
         if (kind == GENERATOR) return TileEntityFurnace.getItemBurnTime(stack) > 0;
         if (kind.tank > 0) return FluidContainerRegistry.isContainer(stack) || stack.getItem() instanceof IFluidContainerItem;
         return true;
     }
     @Override public int[] getSlotsForFace(int side) {
-        if (kind == HOLDER) return EMPTY;
+        if (kind==HOLDER || kind==ACCESSOR) {
+            if (side<0 || side>=6 || !automation() || (kind==HOLDER?!pipes:onlineOwner()==null)) return EMPTY;
+            int[] indices=new int[40];
+            int count=0;
+            for (int i=0;i<40;i++) if (kind==HOLDER?samples[i]!=null:maps(mapping(side),i)) indices[count++]=i;
+            return Arrays.copyOf(indices,count);
+        }
         int n = getSizeInventory();
         if (n == 0) return EMPTY;
         int[] indices = new int[n];
         for (int i=0;i<n;i++) indices[i]=i;
         return indices;
     }
-    @Override public boolean canInsertItem(int index, ItemStack s, int face) { return kind != HOLDER && isItemValidForSlot(index,s); }
+    @Override public boolean canInsertItem(int index, ItemStack s, int face) {
+        if (!isItemValidForSlot(index,s)) return false;
+        if (kind==HOLDER) return face>=0 && face<6 && pipes && automation() && same(samples[index],s);
+        return kind!=ACCESSOR || maps(mapping(face),index);
+     }
     @Override public boolean canExtractItem(int i, ItemStack s, int side) {
-        if (kind == HOLDER || kind == ACCESSOR && (settings.mode == 4 || !visible(i))) return false;
+        if (kind==HOLDER) return i>=0 && i<40 && side>=0 && side<6 && pipes && automation()
+                && same(samples[i],slots[i]) && same(slots[i],s) && slots[i].stackSize>minimum(i);
+        if (kind==ACCESSOR) return mapping(side)!=4 && maps(mapping(side),i) && automation() && onlineOwner()!=null;
         if (kind == GENERATOR && i == 0) return TileEntityFurnace.getItemBurnTime(s) <= 0;
         return i >= 0 && i < getSizeInventory();
     }
@@ -274,13 +377,13 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
     @Override public int getMaxEnergyStored(ForgeDirection from) { return kind.capacity; }
     @Override public int receiveEnergy(ForgeDirection from, int amount, boolean simulate) {
         if (kind.generator() || amount <= 0) return 0;
-        int n = Math.max(0, Math.min(kind.capacity-rf, Math.min(amount, kind == TRANSMITTER ? 1000 : 100000)));
+        int n = Math.max(0, Math.min(kind.capacity-rf, Math.min(amount, kind == TRANSMITTER ? Balance.TRANSFER.get() : 100000)));
         if (!simulate && n > 0) { rf += n; markDirty(); }
         return n;
     }
     @Override public int extractEnergy(ForgeDirection from, int max, boolean simulate) {
         if (!kind.generator() || max <= 0) return 0;
-        int n = Math.min(rf, Math.min(max, kind == GENERATOR ? 1000 : 5000));
+        int n = Math.min(rf, Math.min(max, kind == GENERATOR ? Balance.OUTPUT.get() : Balance.LIQUID_OUTPUT.get()));
         if (!simulate && n > 0) { rf -= n; markDirty(); }
         return n;
     }
@@ -315,6 +418,16 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
 
     @Override protected void writeView(NBTTagCompound n) {
         n.setString("type",kind.name());
+        if (kind==HOLDER && settings.displayPlayer && worldObj!=null && !worldObj.isRemote) {
+            updateAppearance();
+            NBTTagCompound visible=new NBTTagCompound();
+            visible.setInteger("skin",skinEntity);
+            for (int i=0;i<5;i++) if (appearance[i]!=null)
+                visible.setTag("slot"+i,appearance[i].writeToNBT(new NBTTagCompound()));
+            n.setTag("appearance",visible);
+        }
+        if (kind.swapper() && settings.showArea && partner.length==4 && worldObj!=null
+                && partner[0]==worldObj.provider.dimensionId) n.setIntArray("areaPeer",partner.clone());
         n.setBoolean("lit",lit);
         n.setInteger("signal",signal);
         n.setTag("settings",settings.save(false));
@@ -323,6 +436,12 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         MachineKind type = kind;
         try { type = valueOf(n.getString("type")); } catch (IllegalArgumentException ignored) {}
         if (kind != type) setup(type);
+        if (kind==HOLDER) {
+            NBTTagCompound visible=n.getCompoundTag("appearance");
+            skinEntity=visible.hasKey("skin")?visible.getInteger("skin"):-1;
+            for (int i=0;i<5;i++) appearance[i]=ItemStack.loadItemStackFromNBT(visible.getCompoundTag("slot"+i));
+        }
+        partner=n.getIntArray("areaPeer").clone();
         lit = n.getBoolean("lit");
         signal = Settings.clamp(n.getInteger("signal"),15);
         settings.load(kind,n.getCompoundTag("settings"),false);
@@ -330,9 +449,16 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
     @Override public void writeToNBT(NBTTagCompound n) {
         super.writeToNBT(n);
         writeView(n);
+        n.removeTag("appearance");
         n.setTag("settings",settings.save(true));
         if (kind == COLLECTOR && !legacyCollector) n.setBoolean("attachedByFace", true);
         n.setBoolean("ownerOnly",settings.ownerOnly);
+        if (kind==HOLDER) {
+            n.setBoolean("pipes",pipes);
+            n.setBoolean("manualFilter",manualFilter);
+            for (int i=0;i<40;i++) if (samples[i]!=null) n.setTag("sample"+i,samples[i].writeToNBT(new NBTTagCompound()));
+        }
+        if (kind==ACCESSOR) {n.setIntArray("faces",faces.clone());n.setBoolean("localOnly",localOnly);}
         n.setInteger("rf",rf);
         n.setInteger("burn",burning);
         n.setInteger("multiplier",burnMultiplier);
@@ -353,6 +479,16 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         readView(n);
         super.readFromNBT(n);
         settings.load(kind,n.getCompoundTag("settings"),true);
+        if (kind==HOLDER) {
+            pipes=n.getBoolean("pipes");
+            manualFilter=n.getBoolean("manualFilter");
+            for (int i=0;i<40;i++) samples[i]=ItemStack.loadItemStackFromNBT(n.getCompoundTag("sample"+i));
+        }
+        if (kind==ACCESSOR) {
+            int[] data=n.getIntArray("faces");
+            for (int i=0;i<6;i++) faces[i]=data.length==6?Settings.clamp(data[i],6):0;
+            localOnly=n.getBoolean("localOnly");
+        }
         legacyCollector = kind == COLLECTOR && !n.getBoolean("attachedByFace");
         settings.ownerOnly = !n.hasKey("ownerOnly") || n.getBoolean("ownerOnly");
         rf = Settings.clamp(n.getInteger("rf"),kind.capacity);
@@ -371,7 +507,13 @@ public final class MachineTile extends InventoryTile implements ISidedInventory,
         restoring = Settings.clamp(n.getInteger("restoring"),1400);
         restorationDelay = Settings.clamp(n.getInteger("delay"),10);
         instability = Settings.clamp(n.getInteger("instability"),Paradox.LIMIT);
-        vent = Settings.clamp(n.getInteger("vent"),1200);
-        snapshot = n.hasKey("snapshot",10) ? (NBTTagCompound)n.getCompoundTag("snapshot").copy() : null;
+        vent = Settings.clamp(n.getInteger("vent"),Paradox.COOLDOWN);
+        NBTTagCompound raw = n.getCompoundTag("snapshot");
+        snapshot = kind==PARADOX ? Paradox.sanitize(raw) : null;
+        // A filtered list changes cursor indices. Never resume against a different cell.
+        if (kind==PARADOX && (snapshot==null || Paradox.count(this)!=raw.getTagList("cells",10).tagCount()
+                || cursor>Paradox.count(this)-restoring)) {
+            restoring=cursor=restorationDelay=0;
+        }
     }
 }

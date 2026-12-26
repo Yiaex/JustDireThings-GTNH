@@ -182,14 +182,30 @@ final class GearProbe {
         test(slow!=null && slow.getDuration()<=remaining-20,"NOAI keeps normal potion timers: "
             +remaining+" to "+(slow==null?"none":slow.getDuration()));
         NBTTagCompound save=new NBTTagCompound();
-        zombie.writeToNBT(save);
-        EntityZombie reloaded=new EntityZombie(w);
-        reloaded.readFromNBT(save);
+        // Special Mobs can replace our subject. Loading e.g. a Hungry Zombie's attributes
+        // into a vanilla zombie is not how the chunk loader restores the entity.
+        if (!zombie.writeToNBTOptional(save)) throw new AssertionError("cannot serialize NOAI subject");
+        EntityZombie reloaded=(EntityZombie)net.minecraft.entity.EntityList.createEntityFromNBT(save,w);
+        // Forge reuses the supplied ForgeData compound. A control must own a deep copy.
+        EntityZombie control=(EntityZombie)net.minecraft.entity.EntityList.createEntityFromNBT((NBTTagCompound)save.copy(),w);
+        control.getEntityData().removeTag("JdtNoAI");
         reloaded.setAttackTarget(p);
-        test(reloaded.getEntityData().getBoolean("JdtNoAI") && reloaded.getAttackTarget()==null,
-            "NOAI persists through entity NBT reload");
-        float hp=reloaded.getHealth();
-        test(reloaded.attackEntityFrom(DamageSource.generic,3F) && reloaded.getHealth()<hp,"NOAI mob still takes damage");
+        test(reloaded.getClass()==zombie.getClass() && reloaded.getEntityData().getBoolean("JdtNoAI")
+            && reloaded.getAttackTarget()==null,"NOAI persists through entity NBT reload "+save.getString("id"));
+        float normal=damage(control), frozen=damage(reloaded);
+        test(normal>0 && frozen>0,"NOAI mob still takes damage, control="+normal+" frozen="+frozen);
+        EntityZombie vanilla=new EntityZombie(w);
+        vanilla.getEntityData().setBoolean("JdtNoAI",true);
+        test(damage(vanilla)>0,"NOAI unarmored vanilla zombie takes generic damage");
+    }
+    private float damage(EntityZombie target) {
+        float hp=target.getHealth(), shield=target.getAbsorptionAmount();
+        boolean hit=target.attackEntityFrom(DamageSource.generic,3F);
+        float lost=hp-target.getHealth()+shield-target.getAbsorptionAmount();
+        out.println("HIT "+target.getClass().getSimpleName()+" frozen="+target.getEntityData().getBoolean("JdtNoAI")
+            +" accepted="+hit+" hp="+hp+"->"+target.getHealth()+" shield="+shield+"->"+target.getAbsorptionAmount()
+            +" armor="+target.getTotalArmorValue()+" effects="+target.getActivePotionEffects());
+        return hit?lost:0F;
     }
     void rearm(){
         restore();

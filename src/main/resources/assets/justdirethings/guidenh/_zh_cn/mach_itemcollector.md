@@ -11,6 +11,8 @@ item_id: "justdirethings:itemcollector"
 
 <ItemImage id="justdirethings:itemcollector" scale="2" />  ·  <NeiRecipeLink id="justdirethings:itemcollector">在 NEI 中查看配方</NeiRecipeLink>
 
+P 开关只控制粒子。若投物器设了延迟，可选择等延迟结束再收集。
+
 潜行右击箱子顶部或侧面放置拾取器，底座贴着箱子。旧机器可用输出方向按钮指定容器。先用 7 × 7 × 7、忽略红石、立即拾取，打开线框确认覆盖田地。白名单放小麦就只收小麦，种子留在地上。箱满时剩余物品也会留在地上。
 
 <ItemImage id="minecraft:wheat" scale="1" />  →  <ItemImage id="justdirethings:itemcollector" scale="1" />  →  <ItemImage id="minecraft:chest" scale="1" />

@@ -27,6 +27,8 @@ item_id: "justdirethings:time_crystal"
 
 <ItemImage id="justdirethings:time_fluid_bucket" scale="1" /> [时间流体](res_time_fluid.md) → <ItemImage id="justdirethings:time_wand" scale="1" /> [时间手杖](item_time_wand.md)
 
+母岩的物品提示会依次列出服务器允许的三个阶段维度编号。
+
 ---
 
 <ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [资源](resources.md)  ·  [返回首页](index.md)

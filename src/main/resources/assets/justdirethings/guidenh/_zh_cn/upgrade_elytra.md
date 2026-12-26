@@ -19,6 +19,8 @@ item_id: "justdirethings:upgrade_elytra"
 
 <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [升级基础概念](upgrade_basics.md)
 
+下落时按住前进，低头俯冲，抬头减缓下降。潜行、落地或入水即可停止滑翔。
+
 ---
 
 <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [升级](upgrades.md)  ·  [返回首页](index.md)

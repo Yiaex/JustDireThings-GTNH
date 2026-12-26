@@ -64,6 +64,7 @@ public final class Abilities {
         int tier = Gear.tier(stack.getItem());
         switch (a) {
             case INVULNERABILITY: return tier<3?1200:tier==3?600:400;
+            case PHASE: return 10;
             case GROUNDSTOMP: return 200;
             case EXTINGUISH: return tier<3?200:tier==3?100:40;
             case STUPEFY: return (5-tier)*200;
@@ -93,6 +94,34 @@ public final class Abilities {
         java.util.List<Ability> list=new java.util.ArrayList<>();
         if (s!=null && SUPPORTED.containsKey(s.getItem())) for (Ability a:SUPPORTED.get(s.getItem())) if (installed(s,a)) list.add(a);
         return list;
+    }
+    public static int shortcut(ItemStack s,Ability a) {
+        return s!=null && s.hasTagCompound()?s.getTagCompound().getInteger("JdtKey."+a.key):0;
+    }
+    public static boolean assign(ItemStack s,Ability ability,int code) {
+        if (!installed(s,ability) || code< -98 || code>255) return false;
+        if (code!=0) for (Ability other:choices(s))
+            if (other!=ability && shortcut(s,other)==code) return false;
+        if (code==0) tag(s).removeTag("JdtKey."+ability.key);
+        else {
+            tag(s).setInteger("JdtKey."+ability.key,code);
+            if (ability.command()) tag(s).removeTag("JdtOff."+ability.key);
+        }
+        return true;
+    }
+    public static boolean visual(ItemStack s,Ability ability) {
+        return s!=null && (!s.hasTagCompound() || !s.getTagCompound().getBoolean("JdtHide."+ability.key));
+    }
+    public static int targets(ItemStack s) {
+        return s.hasTagCompound()?Math.floorMod(s.getTagCompound().getInteger("JdtTargets"),3):0;
+    }
+    public static boolean hasOption(Ability a) {
+        switch(a) {
+            case HOMING: case DROPTELEPORT: case VOIDSHIFT: case STUPEFY: case NOAI: case EARTHQUAKE:
+            case POLYMORPH_RANDOM: case POLYMORPH_TARGET: case CAUTERIZEWOUNDS: case GROUNDSTOMP:
+            case EXTINGUISH: case SMELTER: case SMOKER: return true;
+            default: return false;
+        }
     }
     public static Ability bound(ItemStack s) {
         if (s==null || !s.hasTagCompound()) return null;
@@ -143,6 +172,7 @@ public final class Abilities {
     }
 
     public static boolean use(ItemStack stack, EntityPlayer player, Ability ability, boolean simulate) {
-        return active(stack, ability) && pay(stack, player, ability.durability, ability.energy, simulate);
+        return active(stack, ability) && pay(stack, player, ability.durability,
+            ability.energyCost(player!=null && player.worldObj!=null && player.worldObj.isRemote), simulate);
     }
 }

@@ -30,7 +30,7 @@ val instance = providers.gradleProperty("gtnhInstance").orElse(providers.environ
 val apiMods = listOf("CoFHCore", "NotEnoughItems", "CodeChickenCore", "Waila", "BaublesExpanded",
     "gregtech", "gtnhlib", "etfuturum", "guidenh", "+unimixins-all",
     "industrialcraft-2", "appliedenergistics2", "structurelib", "modularui", "modularui2", "OpenComputers",
-    "cropsnh", "IguanaTweaksTConstruct")
+    "cropsnh", "IguanaTweaksTConstruct", "ServerUtilities")
 val modsDir = instance.map {
     val dir = file(it)
     if (dir.resolve(".minecraft").isDirectory) dir.resolve(".minecraft/mods") else dir.resolve("mods")
@@ -101,6 +101,17 @@ if (providers.gradleProperty("includeQa").isPresent) {
     val mapped = tasks.named<com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar>("reobfQaMappingJar") {
         archiveClassifier.set("qa-mapping")
         destinationDirectory.set(layout.buildDirectory.dir("qa/intermediates"))
+    }
+    for (probe in listOf("DedicatedProbe", "LoopbackClient")) {
+        tasks.register<Jar>("qa" + probe + "Jar") {
+            group = "verification"
+            archiveClassifier.set("qa-" + probe)
+            destinationDirectory.set(layout.buildDirectory.dir("qa"))
+            dependsOn(mapped)
+            from(mapped.flatMap { it.archiveFile }.map { zipTree(it.asFile) }) {
+                include("dev/jdtprobe/" + probe + "*.class")
+            }
+        }
     }
     tasks.register<Jar>("qaProbeJar") {
         group = "verification"

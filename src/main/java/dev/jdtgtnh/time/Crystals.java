@@ -1,5 +1,7 @@
 package dev.jdtgtnh.time;
 
+import dev.jdtgtnh.Balance;
+
 import java.util.Random;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -55,8 +57,7 @@ public final class Crystals {
             if (world.isRemote || world.getBlock(x, y, z) != this) return;
             int stage = world.getBlockMetadata(x, y, z);
             int dimension = world.provider.dimensionId;
-            if (stage == 0 && dimension != -1 && dimension != 1 || stage == 1 && dimension == -1
-                || stage == 2 && dimension == 1) {
+            if (Balance.crystal(stage,dimension)) {
                 world.setBlockMetadataWithNotify(x, y, z, stage + 1, 3);
                 world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "random.orb", 0.6F, 0.6F + 0.3F * stage);
                 return;

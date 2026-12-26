@@ -11,7 +11,7 @@ item_id: "justdirethings:sensort2"
 
 <ItemImage id="justdirethings:sensort2" scale="2" />  ·  <NeiRecipeLink id="justdirethings:sensort2">在 NEI 中查看配方</NeiRecipeLink>
 
-选择方块、空气、掉落物、玩家、敌对生物、友好生物或流体。阈值可设为 1 到 15。数量达到阈值后输出满强度红石信号。
+按目标切换方块、空气、掉落物、玩家、敌对、友好、流体、幼体或成年。左上选择达到、大于、小于或等于，阈值为 0～999。按掉落物实体计数。满足时输出 15，否则为 0。S+ 同时输出强信号。流体可选全部、源或流动。
 
 ## 运行检查
 

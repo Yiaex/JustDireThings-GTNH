@@ -12,6 +12,8 @@ navigation:
 
 <ItemImage id="justdirethings:celestigem_pickaxe" scale="1" /> [Celestigem Pickaxe](tool_celestigem_pickaxe.md) + <ItemImage id="justdirethings:upgrade_hammer" scale="1" /> [Hammer](upgrade_hammer.md)  ·  <NeiRecipeLink id="justdirethings:upgrade_hammer">Upgrade recipe</NeiRecipeLink>
 
+Press K, select an ability, click Key and press a key or an extra mouse button. Backspace clears, Esc cancels, ! indicates a conflict. Assign each ability independently. Legacy M and N still work. Conflicts do not fire multiple abilities. The top right controls particles, previews or tracking when supported.
+
 Put the equipment on the left and the upgrade directly to its right in a crafting grid. Open a gear page to check which upgrades fit.
 
 ## Move up a tier
@@ -34,6 +36,8 @@ Left-click a passive ability to switch it on or off. For an active ability, left
 <ItemImage id="justdirethings:upgrade_mindfog" scale="1" /> [Mind Fog](upgrade_mindfog.md)  ·  <ItemImage id="justdirethings:upgrade_stupefy" scale="1" /> [Stupefy](upgrade_stupefy.md)  ·  <ItemImage id="justdirethings:upgrade_noai" scale="1" /> [Mental Obliteration](upgrade_noai.md)
 
 <ItemImage id="justdirethings:energytransmitter" scale="1" /> [Energy Transmitter](mach_energytransmitter.md)  ·  <ItemImage id="justdirethings:ferricore_pickaxe" scale="1" /> [Tools](tools.md)  ·  <ItemImage id="justdirethings:ferricore_chestplate" scale="1" /> [Armor](armor.md)  ·  <ItemImage id="justdirethings:upgrade_orescanner" scale="1" /> [Ore Scanner](upgrade_orescanner.md)
+
+Press U on an upgrade to see compatible gear. Press R on gear for installation recipes. Assemble a paxel in one row with a pickaxe, axe and shovel. Compatible enchantments and upgrades carry over.
 
 ---
 

@@ -22,6 +22,8 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
+import dev.jdtgtnh.recipe.EquipmentRecipe;
+import dev.jdtgtnh.recipe.Crafting;
 import net.minecraftforge.oredict.OreDictionary;
 import org.lwjgl.opengl.GL11;
 
@@ -30,16 +32,23 @@ public final class NEIJustDireThingsConfig implements IConfigureNEI {
     @Override public String getName(){return "Just Dire Things GTNH";}
     @Override public String getVersion(){return JustDireThings.VERSION;}
     @Override public void loadConfig() {
-        for (Category h:new Category[]{new Goo(),new Liquid(),new Mining(),new Feeding()}) {
+        for (Category h:new Category[]{new Goo(),new Liquid(),new Mining(),new Feeding(),new Upgrades(),new Paxels()}) {
             API.registerRecipeHandler(h);
             API.registerUsageHandler(h);
         }
         for (Fluids.Liquid f:Fluids.TYPES.values())API.hideItem(new ItemStack(f.getBlock(),1,OreDictionary.WILDCARD_VALUE));
         for (String id:new String[]{"goopatternblock","eclipsegateblock"})API.hideItem(new ItemStack(Content.find(id),1,OreDictionary.WILDCARD_VALUE));
-        JustDireThings.log.info("[JDT] NEI loaded with four in-world recipe categories");
+        API.registerNEIGuiHandler(new DropHandler());
+        JustDireThings.log.info("[JDT] NEI loaded with six recipe categories");
+    }
+    public static final class DropHandler implements codechicken.nei.api.INEIGuiHandler {
+        @Override public boolean handleDragNDrop(net.minecraft.client.gui.inventory.GuiContainer gui,int x,int y,
+                                                 ItemStack stack,int button) {
+            return gui instanceof MachineGui && ((MachineGui)gui).dropFilter(x,y,stack,button);
+        }
     }
     @SubscribeEvent public void info(NEIRegisterHandlerInfosEvent e) {
-        for(Category h:new Category[]{new Goo(),new Liquid(),new Mining(),new Feeding()})
+        for(Category h:new Category[]{new Goo(),new Liquid(),new Mining(),new Feeding(),new Upgrades(),new Paxels()})
             e.registerHandlerInfo(new HandlerInfo.Builder(h.getClass(),getName(),JustDireThings.ID)
                 .setDisplayStack(h.icon()).setWidth(166).setHeight(60).setMaxRecipesPerPage(5)
                 .setShowOverlayButton(false).build());
@@ -67,7 +76,7 @@ public final class NEIJustDireThingsConfig implements IConfigureNEI {
             populate();
             arecipes.removeIf(r->!((Row)r).uses(stack));
         }
-        private static boolean matches(ItemStack a,ItemStack b) {
+        protected boolean matches(ItemStack a,ItemStack b) {
             return a!=null && b!=null && NEIServerUtils.areStacksSameTypeCrafting(a,b);
         }
         protected final class Row extends CachedRecipe {
@@ -117,6 +126,37 @@ public final class NEIJustDireThingsConfig implements IConfigureNEI {
                 GL11.glPopMatrix();
             } else f.drawString(s,83-f.getStringWidth(s)/2,y,0x404040);
         }
+    }
+    public abstract static class Equipment extends Category {
+        protected abstract boolean composite();
+        @Override protected boolean matches(ItemStack a,ItemStack b) {
+            // Worn or configured gear is still a valid input. All equipment IDs are unique.
+            return a!=null && b!=null && a.getItem()==b.getItem();
+        }
+        @Override protected void populate() {
+            for (net.minecraft.item.crafting.IRecipe raw:Crafting.REGISTERED.values()) {
+                if (!(raw instanceof EquipmentRecipe)) continue;
+                EquipmentRecipe recipe=(EquipmentRecipe)raw;
+                if (composite()?!recipe.composite():!recipe.installation()) continue;
+                Object[] inputs=recipe.getInput();
+                ItemStack[] row=new ItemStack[inputs.length];
+                for (int i=0;i<inputs.length;i++) {
+                    row[i]=((ItemStack)inputs[i]).copy();
+                    if (row[i].getMetadata()==OreDictionary.WILDCARD_VALUE) row[i].setMetadata(0);
+                }
+                add(text("ordered"),text(composite()?"merge":"inherit"),recipe.getRecipeOutput().copy(),row);
+            }
+        }
+    }
+    public static final class Upgrades extends Equipment {
+        @Override protected String key(){return "upgrades";}
+        @Override protected ItemStack icon(){return new ItemStack(Content.find("upgrade_"+dev.jdtgtnh.gear.Ability.NOAI.key));}
+        @Override protected boolean composite(){return false;}
+    }
+    public static final class Paxels extends Equipment {
+        @Override protected String key(){return "paxels";}
+        @Override protected ItemStack icon(){return new ItemStack(Content.find("celestigem_paxel"));}
+        @Override protected boolean composite(){return true;}
     }
     public static final class Goo extends Category {
         @Override protected String key(){return "goo";}

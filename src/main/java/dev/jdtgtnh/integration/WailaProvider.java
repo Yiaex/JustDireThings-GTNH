@@ -69,6 +69,7 @@ public final class WailaProvider implements IWailaDataProvider {
                     text.add("§b"+(f==null?tr("empty"):f.getLocalizedName())+"  "+n.getInteger("JdtAmount")+" / "+m.kind.tank+" mB");
                 }
                 if (m.kind==MachineKind.PARADOX)text.add(tr("instability",n.getInteger("JdtInstability")/4));
+                if (n.getInteger("JdtCooling")>0) text.add(tr("cooling",n.getInteger("JdtCooling")));
             }
             if (m.kind.sensor()) text.add(tr("signal",m.signal));
             if (m.kind.area()) text.add(tr("area",m.settings.span(0),m.settings.span(1),m.settings.span(2)));
@@ -95,6 +96,7 @@ public final class WailaProvider implements IWailaDataProvider {
             data.setInteger("JdtAmount",m.tank.getFluidAmount());
             if (m.tank.getFluid()!=null)data.setString("JdtFluid",m.tank.getFluid().getFluid().getName());
             data.setInteger("JdtInstability",m.instability);
+            data.setInteger("JdtCooling",dev.jdtgtnh.machine.Paradox.seconds(m));
         }
         return data;
     }

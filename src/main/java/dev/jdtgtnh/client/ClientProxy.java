@@ -51,6 +51,7 @@ public final class ClientProxy extends CommonProxy {
                 }
             });
         cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(dev.jdtgtnh.item.Portals.Hole.class,new PortalRenderer());
+        cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(dev.jdtgtnh.machine.ParadoxField.class,new Highlights.FieldRenderer());
         cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(dev.jdtgtnh.item.Portals.Shot.class,new PortalRenderer());
         cpw.mods.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(dev.jdtgtnh.item.Creatures.Ball.class,
             new net.minecraft.client.renderer.entity.RenderSnowball(dev.jdtgtnh.Content.find("creaturecatcher"),0));

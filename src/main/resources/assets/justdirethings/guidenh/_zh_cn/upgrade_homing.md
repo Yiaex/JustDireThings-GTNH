@@ -11,6 +11,8 @@ item_id: "justdirethings:upgrade_homing"
 
 <ItemImage id="justdirethings:upgrade_homing" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_homing">在 NEI 中查看配方</NeiRecipeLink>
 
+T0 追踪敌对生物和正在攻击你的中立生物。T1 只追踪攻击者。T2 可追踪其他生物。不会主动锁定玩家和已驯服的宠物。
+
 箭矢会追踪目标
 
 ## 可安装装备

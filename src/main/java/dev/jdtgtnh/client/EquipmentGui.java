@@ -22,6 +22,7 @@ import org.lwjgl.opengl.GL11;
 public final class EquipmentGui extends GuiContainer {
     private final EquipmentContainer menu;
     private int page,selected;
+    private boolean wheel;
     public EquipmentGui(EquipmentContainer c) {
         super(c);
         this.menu=c;
@@ -49,6 +50,17 @@ public final class EquipmentGui extends GuiContainer {
         if (menu.portals) {
             add(80,146,6,70,16,tr("close"));
             if (!((Portals.Gun)s.getItem()).advanced) return;
+            add(122,117,6,25,16,wheel?"≡":"◎").tooltip=tr("wheel");
+            if (wheel) {
+                for (int i=0;i<12;i++) {
+                    double angle=i*Math.PI/6;
+                    JdtButton choice=add(i,99+(int)Math.round(84*Math.sin(angle)),101-(int)Math.round(69*Math.cos(angle)),26,17,""+(i+1));
+                    choice.enabled=Travel.valid(Portals.favorite(s,i));
+                    choice.tooltip=Travel.display(Portals.favorite(s,i));
+                    choice.highlighted=i==Portals.selected(s);
+                }
+                return;
+            }
             for (int row=0;row<6;row++) {
                 int i=page*6+row;
                 String where=Travel.display(Portals.favorite(s,i));
@@ -85,6 +97,27 @@ public final class EquipmentGui extends GuiContainer {
         binding.tooltip=tr(bound?"bound_key":"binding",activationKey(s));
         JdtButton action=add(48+selected,wide?97:134,44,35,14,tr(a.command()?"use":"flip"));
         if (a.command()) action.tooltip=usage(s,a);
+        int code=Abilities.shortcut(s,a);
+        String label=listening?"...":warning>0?"!":code==0?"Key":net.minecraft.client.settings.GameSettings.getKeyDisplayString(code);
+        add(121,94,5,36,15,fontRendererObj.trimStringToWidth(label,32)).tooltip=tr(warning>0?"conflict":"capture");
+        if (Abilities.hasOption(a)) {
+            boolean home=a==Ability.HOMING;
+            add(80+selected,133,5,18,16,home?"T"+Abilities.targets(s):Abilities.visual(s,a)?"+":"-").tooltip=
+                tr(home?"targets"+Abilities.targets(s):a==Ability.DROPTELEPORT || a==Ability.VOIDSHIFT?"render":"particles");
+        }
+    }
+    private boolean listening;
+    private int warning;
+    private void capture(int code) {
+        listening=false;
+        if (GearKeys.reserved(code)) {warning=50;return;}
+        warning=0;
+        dev.jdtgtnh.gear.Controls.NET.sendToServer(dev.jdtgtnh.gear.Controls.binding(menu.windowId,selected,code));
+    }
+    @Override protected void keyTyped(char ch,int code) {
+        if (!listening) {super.keyTyped(ch,code);return;}
+        if (code==1) listening=false;
+        else if (code>0 && code<256) capture(code==14 || code==211?0:code);
     }
     private static String activationKey(ItemStack stack) {
         return net.minecraft.client.settings.GameSettings.getKeyDisplayString(
@@ -99,8 +132,12 @@ public final class EquipmentGui extends GuiContainer {
         return tr("activate",name(a));
     }
     @Override public void initGui() {super.initGui();controls();}
-    @Override public void updateScreen() {super.updateScreen();controls();}
+    @Override public void updateScreen() {super.updateScreen();if (warning>0) warning--;controls();}
     @Override protected void mouseClicked(int x,int y,int button) {
+        if (listening) {
+            if (button>=2 && button<=31) capture(button-100); else listening=false;
+            return;
+        }
         if (!menu.portals) {
             for (Object o:buttonList) {
                 if (!(o instanceof JdtButton)) continue;
@@ -130,6 +167,9 @@ public final class EquipmentGui extends GuiContainer {
     private void send(int id) {mc.playerController.sendEnchantPacket(menu.windowId,id);}
     @Override protected void actionPerformed(GuiButton b) {
         if (!(b instanceof JdtButton)) return;
+        if (b.id==122) {wheel=!wheel;controls();return;}
+        if (wheel && b.id<12) {send(b.id);mc.thePlayer.closeScreen();return;}
+        if (b.id==121) {listening=true;return;}
         if (b.id==120) {page=1-page;controls();return;}
         send(b.id);
     }
@@ -151,8 +191,12 @@ public final class EquipmentGui extends GuiContainer {
             itemRender.renderItemAndEffectIntoGUI(fontRendererObj,mc.getTextureManager(),s,5,5);
             RenderHelper.disableStandardItemLighting();
         }
-        fontRendererObj.drawString(fontRendererObj.trimStringToWidth(s.getDisplayName(),menu.portals?113:125),25,10,0x404040);
+        fontRendererObj.drawString(fontRendererObj.trimStringToWidth(s.getDisplayName(),menu.portals?88:66),25,10,0x404040);
         if (menu.portals) {
+            if (wheel) {
+                String text=tr("wheel");
+                fontRendererObj.drawString(text,112-fontRendererObj.getStringWidth(text)/2,106,0x404040);
+            }
             if (!((Portals.Gun)s.getItem()).advanced) fontRendererObj.drawSplitString(tr("portals"),10,40,202,0x404040);
             return;
         }
@@ -183,7 +227,7 @@ public final class EquipmentGui extends GuiContainer {
                 if (StatCollector.canTranslate(desc))lines.add(StatCollector.translateToLocal(desc));
                 if (a==Ability.MINDFOG) lines.add("§e"+tr("fog_range",Gear.tier(s.getItem())+1));
                 if (a==Ability.NOAI) lines.add("§e"+tr("noai_hint"));
-                String cost=Abilities.capacity(s)>0?a.energy+" RF":tr("wear",a.durability);
+                String cost=Abilities.capacity(s)>0?a.energyCost(true)+" RF":tr("wear",a.durability);
                 if (a==Ability.NOAI || a==Ability.DEBUFFREMOVER || a==Ability.EARTHQUAKE) cost=tr("each",cost);
                 if (a==Ability.MINDFOG) cost=tr("reserve",cost);
                 lines.add((Abilities.active(s,a)?"§a"+tr("enabled"):"§c"+tr("disabled"))+"  §7"+cost);

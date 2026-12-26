@@ -23,6 +23,8 @@ item_id: "justdirethings:clickert1"
 
 <ItemImage id="justdirethings:ferricore_wrench" scale="1" /> [Ferricore Wrench](item_ferricore_wrench.md)  ·  <ItemImage id="justdirethings:gooblock_tier1" scale="1" /> [Choose feed](goo_basics.md)  ·  <NeiRecipeLink id="justdirethings:clickert1">Open NEI</NeiRecipeLink>
 
+Select action and target separately. Right-click a lever empty-handed. For bows select right click and air, put the bow in the main slot and arrows in the second slot. Adjust hold ticks at the top left with left/right click and Shift for steps of 10. Use 20 for bows and at least 32 for apples. Interrupting cancels the shot. F+ shows click direction.
+
 Test on a dormant goo first. Exactly one feed should disappear. A second click on active goo should cost nothing.
 
 <RecipeFor id="justdirethings:clickert1" fallbackText="Check this item in NEI." />

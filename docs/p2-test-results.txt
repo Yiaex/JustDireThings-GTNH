@@ -1,0 +1,221 @@
+JDT GTNH 0.1.0 development - P2 QA excerpts
+Final SHA-256  13d982b3cbc814a4f527441accd8b3e3389f57a81be2f5f17a83efd2b9dedfaf
+Prior client build  45526c55846b046976956e19644a2859b44faa0aef1fb32ebc324b14f4ae7073
+
+--- JDT_p2full.txt (prior) ---
+PASS client rendered field for 36 frames
+PASS both interval clicks produced GUI sound sources 0/1/2
+PASS right click reverses left interval adjustment
+PASS GUI changes 1x1x1 through 1x1x2 to 2x1x2
+PASS Phase reaches clear landing beyond wall without leaving noclip enabled
+PASS GT brick furnace hook
+PASS GT primitive blast furnace formed
+PASS P2-21 active overload beside working GT multiblock
+PASS GT primitive 256x actual recipe 1600 ticks in 7 with exact output
+P2 rules sync=true rate=256 fake=0 at 638
+PASS P2-22 login snapshot and defaults
+P2 config rate=32 hint=256 loss=100 tx=1 rf=71
+PASS P2-22 migrated config clamps, independent hint
+PASS P2-22 three custom crystal stages
+PASS P2-22 accessor denied
+PASS P2-22 custom generator budget
+PASS P2-22 transfer cap
+PASS P2-21 capture safe mob
+PASS P2-21 safe appearance and mob cost
+PASS P2-21 expand once at chunk edge
+PASS P2-21 explicit crystal removes ten seconds after reload
+PASS P2-21 collapse
+PASS P2-21 no collateral
+PASS equipment 151 ability + 33 smithing & paxel, bad 0
+PASS installed, toggled, bound and NBT-reloaded 151 combinations of 43 upgrades on 41 items
+PASS P2-23 NEI drag accepts only ghosts and preserves sample
+PASS P2-23 server received NEI ghost without consuming input
+NEI goo dev.jdtgtnh.client.NEIJustDireThingsConfig$Goo count 38
+NEI liquid dev.jdtgtnh.client.NEIJustDireThingsConfig$Liquid count 6
+NEI mining dev.jdtgtnh.client.NEIJustDireThingsConfig$Mining count 8
+NEI feeding dev.jdtgtnh.client.NEIJustDireThingsConfig$Feeding count 4
+NEI upgrades dev.jdtgtnh.client.NEIJustDireThingsConfig$Upgrades count 151
+PASS P2-23 R and every input U for 153 recipes
+NEI paxels dev.jdtgtnh.client.NEIJustDireThingsConfig$Paxels count 2
+PASS GuideNH accepted NEI recipe link
+PASS GuideNH NEI recipe handlers present
+FINISHED passed=956 failed=0
+Exit
+
+--- JDT_p2final.txt (final) ---
+FAIL client rendered field for 36 frames
+PASS both interval clicks produced GUI sound sources 0/1/2
+FAIL right click reverses left interval adjustment
+PASS GUI changes 1x1x1 through 1x1x2 to 2x1x2
+PASS Phase reaches clear landing beyond wall without leaving noclip enabled
+PASS GT brick furnace hook
+PASS GT primitive blast furnace formed
+PASS P2-21 active overload beside working GT multiblock
+PASS GT primitive 256x actual recipe 1600 ticks in 7 with exact output
+P2 rules sync=true rate=256 fake=0 at 1067
+PASS P2-22 login snapshot and defaults
+P2 config rate=32 hint=256 loss=100 tx=1 rf=71
+PASS P2-22 migrated config clamps, independent hint
+PASS P2-22 three custom crystal stages
+PASS P2-22 accessor denied
+PASS P2-22 custom generator budget
+PASS P2-22 transfer cap
+PASS P2-21 capture safe mob
+PASS P2-21 safe appearance and mob cost
+PASS P2-21 expand once at chunk edge
+PASS P2-21 explicit crystal removes ten seconds after reload
+PASS P2-21 collapse
+PASS P2-21 no collateral
+PASS equipment 151 ability + 33 smithing & paxel, bad 0
+PASS installed, toggled, bound and NBT-reloaded 151 combinations of 43 upgrades on 41 items
+PASS P2-23 NEI drag accepts only ghosts and preserves sample
+PASS P2-23 server received NEI ghost without consuming input
+NEI goo dev.jdtgtnh.client.NEIJustDireThingsConfig$Goo count 38
+NEI liquid dev.jdtgtnh.client.NEIJustDireThingsConfig$Liquid count 6
+NEI mining dev.jdtgtnh.client.NEIJustDireThingsConfig$Mining count 8
+NEI feeding dev.jdtgtnh.client.NEIJustDireThingsConfig$Feeding count 4
+NEI upgrades dev.jdtgtnh.client.NEIJustDireThingsConfig$Upgrades count 151
+PASS P2-23 R and every input U for 153 recipes
+NEI paxels dev.jdtgtnh.client.NEIJustDireThingsConfig$Paxels count 2
+PASS GuideNH accepted NEI recipe link
+PASS GuideNH NEI recipe handlers present
+FINISHED passed=954 failed=2
+Exit
+
+--- JDT_p0m4p2final.txt (final) ---
+P2 rules sync=true rate=256 fake=0 at 201
+PASS P2-22 login snapshot and defaults
+P2 config rate=32 hint=256 loss=100 tx=1 rf=71
+PASS P2-22 migrated config clamps, independent hint
+PASS P2-22 three custom crystal stages
+PASS P2-22 accessor denied
+PASS P2-22 custom generator budget
+PASS P2-22 transfer cap
+PASS P2-21 capture safe mob
+PASS P2-21 safe appearance and mob cost
+PASS P2-21 expand once at chunk edge
+PASS P2-21 explicit crystal removes ten seconds after reload
+PASS P2-21 collapse
+PASS P2-21 no collateral
+PASS P2-24 untagged sword and helmet
+P2 render fps cap=60 particles=0 packs=[]
+P2 glide -0.105 z 0.011760000000000001 noclip false
+PASS P2-25 level glide without flight
+PASS P2-25 dive follows pitch
+P2 collision 0.009998988079016476
+PASS P2-25 stop at wall
+PASS P2-25 no glide after landing
+PASS P2-25 unequip clears movement
+PASS P2-25 clear OREXRAY
+PASS P2-25 clear ORESCANNER
+PASS P2-25 clear GLOWING
+PASS P2-25 clear MOBSCANNER
+PASS P2-21 active field server
+PASS P2-24 visible equipment only
+PASS P2-24 XP and energy work with particles
+PASS P2-24 selected hotbar slot range
+PASS P2-21 active field client
+PASS P2-24 slot and particle toggle synced
+PASS P2-25 thin wall retains lateral position
+PASS P2-24 hidden model clears appearance
+FINISHED passed=30 failed=0
+Exit
+
+--- JDT_p0m3p2e3.txt (prior) ---
+P2 rules sync=true rate=256 fake=0 at 81
+PASS P2-22 login snapshot and defaults
+P2 config rate=32 hint=256 loss=100 tx=1 rf=71
+PASS P2-22 migrated config clamps, independent hint
+PASS P2-22 three custom crystal stages
+PASS P2-22 accessor denied
+PASS P2-22 custom generator budget
+PASS P2-22 transfer cap
+PASS P2-21 capture safe mob
+PASS P2-21 safe appearance and mob cost
+PASS P2-21 expand once at chunk edge
+PASS P2-21 explicit crystal removes ten seconds after reload
+PASS P2-21 collapse
+PASS P2-21 no collateral
+PASS P2-24 untagged sword and helmet
+P2 render fps cap=30 particles=2 packs=[Legacy Ore Textures.zip, Fast Leaves Fix.zip]
+P2 glide -0.105 z 0.011760000000000001 noclip false
+PASS P2-25 level glide without flight
+PASS P2-25 dive follows pitch
+P2 collision 0.009998988079016476
+PASS P2-25 stop at wall
+PASS P2-25 no glide after landing
+PASS P2-25 unequip clears movement
+PASS P2-25 clear OREXRAY
+PASS P2-25 clear ORESCANNER
+PASS P2-25 clear GLOWING
+PASS P2-25 clear MOBSCANNER
+PASS P2-21 active field server
+PASS P2-24 visible equipment only
+PASS P2-24 XP and energy work with particles
+PASS P2-24 selected hotbar slot range
+PASS P2-21 active field client
+PASS P2-24 slot and particle toggle synced
+PASS P2-25 thin wall retains lateral position
+PASS P2-24 hidden model clears appearance
+FINISHED passed=30 failed=0
+Exit
+
+--- JDT_p0bp2visual.txt (prior) ---
+P2 rules sync=true rate=256 fake=0 at 64
+PASS P2-22 login snapshot and defaults
+P2 config rate=32 hint=256 loss=100 tx=1 rf=71
+PASS P2-22 migrated config clamps, independent hint
+PASS P2-22 three custom crystal stages
+PASS P2-22 accessor denied
+PASS P2-22 custom generator budget
+PASS P2-22 transfer cap
+PASS P2-21 capture safe mob
+PASS P2-21 safe appearance and mob cost
+PASS P2-21 expand once at chunk edge
+PASS P2-21 explicit crystal removes ten seconds after reload
+PASS P2-21 collapse
+PASS P2-21 no collateral
+PASS P2-24 untagged sword and helmet
+P2 render fps cap=60 particles=0 packs=[]
+P2 glide -0.105 z 0.011760000000000001 noclip false
+PASS P2-25 level glide without flight
+PASS P2-25 dive follows pitch
+P2 collision 0.009998988079016476
+PASS P2-25 stop at wall
+PASS P2-25 no glide after landing
+PASS P2-25 unequip clears movement
+PASS P2-25 clear OREXRAY
+PASS P2-25 clear ORESCANNER
+PASS P2-25 clear GLOWING
+PASS P2-25 clear MOBSCANNER
+PASS P2-21 active field server
+PASS P2-24 visible equipment only
+PASS P2-24 XP and energy work with particles
+PASS P2-24 selected hotbar slot range
+PASS P2-21 active field client
+PASS P2-24 slot and particle toggle synced
+PASS P2-25 thin wall retains lateral position
+PASS P2-24 hidden model clears appearance
+FINISHED passed=30 failed=0
+Exit
+
+--- JDT_p2solo.txt (final) ---
+PASS client rendered field for 36 frames
+PASS both interval clicks produced GUI sound sources 0/1/2
+PASS right click reverses left interval adjustment
+PASS GUI changes 1x1x1 through 1x1x2 to 2x1x2
+PASS Phase reaches clear landing beyond wall without leaving noclip enabled
+FINISHED passed=143 failed=0
+Exit
+
+--- 2.9.3 localhost / 2 clients (final) ---
+server
+PASS count 51
+JDT-P0 PASS P2-21 overload respects claim
+JDT-P0 PASS unloaded destination stays unloaded
+JDT-P0 PASS GT one paid tick after two casts
+JDT-P0 END failed=0
+JDTOwner
+JDT P2-22 local=256 server=32 localRF=50000 serverRF=700 ready1000=true
+JDTGuest
+JDT P2-22 local=256 server=32 localRF=50000 serverRF=700 ready1000=true

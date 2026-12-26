@@ -27,6 +27,8 @@ Only the fourth growth stage drops a crystal. After a successful growth there is
 
 <ItemImage id="justdirethings:time_fluid_bucket" scale="1" /> [Time Fluid](res_time_fluid.md) → <ItemImage id="justdirethings:time_wand" scale="1" /> [Time Wand](item_time_wand.md)
 
+Check the budding block tooltip for the dimension IDs allowed at each stage on this server.
+
 ---
 
 <ItemImage id="justdirethings:ferricore_ingot" scale="1" /> [Resources](resources.md)  ·  [Home](index.md)

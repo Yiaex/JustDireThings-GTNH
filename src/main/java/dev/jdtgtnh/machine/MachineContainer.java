@@ -16,8 +16,8 @@ public final class MachineContainer extends Container {
     public final MachineTile tile;
     public final int inputs, ghosts, firstPlayer, margin, top;
     private final InventoryBasic filters = new InventoryBasic("JDT",true,9);
-    private final int[] sent = new int[11];
-    public final int[] status = new int[11];
+    private final int[] sent = new int[55];
+    public final int[] status = new int[55];
 
     public MachineContainer(EntityPlayer p, MachineTile m) {
         tile=m;
@@ -33,12 +33,18 @@ public final class MachineContainer extends Container {
             if (m.kind==HOLDER) {
                 x=i>=36?44+(39-i)*18:8+18*(i%9);
                 y=top+(i>=36?-28:i<9?50:-8+18*((i-9)/9));
-            } else if (inputs==9) {
+            } else if (m.kind==CLICKER && i==1) y+=20;
+            else if (m.kind==CLICKER_2 && i==1) x+=19;
+            else if (inputs==9) {
                 x=margin+8+18*i; y=top+35;
             } else if (m.kind.generator() && i==1) y=top+50;
             else if (m.kind==PARADOX) {x=margin+80;y=top+35;}
             addSlotToContainer(new Slot(m,i,x,y) {
-                @Override public boolean isItemValid(ItemStack stack) { return inventory.isItemValidForSlot(getSlotIndex(),stack); }
+                @Override public boolean isItemValid(ItemStack stack) { return inventory.isItemValidForSlot(getSlotIndex(),stack)
+                        && (tile.kind!=HOLDER || tile.manual(getSlotIndex(),stack)); }
+                @Override public ItemStack decrStackSize(int n) {
+                    return tile.kind==HOLDER?tile.takeManual(getSlotIndex(),n):super.decrStackSize(n);
+                }
                 @Override public int getSlotStackLimit() {
                     return tile.kind==HOLDER && getSlotIndex()>=36 ? 1 : super.getSlotStackLimit();
                 }
@@ -58,16 +64,21 @@ public final class MachineContainer extends Container {
     @Override public boolean canInteractWith(EntityPlayer p) { return tile.canConfigure(p); }
     @Override public boolean canDragIntoSlot(Slot s) { return s.inventory!=filters; }
     @Override public boolean func_94530_a(ItemStack stack,Slot s) { return s.inventory!=filters; }
+    public boolean setGhost(int id, ItemStack stack,EntityPlayer player) {
+        if (id<inputs || id>=firstPlayer || !canInteractWith(player)) return false;
+        ItemStack sample=stack==null?null:stack.copy();
+        if (sample!=null) sample.stackSize=1;
+        filters.setInventorySlotContents(id-inputs,sample);
+        tile.settings.filter[id-inputs]=sample;
+        tile.markDirty();
+        return true;
+    }
     @Override public ItemStack slotClick(int id,int button,int mode,EntityPlayer player) {
         if (!canInteractWith(player)) return null;
         if (id>=inputs && id<firstPlayer) {
             if (mode!=0 && mode!=1) return null;
             ItemStack cursor=player.inventory.getItemStack();
-            ItemStack sample=button==1 || cursor==null || mode==1 ? null : cursor.copy();
-            if (sample!=null) sample.stackSize=1;
-            filters.setInventorySlotContents(id-inputs,sample);
-            tile.settings.filter[id-inputs]=sample;
-            tile.markDirty();
+            setGhost(id,button==1 || mode==1?null:cursor,player);
             return null;
         }
         if (id>=inventorySlots.size()) return null;
@@ -110,9 +121,23 @@ public final class MachineContainer extends Container {
         status[5]=Paradox.count(tile);
         status[6]=tile.instability;
         status[7]=tile.restoring;
+        status[13]=Paradox.seconds(tile);
         status[8]=tile.partner.length==4?1:0;
+        if (status[8]!=0 && tile.kind.swapper()) {
+            MachineTile partner=MachineTile.resolve(tile.partner);
+            if (partner==null) status[8]=3;
+            else if (!Arrays.equals(tile.settings.size,partner.settings.size)) status[8]=2;
+        }
         status[9]=tile.settings.ownerOnly?1:0;
         status[10]=tile.kind==ACCESSOR && tile.onlineOwner()!=null?1:0;
+        if (tile.kind==HOLDER) {
+            status[11]=tile.manualFilter?1:0;status[12]=tile.pipes?1:0;
+            for (int i=0;i<40;i++) status[15+i]=tile.minimum(i);
+        }
+        if (tile.kind==ACCESSOR) {
+            status[11]=tile.localOnly?1:0;
+            for (int i=0;i<6;i++) status[15+i]=tile.mapping(i);
+        }
         if (crafters.isEmpty()) return;
         for (int i=0;i<status.length;i++) {
             if (status[i]==sent[i]) continue;
@@ -134,7 +159,14 @@ public final class MachineContainer extends Container {
         if (p.worldObj.isRemote || p.openContainer!=this || !canInteractWith(p)) return false;
         MachineKind k=tile.kind;
         Settings s=tile.settings;
-        if (id>=10 && id<=21 && k.area()) {
+        if (k==HOLDER && id>=120 && id<=128) {
+            tile.settings.displaySlot=id-120;tile.sync();return true;
+        }
+        if (k==HOLDER && id>=80 && id<120) {tile.remember(id-80);return true;}
+        if (k==ACCESSOR && id>=40 && id<46) {
+            int face=id-40;
+            tile.faces[face]=1+(tile.mapping(face)+1)%6;
+        } else if (id>=10 && id<=21 && k.area()) {
             int i=(id-10)/2;
             int delta=(id&1)==0?-1:1;
             if (i<3) s.size[i]+=delta;
@@ -145,7 +177,11 @@ public final class MachineContainer extends Container {
             case 2: s.interval++; break;
             case 3: s.interval-=20; break;
             case 4: s.interval+=20; break;
-            case 5: s.mode=(s.mode+1)%k.modes(); break;
+            case 38: if (k!=HOLDER) return false;tile.manualFilter=!tile.manualFilter;break;
+            case 39: if (k!=HOLDER) return false;tile.pipes=!tile.pipes;break;
+            case 46: if (k!=ACCESSOR) return false;tile.localOnly=!tile.localOnly;break;
+            case 47: if (k!=HOLDER) return false;for(int i=0;i<40;i++) tile.remember(i);break;
+            case 5: if (k==ACCESSOR) Arrays.fill(tile.faces,0); s.mode=(s.mode+1)%k.modes(); break;
             case 6: s.amount--; break;
             case 7: s.amount++; break;
             case 8: if (!k.filter()) return false; s.blacklist=!s.blacklist; break;
@@ -166,13 +202,32 @@ public final class MachineContainer extends Container {
                 if (!k.swapper()) return false;
                 tile.unlink(); return true;
             case 31:
-                if (k!=TRANSMITTER || !tile.isOwner(p)) return false;
+                if (k!=TRANSMITTER && k!=XP || !tile.isOwner(p)) return false;
                 s.ownerOnly=!s.ownerOnly; break;
             case 34: s.sneaking=!s.sneaking; break;
             case 35:
                 tile.kind.block.rotateBlock(tile.getWorld(),tile.xCoord,tile.yCoord,tile.zCoord,
                     net.minecraftforge.common.util.ForgeDirection.getOrientation((tile.front().ordinal()+1)%6));break;
-            case 36: s.mode=s.mode==5?0:5; break;
+            case 36: s.left=!s.left;break;
+            case 48: s.compare=(s.compare+1)%4;break;
+            case 49: s.strong=!s.strong;tile.getWorld().notifyBlocksOfNeighborChange(tile.xCoord,tile.yCoord,tile.zCoord,tile.getBlockType());break;
+            case 50: s.particles=!s.particles;break;
+            case 51: s.delay++;break;
+            case 52: s.delay--;break;
+            case 53: s.delay+=10;break;
+            case 54: s.delay-=10;break;
+            case 55: s.hold++;break;
+            case 56: s.hold--;break;
+            case 57: s.hold+=10;break;
+            case 58: s.hold-=10;break;
+            case 59: s.liquid=(s.liquid+1)%3;break;
+            case 60: s.damage=!s.damage;break;
+            case 61: s.target=(s.target+1)%6;break;
+            case 62: s.orbs=!s.orbs;break;
+            case 63: s.discharge=!s.discharge;break;
+            case 66: if (k!=HOLDER) return false;s.displayPlayer=!s.displayPlayer;break;
+            case 65: s.showActor=!s.showActor;break;
+            case 64: s.balance=!s.balance;break;
             case 37: s.mode=(s.mode+1)%5;break;
             case 32: s.amount-=10;break;
             case 33: s.amount+=10;break;

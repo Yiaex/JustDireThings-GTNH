@@ -1,5 +1,7 @@
 package dev.jdtgtnh.item;
 
+import dev.jdtgtnh.Balance;
+
 import java.util.List;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -149,9 +151,9 @@ public final class Canisters {
             if (w.isRemote || !(e instanceof EntityPlayer) || e instanceof FakePlayer || flag(s,"Off")) return;
             EntityPlayer p=(EntityPlayer)e;
             int energy=getEnergyStored(s), fuel=value(s);
-            int ticks=Math.min(fuel,Math.min(4*speed(s),(capacity()-energy)/15));
-            int after=energy+ticks*15;
-            int budget=Math.min(after,5000);
+            int ticks=Math.min(fuel,Math.min(Balance.POCKET_SPEED.get()*speed(s),(capacity()-energy)/Balance.POCKET_FUEL.get()));
+            int after=energy+ticks*Balance.POCKET_FUEL.get();
+            int budget=Math.min(after,Balance.POCKET_OUTPUT.get());
             for (int i=0;i<p.inventory.getSizeInventory() && budget>0;i++) {
                 ItemStack target=p.inventory.getStackInSlot(i);
                 if (target==s) continue;

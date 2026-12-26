@@ -1,0 +1,1322 @@
+Just Dire Things GTNH 0.1.0 / isolated release QA
+SHA-256 13d982b3cbc814a4f527441accd8b3e3389f57a81be2f5f17a83efd2b9dedfaf
+Separate runs overlap. Counts are assertions, not features.
+Results reproduced from UTF-8 game logs. Paths and chats excluded.
+
+--- JDT_rc292c.txt / GTNH 2.9.2 ---
+Log SHA-256 de8f40b9f064ffbfb11f37900f41293ba068bc695c5d17ef80c0852c8e0cd541
+Registry 134 + 70 recipes 375 unresolved []
+PASS side-mounted collector inserts into compressed chest
+PASS collector model transmits skylight
+PASS collector inserts both wheat stacks from 7x7x7, retains excluded seeds
+PASS legacy collector fixes yaw above chest without losing whitelist
+PASS CropsNH T1 real crop stick placement
+PASS CropsNH T1 soil exposes no inventory
+PASS CropsNH LV waits for manual harvest
+PASS CropsNH T2 real crop stick placement
+PASS CropsNH T2 soil exposes no inventory
+PASS CropsNH T2 harvest in 4t or less with original seed and stick
+PASS CropsNH T3 real crop stick placement
+PASS CropsNH T3 soil exposes no inventory
+PASS CropsNH T3 harvest in 2t or less with original seed and stick
+PASS CropsNH T4 real crop stick placement
+PASS CropsNH T4 soil exposes no inventory
+PASS CropsNH T4 harvest in 1t or less with original seed and stick
+PASS client rendered field for 36 frames
+PASS right click reverses left interval adjustment
+PASS GUI changes 1x1x1 through 1x1x2 to 2x1x2
+PASS Mind Fog blocks distant zombie target and revenge
+PASS Mind Fog allows close detection
+PASS Mind Fog clears existing pursuit after leaving range
+PASS Mind Fog blocks legacy spider AI before pathfinding
+PASS Mind Fog hides wearer from direct slime search
+PASS disabling Mind Fog restores direct slime search
+PASS disabling Mind Fog restores both AI paths
+PASS Mind Fog T1 follow range divisor 2
+PASS Mind Fog T2 follow range divisor 3
+PASS Mind Fog T3 follow range divisor 4
+PASS Mind Fog T4 follow range divisor 5
+PASS helmet icon selects and binds NOAI without disabling it
+PASS NOAI slime alive before opening enclosure
+PASS NOAI from helmet GUI freezes named hostile and slime, protects named pig (distance 3.0/3.0)
+PASS NOAI pays per creature, remaining 300000 RF with cooldown
+PASS NOAI recast on cooldown cannot spend charge
+PASS NOAI rejects retaliation and new targets
+PASS frozen slime contact cannot deal damage
+PASS NOAI retained on EntityBrutishZombie and EntitySlime
+PASS NOAI both subjects alive, HP 40.0/1.0 dead false/false
+PASS NOAI no path or target, path=false target=false
+PASS NOAI no horizontal motion over 26 live ticks (26t xz 0.0/0.0)
+PASS NOAI keeps normal potion timers: 200 to 174
+PASS NOAI persists through entity NBT reload SpecialMobs.BrutishZombie
+HIT EntityBrutishZombie frozen=false accepted=true hp=40.0->37.0 shield=0.0->0.0 armor=12 effects=[potion.moveSlowdown, Duration: 174]
+HIT EntityBrutishZombie frozen=true accepted=true hp=40.0->37.0 shield=0.0->0.0 armor=12 effects=[potion.moveSlowdown, Duration: 174]
+PASS NOAI mob still takes damage, control=3.0 frozen=3.0
+HIT EntityZombie frozen=true accepted=true hp=20.0->17.0 shield=0.0->0.0 armor=2 effects=[]
+PASS NOAI unarmored vanilla zombie takes generic damage
+PASS Active MOBSCANNER rejects unequipped copy
+PASS Active MOBSCANNER disabled
+PASS Active MOBSCANNER one RF short, no mutation
+PASS Active MOBSCANNER no general cooldown
+PASS Active ORESCANNER rejects unequipped copy
+PASS Active ORESCANNER disabled
+PASS Active ORESCANNER one RF short, no mutation
+PASS Active ORESCANNER no general cooldown
+PASS Active LAWNMOWER rejects unequipped copy
+PASS Active LAWNMOWER disabled
+PASS Active LAWNMOWER one RF short, no mutation
+PASS Active LAWNMOWER no general cooldown
+PASS Active LEAFBREAKER rejects unequipped copy
+PASS Active LEAFBREAKER disabled
+PASS Active LEAFBREAKER one RF short, no mutation
+PASS Active LEAFBREAKER no general cooldown
+PASS Active INVULNERABILITY rejects unequipped copy
+PASS Active INVULNERABILITY disabled
+PASS Active INVULNERABILITY one RF short, no mutation
+PASS Active INVULNERABILITY cooldown boundary 400
+PASS Active CAUTERIZEWOUNDS rejects unequipped copy
+PASS Active CAUTERIZEWOUNDS disabled
+PASS Active CAUTERIZEWOUNDS one RF short, no mutation
+PASS Active CAUTERIZEWOUNDS cooldown boundary 1200
+PASS Active AIRBURST rejects unequipped copy
+PASS Active AIRBURST disabled
+PASS Active AIRBURST one RF short, no mutation
+PASS Active AIRBURST no general cooldown
+PASS Active GROUNDSTOMP rejects unequipped copy
+PASS Active GROUNDSTOMP disabled
+PASS Active GROUNDSTOMP one RF short, no mutation
+PASS Active GROUNDSTOMP cooldown boundary 200
+PASS Active STUPEFY rejects unequipped copy
+PASS Active STUPEFY disabled
+PASS Active STUPEFY one RF short, no mutation
+PASS Active STUPEFY cooldown boundary 200
+PASS Active POLYMORPH_RANDOM rejects unequipped copy
+PASS Active POLYMORPH_RANDOM disabled
+PASS Active POLYMORPH_RANDOM one RF short, no mutation
+PASS Active POLYMORPH_RANDOM no general cooldown
+PASS Active VOIDSHIFT rejects unequipped copy
+PASS Active VOIDSHIFT disabled
+PASS Active VOIDSHIFT one RF short, no mutation
+PASS Active VOIDSHIFT no general cooldown
+PASS Active DECOY rejects unequipped copy
+PASS Active DECOY disabled
+PASS Active DECOY one RF short, no mutation
+PASS Active DECOY cooldown boundary 1200
+PASS Active OREXRAY rejects unequipped copy
+PASS Active OREXRAY disabled
+PASS Active OREXRAY one RF short, no mutation
+PASS Active OREXRAY no general cooldown
+PASS Active GLOWING rejects unequipped copy
+PASS Active GLOWING disabled
+PASS Active GLOWING one RF short, no mutation
+PASS Active GLOWING no general cooldown
+PASS Active ECLIPSEGATE rejects unequipped copy
+PASS Active ECLIPSEGATE disabled
+PASS Active ECLIPSEGATE one RF short, no mutation
+PASS Active ECLIPSEGATE no general cooldown
+PASS Active DEBUFFREMOVER rejects unequipped copy
+PASS Active DEBUFFREMOVER disabled
+PASS Active DEBUFFREMOVER one RF short, no mutation
+PASS Active DEBUFFREMOVER cooldown boundary 400
+PASS Active EARTHQUAKE rejects unequipped copy
+PASS Active EARTHQUAKE disabled
+PASS Active EARTHQUAKE one RF short, no mutation
+PASS Active EARTHQUAKE cooldown boundary 800
+PASS Active NOAI rejects unequipped copy
+PASS Active NOAI disabled
+PASS Active NOAI one RF short, no mutation
+PASS Active NOAI cooldown boundary 2400
+PASS Active POLYMORPH_TARGET rejects unequipped copy
+PASS Active POLYMORPH_TARGET disabled
+PASS Active POLYMORPH_TARGET one RF short, no mutation
+PASS Active POLYMORPH_TARGET no general cooldown
+PASS Active EPICARROW rejects unequipped copy
+PASS Active EPICARROW disabled
+PASS Active EPICARROW one RF short, no mutation
+PASS Active EPICARROW cooldown boundary 2400
+PASS Active all 20 command abilities
+PASS P1-15 two active keys and unrelated key
+PASS Active VOIDSHIFT no collision-free landing unpaid
+PASS Active ECLIPSEGATE bedrock unpaid
+PASS Air Burst level 2 changes velocity and costs 500 RF
+PASS Void Shift travels three clear blocks for 150 RF
+PASS Active POLYMORPH_RANDOM no living target unpaid
+PASS Random polymorph ignores recorded pig and charges 100 mB and 1000 RF
+PASS Targeted polymorph retains sampled pig and charges 250 mB and 50000 RF
+PASS NOAI empty area leaves charge and cooldown untouched
+PASS Stupefy cannot see through a wall
+PASS Stupefy forgets only the aimed mob at close range
+PASS Active STUPEFY paid effect starts timer and blocks recast
+PASS Stupefy target can return after expiry
+PASS Active EARTHQUAKE airborne target unpaid
+PASS Earthquake slows grounded mob at 50000 RF
+PASS Ground Stomp moves mob away
+PASS Active EARTHQUAKE paid effect starts timer and blocks recast
+PASS Active GROUNDSTOMP paid effect starts timer and blocks recast
+PASS Decoy starts and spends RF
+PASS Active DECOY paid effect starts timer and blocks recast
+PASS Air interaction selects ORESCANNER on fully upgraded celestigem_paxel
+PASS Active ORESCANNER second scan in ten-tick lock unpaid
+PASS Air interaction selects OREXRAY on fully upgraded eclipsealloy_paxel
+PASS Active OREXRAY second scan in ten-tick lock unpaid
+PASS Air interaction selects MOBSCANNER on fully upgraded celestigem_sword
+PASS Active MOBSCANNER second scan in ten-tick lock unpaid
+PASS Air interaction selects GLOWING on fully upgraded eclipsealloy_sword
+PASS Active GLOWING second scan in ten-tick lock unpaid
+PASS Active CAUTERIZEWOUNDS full health unpaid
+PASS Cauterize Wounds heals six points
+PASS Active CAUTERIZEWOUNDS paid effect starts timer and blocks recast
+PASS Epic Arrow arms one shot only
+PASS Epic, homing and phasing arrow launch
+PASS Active EPICARROW paid effect starts timer and blocks recast
+PASS Lawn Mower removes tall grass
+PASS Active LAWNMOWER no grass unpaid
+PASS Active LEAFBREAKER no leaves unpaid
+PASS Leaf Breaker removes connected leaves in line of sight
+Field complete passed=232 failed=0
+Wand complete passed=261 failed=0
+PASS GT furnace idle before cast
+PASS GT pre-cast 8x on idle furnace, paid 1400 RF and 7 mB
+PASS GT pre-cast leaves idle progress and EU unchanged
+PASS GT primitive blast furnace formed
+PASS GT idle multi controller disabled before cast
+PASS P2-21 active overload beside working GT multiblock
+PASS GT primitive 256x actual recipe 1600 ticks in 7 with exact output
+POWER assembler 256x EUt=30 peak=30 paid=33 ticksAfterCast=32 EU=990 packets=34 minBuffer=545 outputs=32
+PASS GT idle multi timer counts down without progress or power
+POWER LV 1x recipe=128 initial=1 ticks=127 paid=127 EUt=4 peak=4 EU=508 packets=17 loss=1 stalls=0 stutter=false
+POWER LV 2x recipe=128 initial=1 ticks=64 paid=64 EUt=4 peak=4 EU=256 packets=9 loss=1 stalls=0 stutter=false
+POWER LV 8x recipe=128 initial=1 ticks=16 paid=16 EUt=4 peak=4 EU=64 packets=3 loss=1 stalls=0 stutter=false
+POWER LV 256x recipe=128 initial=1 ticks=1 paid=1 EUt=4 peak=4 EU=4 packets=1 loss=1 stalls=0 stutter=false
+POWER LV 8x outage recipe=128 initial=1 ticks=123 paid=22 EUt=4 peak=4 EU=88 packets=3 loss=1 stalls=101 stutter=true
+POWER multi 1x recipe=128 initial=0 ticks=128 EUt=16 peak=16 EU=2048 packets=67 outputs=4
+POWER multi 8x recipe=128 initial=0 ticks=16 EUt=16 peak=16 EU=256 packets=9 outputs=4
+POWER multi 256x recipe=128 initial=0 ticks=1 EUt=16 peak=16 EU=16 packets=1 outputs=4
+GT power complete passed=344 failed=0
+PASS collector waits for pickup delay
+PASS collector partial transfer conserves items
+PASS P2-22 login snapshot and defaults
+PASS P0 conversion AMETHYST etfuturum:budding_amethyst meta=0 ticks=480
+PASS P0 mature shard on staged End seed
+PASS P0 wand consumes 2+2 ingots and one harvested shard
+PASS P0 conversion IRON minecraft:iron_block meta=0 ticks=2400
+PASS P0 conversion COAL minecraft:coal_block meta=0 ticks=2400
+PASS P0 conversion CHARCOAL justdirethings:charcoal meta=0 ticks=2400
+PASS P0 conversion GOLD minecraft:gold_block meta=0 ticks=1200
+PASS P0 conversion FUEL_TWO justdirethings:coalblock_t1 meta=0 ticks=1200
+PASS P0 conversion DIAMOND minecraft:diamond_block meta=0 ticks=960
+PASS P0 conversion FUEL_THREE justdirethings:coalblock_t2 meta=0 ticks=960
+PASS P0 conversion TITANIUM gregtech:gt.blockmetal7 meta=9 ticks=480
+PASS P0 conversion FUEL_FOUR justdirethings:coalblock_t3 meta=0 ticks=480
+PASS P0 conversion REFINE_TWO justdirethings:unrefined_t2_fluid_block meta=0 ticks=1200
+PASS P0 conversion REFINE_THREE justdirethings:unrefined_t3_fluid_block meta=0 ticks=480
+PASS P0 conversion REFINE_FOUR justdirethings:unrefined_t4_fluid_block meta=0 ticks=240
+PASS P0 conversion STABILIZE justdirethings:unstable_portal_fluid_block meta=0 ticks=480
+PASS P0 conversion RESEED justdirethings:time_crystal_block meta=0 ticks=480
+PASS P0 source to polymorphic one reagent
+PASS P0 1000 mB bucket polymorphic
+PASS P0 source to time one reagent
+PASS P0 1000 mB bucket time
+PASS P0 source to unrefined_t2 one reagent
+PASS P0 1000 mB bucket unrefined_t2
+PASS P0 source to unstable_portal one reagent
+PASS P0 source to unrefined_t3 one reagent
+PASS P0 1000 mB bucket unrefined_t3
+PASS P0 source to unrefined_t4 one reagent
+PASS P0 1000 mB bucket unrefined_t4
+PASS P0 fuel remainder one empty bucket, ticks=20000
+PASS P0 full chest preserves five drops
+PASS P0 3 inserted + 2 left
+PASS P0 unpowered breaker leaves target
+PASS equipment 151 ability + 33 smithing & paxel, bad 0
+PASS installed, toggled, bound and NBT-reloaded 151 combinations of 43 upgrades on 41 items
+PASS P0 ore capture 0
+PASS P0 one ore paid exactly once 0
+PASS P0 rejected minecraft:iron_block
+PASS P0 rejected minecraft:diamond_block
+PASS P0 rejected minecraft:chest
+PASS P0 rejected minecraft:furnace
+PASS P0 rejected minecraft:cobblestone
+PASS P0 rejected minecraft:coal_block
+PASS P0 rejected justdirethings:inventory_holder
+PASS P0 excluded GT Iron 8032
+PASS P0 excluded GT Copper 8035
+PASS P0 restore rejected without charge 0
+PASS P0 legacy filtered 0
+PASS P0 ore capture 1
+PASS P0 one ore paid exactly once 1
+PASS P0 rejected minecraft:iron_block
+PASS P0 rejected minecraft:diamond_block
+PASS P0 rejected minecraft:chest
+PASS P0 rejected minecraft:furnace
+PASS P0 rejected minecraft:cobblestone
+PASS P0 rejected minecraft:coal_block
+PASS P0 rejected justdirethings:inventory_holder
+PASS P0 excluded GT Iron 8032
+PASS P0 excluded GT Copper 8035
+PASS P0 restore rejected without charge 1
+PASS P0 legacy filtered 1
+PASS gate restores after 100 ticks
+PASS active shield cost 5000
+PASS selective debuff removal
+PASS Active DEBUFFREMOVER paid effect starts timer and blocks recast
+MAIN passed=871 failed=0
+PASS NEI goo 38 recipes
+PASS NEI liquid 6 recipes
+PASS NEI mining 8 recipes
+PASS NEI feeding 4 recipes
+PASS NEI upgrades 151 recipes
+PASS P2-23 R and every input U for 153 recipes
+PASS NEI paxels 2 recipes
+PASS original JDT registry 68 blocks / 186 items / 199 unique names; missing []
+PASS equipment tooltip [蚀空合金镐, 采掘等级: §406-阿迪特, §8长按 [§7G§8] 打开指南, , §9攻击伤害 +7, §b0 / 500000 RF, §7按 K 打开设置, §8按住 Shift 查看能力]
+PASS GuideNH NEI recipe handlers present
+PASS dimension acknowledged client -1 server -1 expected -1
+PASS after DIM -1 player registries 1 entities 1
+PASS after DIM -1 items and XP conserved
+PASS dimension acknowledged client 1 server 1 expected 1
+PASS after DIM 1 player registries 1 entities 1
+PASS after DIM 1 items and XP conserved
+PASS dimension acknowledged client 0 server 0 expected 0
+PASS after DIM 0 player registries 1 entities 1
+PASS after DIM 0 items and XP conserved
+PASS P1-15 two shortcuts with collision guard
+PASS GT saved field on active electric furnace
+FINISHED passed=1016 failed=0
+Exit
+
+--- JDT_rc293a.txt / GTNH 2.9.3 ---
+Log SHA-256 48c640579eb300709db363182c416ff8df96e8bf99978e4c6c5e0f4d13029e54
+Registry 134 + 70 recipes 375 unresolved []
+PASS side-mounted collector inserts into compressed chest
+PASS collector model transmits skylight
+PASS collector inserts both wheat stacks from 7x7x7, retains excluded seeds
+PASS legacy collector fixes yaw above chest without losing whitelist
+PASS CropsNH T1 real crop stick placement
+PASS CropsNH T1 soil exposes no inventory
+PASS CropsNH LV waits for manual harvest
+PASS CropsNH T2 real crop stick placement
+PASS CropsNH T2 soil exposes no inventory
+PASS CropsNH T2 harvest in 4t or less with original seed and stick
+PASS CropsNH T3 real crop stick placement
+PASS CropsNH T3 soil exposes no inventory
+PASS CropsNH T3 harvest in 2t or less with original seed and stick
+PASS CropsNH T4 real crop stick placement
+PASS CropsNH T4 soil exposes no inventory
+PASS CropsNH T4 harvest in 1t or less with original seed and stick
+PASS client rendered field for 36 frames
+PASS right click reverses left interval adjustment
+PASS GUI changes 1x1x1 through 1x1x2 to 2x1x2
+PASS Mind Fog blocks distant zombie target and revenge
+PASS Mind Fog allows close detection
+PASS Mind Fog clears existing pursuit after leaving range
+PASS Mind Fog blocks legacy spider AI before pathfinding
+PASS Mind Fog hides wearer from direct slime search
+PASS disabling Mind Fog restores direct slime search
+PASS disabling Mind Fog restores both AI paths
+PASS Mind Fog T1 follow range divisor 2
+PASS Mind Fog T2 follow range divisor 3
+PASS Mind Fog T3 follow range divisor 4
+PASS Mind Fog T4 follow range divisor 5
+PASS helmet icon selects and binds NOAI without disabling it
+PASS NOAI slime alive before opening enclosure
+PASS NOAI from helmet GUI freezes named hostile and slime, protects named pig (distance 3.0/2.807213)
+PASS NOAI pays per creature, remaining 300000 RF with cooldown
+PASS NOAI recast on cooldown cannot spend charge
+PASS NOAI rejects retaliation and new targets
+PASS frozen slime contact cannot deal damage
+PASS NOAI retained on EntityPlagueZombie and EntityGrapeSlime
+PASS NOAI both subjects alive, HP 20.0/1.0 dead false/false
+PASS NOAI no path or target, path=false target=false
+PASS NOAI no horizontal motion over 26 live ticks (26t xz 0.0/0.0)
+PASS NOAI keeps normal potion timers: 200 to 174
+PASS NOAI persists through entity NBT reload SpecialMobs.PlagueZombie
+HIT EntityPlagueZombie frozen=false accepted=true hp=20.0->17.0 shield=0.0->0.0 armor=2 effects=[potion.moveSlowdown, Duration: 174]
+HIT EntityPlagueZombie frozen=true accepted=true hp=20.0->17.0 shield=0.0->0.0 armor=2 effects=[potion.moveSlowdown, Duration: 174]
+PASS NOAI mob still takes damage, control=3.0 frozen=3.0
+HIT EntityZombie frozen=true accepted=true hp=20.0->17.0 shield=0.0->0.0 armor=2 effects=[]
+PASS NOAI unarmored vanilla zombie takes generic damage
+PASS Active MOBSCANNER rejects unequipped copy
+PASS Active MOBSCANNER disabled
+PASS Active MOBSCANNER one RF short, no mutation
+PASS Active MOBSCANNER no general cooldown
+PASS Active ORESCANNER rejects unequipped copy
+PASS Active ORESCANNER disabled
+PASS Active ORESCANNER one RF short, no mutation
+PASS Active ORESCANNER no general cooldown
+PASS Active LAWNMOWER rejects unequipped copy
+PASS Active LAWNMOWER disabled
+PASS Active LAWNMOWER one RF short, no mutation
+PASS Active LAWNMOWER no general cooldown
+PASS Active LEAFBREAKER rejects unequipped copy
+PASS Active LEAFBREAKER disabled
+PASS Active LEAFBREAKER one RF short, no mutation
+PASS Active LEAFBREAKER no general cooldown
+PASS Active INVULNERABILITY rejects unequipped copy
+PASS Active INVULNERABILITY disabled
+PASS Active INVULNERABILITY one RF short, no mutation
+PASS Active INVULNERABILITY cooldown boundary 400
+PASS Active CAUTERIZEWOUNDS rejects unequipped copy
+PASS Active CAUTERIZEWOUNDS disabled
+PASS Active CAUTERIZEWOUNDS one RF short, no mutation
+PASS Active CAUTERIZEWOUNDS cooldown boundary 1200
+PASS Active AIRBURST rejects unequipped copy
+PASS Active AIRBURST disabled
+PASS Active AIRBURST one RF short, no mutation
+PASS Active AIRBURST no general cooldown
+PASS Active GROUNDSTOMP rejects unequipped copy
+PASS Active GROUNDSTOMP disabled
+PASS Active GROUNDSTOMP one RF short, no mutation
+PASS Active GROUNDSTOMP cooldown boundary 200
+PASS Active STUPEFY rejects unequipped copy
+PASS Active STUPEFY disabled
+PASS Active STUPEFY one RF short, no mutation
+PASS Active STUPEFY cooldown boundary 200
+PASS Active POLYMORPH_RANDOM rejects unequipped copy
+PASS Active POLYMORPH_RANDOM disabled
+PASS Active POLYMORPH_RANDOM one RF short, no mutation
+PASS Active POLYMORPH_RANDOM no general cooldown
+PASS Active VOIDSHIFT rejects unequipped copy
+PASS Active VOIDSHIFT disabled
+PASS Active VOIDSHIFT one RF short, no mutation
+PASS Active VOIDSHIFT no general cooldown
+PASS Active DECOY rejects unequipped copy
+PASS Active DECOY disabled
+PASS Active DECOY one RF short, no mutation
+PASS Active DECOY cooldown boundary 1200
+PASS Active OREXRAY rejects unequipped copy
+PASS Active OREXRAY disabled
+PASS Active OREXRAY one RF short, no mutation
+PASS Active OREXRAY no general cooldown
+PASS Active GLOWING rejects unequipped copy
+PASS Active GLOWING disabled
+PASS Active GLOWING one RF short, no mutation
+PASS Active GLOWING no general cooldown
+PASS Active ECLIPSEGATE rejects unequipped copy
+PASS Active ECLIPSEGATE disabled
+PASS Active ECLIPSEGATE one RF short, no mutation
+PASS Active ECLIPSEGATE no general cooldown
+PASS Active DEBUFFREMOVER rejects unequipped copy
+PASS Active DEBUFFREMOVER disabled
+PASS Active DEBUFFREMOVER one RF short, no mutation
+PASS Active DEBUFFREMOVER cooldown boundary 400
+PASS Active EARTHQUAKE rejects unequipped copy
+PASS Active EARTHQUAKE disabled
+PASS Active EARTHQUAKE one RF short, no mutation
+PASS Active EARTHQUAKE cooldown boundary 800
+PASS Active NOAI rejects unequipped copy
+PASS Active NOAI disabled
+PASS Active NOAI one RF short, no mutation
+PASS Active NOAI cooldown boundary 2400
+PASS Active POLYMORPH_TARGET rejects unequipped copy
+PASS Active POLYMORPH_TARGET disabled
+PASS Active POLYMORPH_TARGET one RF short, no mutation
+PASS Active POLYMORPH_TARGET no general cooldown
+PASS Active EPICARROW rejects unequipped copy
+PASS Active EPICARROW disabled
+PASS Active EPICARROW one RF short, no mutation
+PASS Active EPICARROW cooldown boundary 2400
+PASS Active all 20 command abilities
+PASS P1-15 two active keys and unrelated key
+PASS Active VOIDSHIFT no collision-free landing unpaid
+PASS Active ECLIPSEGATE bedrock unpaid
+PASS Air Burst level 2 changes velocity and costs 500 RF
+PASS Void Shift travels three clear blocks for 150 RF
+PASS Active POLYMORPH_RANDOM no living target unpaid
+PASS Random polymorph ignores recorded pig and charges 100 mB and 1000 RF
+PASS Targeted polymorph retains sampled pig and charges 250 mB and 50000 RF
+PASS NOAI empty area leaves charge and cooldown untouched
+PASS Stupefy cannot see through a wall
+PASS Stupefy forgets only the aimed mob at close range
+PASS Active STUPEFY paid effect starts timer and blocks recast
+PASS Stupefy target can return after expiry
+PASS Active EARTHQUAKE airborne target unpaid
+PASS Earthquake slows grounded mob at 50000 RF
+PASS Ground Stomp moves mob away
+PASS Active EARTHQUAKE paid effect starts timer and blocks recast
+PASS Active GROUNDSTOMP paid effect starts timer and blocks recast
+PASS Decoy starts and spends RF
+PASS Active DECOY paid effect starts timer and blocks recast
+PASS Air interaction selects ORESCANNER on fully upgraded celestigem_paxel
+PASS Active ORESCANNER second scan in ten-tick lock unpaid
+PASS Air interaction selects OREXRAY on fully upgraded eclipsealloy_paxel
+PASS Active OREXRAY second scan in ten-tick lock unpaid
+PASS Air interaction selects MOBSCANNER on fully upgraded celestigem_sword
+PASS Active MOBSCANNER second scan in ten-tick lock unpaid
+PASS Air interaction selects GLOWING on fully upgraded eclipsealloy_sword
+PASS Active GLOWING second scan in ten-tick lock unpaid
+PASS Active CAUTERIZEWOUNDS full health unpaid
+PASS Cauterize Wounds heals six points
+PASS Active CAUTERIZEWOUNDS paid effect starts timer and blocks recast
+PASS Epic Arrow arms one shot only
+PASS Epic, homing and phasing arrow launch
+PASS Active EPICARROW paid effect starts timer and blocks recast
+PASS Lawn Mower removes tall grass
+PASS Active LAWNMOWER no grass unpaid
+PASS Active LEAFBREAKER no leaves unpaid
+PASS Leaf Breaker removes connected leaves in line of sight
+Field complete passed=232 failed=0
+Wand complete passed=261 failed=0
+PASS GT furnace idle before cast
+PASS GT pre-cast 8x on idle furnace, paid 1400 RF and 7 mB
+PASS GT pre-cast leaves idle progress and EU unchanged
+PASS GT primitive blast furnace formed
+PASS GT idle multi controller disabled before cast
+PASS P2-21 active overload beside working GT multiblock
+PASS GT primitive 256x actual recipe 1600 ticks in 7 with exact output
+POWER assembler 256x EUt=30 peak=30 paid=33 ticksAfterCast=32 EU=990 packets=34 minBuffer=545 outputs=32
+PASS GT idle multi timer counts down without progress or power
+POWER LV 1x recipe=128 initial=1 ticks=127 paid=127 EUt=4 peak=4 EU=508 packets=17 loss=1 stalls=0 stutter=false
+POWER LV 2x recipe=128 initial=1 ticks=64 paid=64 EUt=4 peak=4 EU=256 packets=9 loss=1 stalls=0 stutter=false
+POWER LV 8x recipe=128 initial=1 ticks=16 paid=16 EUt=4 peak=4 EU=64 packets=3 loss=1 stalls=0 stutter=false
+POWER LV 256x recipe=128 initial=1 ticks=1 paid=1 EUt=4 peak=4 EU=4 packets=1 loss=1 stalls=0 stutter=false
+POWER LV 8x outage recipe=128 initial=1 ticks=123 paid=22 EUt=4 peak=4 EU=88 packets=3 loss=1 stalls=101 stutter=true
+POWER multi 1x recipe=128 initial=0 ticks=128 EUt=16 peak=16 EU=2048 packets=67 outputs=4
+POWER multi 8x recipe=128 initial=0 ticks=16 EUt=16 peak=16 EU=256 packets=9 outputs=4
+POWER multi 256x recipe=128 initial=0 ticks=1 EUt=16 peak=16 EU=16 packets=1 outputs=4
+GT power complete passed=344 failed=0
+PASS collector waits for pickup delay
+PASS collector partial transfer conserves items
+PASS P2-22 login snapshot and defaults
+PASS P0 conversion AMETHYST etfuturum:budding_amethyst meta=0 ticks=480
+PASS P0 mature shard on staged End seed
+PASS P0 wand consumes 2+2 ingots and one harvested shard
+PASS P0 conversion IRON minecraft:iron_block meta=0 ticks=2400
+PASS P0 conversion COAL minecraft:coal_block meta=0 ticks=2400
+PASS P0 conversion CHARCOAL justdirethings:charcoal meta=0 ticks=2400
+PASS P0 conversion GOLD minecraft:gold_block meta=0 ticks=1200
+PASS P0 conversion FUEL_TWO justdirethings:coalblock_t1 meta=0 ticks=1200
+PASS P0 conversion DIAMOND minecraft:diamond_block meta=0 ticks=960
+PASS P0 conversion FUEL_THREE justdirethings:coalblock_t2 meta=0 ticks=960
+PASS P0 conversion TITANIUM gregtech:gt.blockmetal7 meta=9 ticks=480
+PASS P0 conversion FUEL_FOUR justdirethings:coalblock_t3 meta=0 ticks=480
+PASS P0 conversion REFINE_TWO justdirethings:unrefined_t2_fluid_block meta=0 ticks=1200
+PASS P0 conversion REFINE_THREE justdirethings:unrefined_t3_fluid_block meta=0 ticks=480
+PASS P0 conversion REFINE_FOUR justdirethings:unrefined_t4_fluid_block meta=0 ticks=240
+PASS P0 conversion STABILIZE justdirethings:unstable_portal_fluid_block meta=0 ticks=480
+PASS P0 conversion RESEED justdirethings:time_crystal_block meta=0 ticks=480
+PASS P0 source to polymorphic one reagent
+PASS P0 1000 mB bucket polymorphic
+PASS P0 source to time one reagent
+PASS P0 1000 mB bucket time
+PASS P0 source to unrefined_t2 one reagent
+PASS P0 1000 mB bucket unrefined_t2
+PASS P0 source to unstable_portal one reagent
+PASS P0 source to unrefined_t3 one reagent
+PASS P0 1000 mB bucket unrefined_t3
+PASS P0 source to unrefined_t4 one reagent
+PASS P0 1000 mB bucket unrefined_t4
+PASS P0 fuel remainder one empty bucket, ticks=20000
+PASS P0 full chest preserves five drops
+PASS P0 3 inserted + 2 left
+PASS P0 unpowered breaker leaves target
+PASS equipment 151 ability + 33 smithing & paxel, bad 0
+PASS installed, toggled, bound and NBT-reloaded 151 combinations of 43 upgrades on 41 items
+PASS P0 ore capture 0
+PASS P0 one ore paid exactly once 0
+PASS P0 rejected minecraft:iron_block
+PASS P0 rejected minecraft:diamond_block
+PASS P0 rejected minecraft:chest
+PASS P0 rejected minecraft:furnace
+PASS P0 rejected minecraft:cobblestone
+PASS P0 rejected minecraft:coal_block
+PASS P0 rejected justdirethings:inventory_holder
+PASS P0 excluded GT Iron 8032
+PASS P0 excluded GT Copper 8035
+PASS P0 restore rejected without charge 0
+PASS P0 legacy filtered 0
+PASS P0 ore capture 1
+PASS P0 one ore paid exactly once 1
+PASS P0 rejected minecraft:iron_block
+PASS P0 rejected minecraft:diamond_block
+PASS P0 rejected minecraft:chest
+PASS P0 rejected minecraft:furnace
+PASS P0 rejected minecraft:cobblestone
+PASS P0 rejected minecraft:coal_block
+PASS P0 rejected justdirethings:inventory_holder
+PASS P0 excluded GT Iron 8032
+PASS P0 excluded GT Copper 8035
+PASS P0 restore rejected without charge 1
+PASS P0 legacy filtered 1
+PASS gate restores after 100 ticks
+PASS active shield cost 5000
+PASS selective debuff removal
+PASS Active DEBUFFREMOVER paid effect starts timer and blocks recast
+MAIN passed=871 failed=0
+PASS NEI goo 38 recipes
+PASS NEI liquid 6 recipes
+PASS NEI mining 8 recipes
+PASS NEI feeding 4 recipes
+PASS NEI upgrades 151 recipes
+PASS P2-23 R and every input U for 153 recipes
+PASS NEI paxels 2 recipes
+PASS original JDT registry 68 blocks / 186 items / 199 unique names; missing []
+PASS equipment tooltip [蚀空合金镐, 采掘等级: §406-阿迪特, §8长按 [§7G§8] 打开指南, , §9攻击伤害 +7, §b0 / 500000 RF, §7按 K 打开设置, §8按住 Shift 查看能力]
+PASS GuideNH NEI recipe handlers present
+PASS dimension acknowledged client -1 server -1 expected -1
+PASS after DIM -1 player registries 1 entities 1
+PASS after DIM -1 items and XP conserved
+PASS dimension acknowledged client 1 server 1 expected 1
+PASS after DIM 1 player registries 1 entities 1
+PASS after DIM 1 items and XP conserved
+PASS dimension acknowledged client 0 server 0 expected 0
+PASS after DIM 0 player registries 1 entities 1
+PASS after DIM 0 items and XP conserved
+PASS P1-15 two shortcuts with collision guard
+PASS GT saved field on active electric furnace
+FINISHED passed=1016 failed=0
+Exit
+
+--- JDT_rc292load.txt / GTNH 2.9.2 ---
+Log SHA-256 39672ead8aa4e1d9af4610cb95d037d0e8b7c35b30b6c1e7d42952be89fcef69
+Registry 134 + 70 recipes 375 unresolved []
+PASS T1 restored partial job 2252
+PASS T1 restored timing
+PASS T1 restored job completed
+PASS T2 restored partial job 2104
+PASS T2 restored timing
+PASS T2 restored job completed
+PASS T3 restored partial job 1660
+PASS T3 restored timing
+PASS T3 restored job completed
+PASS T4 restored partial job 920
+PASS T4 restored timing
+PASS T4 restored job completed
+PASS reloaded clicker kind, RF and owner
+PASS reloaded clicker supply and ghost filter
+PASS reloaded 2x3x4 bounds, offset and interval
+PASS reloaded holder
+PASS P1-15 legacy + keys after restart
+PASS P1-06 template after restart
+PASS P1-17 saved potion and remaining ticks
+PASS P1-19 one release after restart
+PASS reloaded inventory-free T4 plot
+PASS old soil drops released exactly once: 0 wheat
+PASS all migrated drops stay on the original elevated plot
+PASS reloaded paired swappers
+PASS reloaded fluid tank
+PASS reloaded player inventory
+PASS GT reloaded exactly one 2x field and furnace
+PASS GT after reload 2 progress per one 4 EU payment, 87 to 89
+PASS GT identical replacement cannot inherit an active bonus
+FINISHED passed=29 failed=0
+Exit
+
+--- JDT_rc293load.txt / GTNH 2.9.3 ---
+Log SHA-256 089f9c02765355a9a20bd3ac983e277580ca403300b3538a89a712a88413226a
+Registry 134 + 70 recipes 375 unresolved []
+PASS T1 restored partial job 2253
+PASS T1 restored timing
+PASS T1 restored job completed
+PASS T2 restored partial job 2106
+PASS T2 restored timing
+PASS T2 restored job completed
+PASS T3 restored partial job 1665
+PASS T3 restored timing
+PASS T3 restored job completed
+PASS T4 restored partial job 930
+PASS T4 restored timing
+PASS T4 restored job completed
+PASS reloaded clicker kind, RF and owner
+PASS reloaded clicker supply and ghost filter
+PASS reloaded 2x3x4 bounds, offset and interval
+PASS reloaded holder
+PASS P1-15 legacy + keys after restart
+PASS P1-06 template after restart
+PASS P1-17 saved potion and remaining ticks
+PASS P1-19 one release after restart
+PASS reloaded inventory-free T4 plot
+PASS old soil drops released exactly once: 0 wheat
+PASS all migrated drops stay on the original elevated plot
+PASS reloaded paired swappers
+PASS reloaded fluid tank
+PASS reloaded player inventory
+PASS GT reloaded exactly one 2x field and furnace
+PASS GT after reload 2 progress per one 4 EU payment, 85 to 87
+PASS GT identical replacement cannot inherit an active bonus
+FINISHED passed=29 failed=0
+Exit
+
+--- JDT_rcOld3run0.txt / GTNH 2.9.3 ---
+Log SHA-256 4a6f96c31772c9db60d9b2fd5e358c59329eb0f4d96fa34a203863a8d30f0822
+MIGRATION 3 restart 0
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 27
+PASS save before first tick preserves both pending slots
+PASS only cancelled slot pending
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcOld3run1.txt / GTNH 2.9.3 ---
+Log SHA-256 fe90d1310ed008e566fb9746867be6fc2afb8e227919eeb6a4cd53958fc07a3d
+MIGRATION 3 restart 1
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 27
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcOld3run2.txt / GTNH 2.9.3 ---
+Log SHA-256 402415dc0933c9a06521b9cae4e98e00dcb673b3adb8d2b245b39e6c424afc21
+MIGRATION 3 restart 2
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 27
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcOld4run0.txt / GTNH 2.9.3 ---
+Log SHA-256 dd3e6e628e6311d7bac6d8cfe9be2f3f421b72b9bc3d6869d9bc7d95e770d2d3
+MIGRATION 4 restart 0
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS save before first tick preserves both pending slots
+PASS only cancelled slot pending
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcOld4run1.txt / GTNH 2.9.3 ---
+Log SHA-256 e9148ab81c7bd4de6a642e8131c298e11f24131efd349485e52182750466b625
+MIGRATION 4 restart 1
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcOld4run2.txt / GTNH 2.9.3 ---
+Log SHA-256 3207150ec1a350a25288ab8d262c8ab1ed798610247d9c33b54c140cb7323232
+MIGRATION 4 restart 2
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcOld5run0.txt / GTNH 2.9.3 ---
+Log SHA-256 40afe03422c76fe46041e4f62cd02c84e92ff70dda9830ed41b2383a0413f1e7
+MIGRATION 5 restart 0
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS save before first tick preserves both pending slots
+PASS only cancelled slot pending
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcOld5run1.txt / GTNH 2.9.3 ---
+Log SHA-256 45d624b017324bd3923267a1b59b3ae917c630776c1cdcc2ec68dd50437ca749
+MIGRATION 5 restart 1
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcOld5run2.txt / GTNH 2.9.3 ---
+Log SHA-256 012ddd48085cf18464fac1ba035c6526a35d86d6fc55b8994615ad46e4ed5de8
+MIGRATION 5 restart 2
+PASS legacy owner RF and inventory
+PASS holder contents and paired machines
+PASS legacy bounds
+PASS original legacy wheat count 0
+PASS radius 3 -> 7, mixed snapshot filtered and stopped
+PASS helmet binding and portal favorite
+PASS full chest and one-time spill
+PASS farm harvest once across restart
+PASS 3 raw + 1 coal -> 3 ingots
+FINISHED passed=9 failed=0
+Exit
+
+--- JDT_rcSeed.txt / GTNH 2.9.3 ---
+Log SHA-256 6280ae2bd17f09e07f5facb082270052b6107def31275c4c5061c1c520876a69
+Registry 134 + 70 recipes 376 unresolved []
+PASS Substitute requires titanium
+PASS Substitute craft consumes one 1xgt.blockgem1@2 and one GT titanium ingot
+PASS Ordinary amethyst block cannot convert directly
+PASS Substitute actually placed
+PASS Substitute adjacent EV goo
+PASS Substitute paid one ration
+PASS Substitute original still present at 480
+PASS Substitute complete at 481
+FINISHED passed=8 failed=0
+Exit
+
+--- JDT_rcField.txt / GTNH 2.9.3 ---
+Log SHA-256 6cde0c946fa3099eee5c5bc9404c7b568475667a47135cddc7d2ad6729b74d09
+Registry 134 + 70 recipes 375 unresolved []
+PASS client rendered field for 36 frames
+PASS right click reverses left interval adjustment
+PASS GUI changes 1x1x1 through 1x1x2 to 2x1x2
+PASS NOAI rejects retaliation and new targets
+PASS NOAI mob still takes damage, control=3.0 frozen=3.0
+PASS Active all 20 command abilities
+PASS Epic Arrow arms one shot only
+PASS Epic, homing and phasing arrow launch
+PASS Phase reaches clear landing beyond wall without leaving noclip enabled
+PASS Time Protection suppresses a real crystal roll for 5000 RF
+PASS Disabled Time Protection allows the crystal effect without paying
+PASS Arm a single Epic Arrow for subsequent hits
+PASS Epic Arrow redirects once after damage, excludes first target and charges only once
+PASS Lingering alone spends 50 mB and 1000 RF without immediate splash
+PASS Homing turns toward an off-axis hostile on the next world tick
+PASS Phase crosses a solid block while the control stops, block remains intact
+PASS No lingering pulse during the first 15 ticks
+PASS Lingering cloud affects a different mob after 20 live ticks
+FINISHED passed=241 failed=0
+Exit
+
+--- JDT_rcFactory.txt / GTNH 2.9.3 ---
+Log SHA-256 b95fd01eaddd99f65d3cbb20e0aaf4667e6678a8587a34111fbefdc08a897bb5
+Registry 134 + 70 recipes 375 unresolved []
+PASS factory paused idle holds charge
+PASS factory blocked output retains input and energy
+FACTORY GT n=1 request=8x observed=8.000x samples=80 mean=11.649ms peak=24.100ms EU=320
+PASS factory rate and energy 0
+PASS factory batches conserved 1
+FACTORY GT n=16 request=8x observed=8.000x samples=80 mean=5.503ms peak=9.549ms EU=5120
+PASS factory rate and energy 1
+PASS factory batches conserved 16
+FACTORY GT n=64 request=8x observed=8.000x samples=80 mean=6.744ms peak=14.547ms EU=20480
+PASS factory rate and energy 2
+PASS factory batches conserved 64
+FACTORY MC n=1 request=8x observed=8.000x samples=80 mean=6.229ms peak=9.884ms EU=0
+PASS factory rate and energy 3
+FACTORY MC n=16 request=8x observed=8.000x samples=80 mean=6.367ms peak=38.741ms EU=0
+PASS factory rate and energy 4
+FACTORY MC n=64 request=8x observed=7.999x samples=80 mean=5.272ms peak=24.349ms EU=0
+PASS factory rate and energy 5
+FINISHED passed=11 failed=0
+Exit
+
+--- JDT_rcVisual.txt / GTNH 2.9.3 ---
+Log SHA-256 addaa4d76c0ead8d8fdc5d51cda8940822f6b44e73db8d1570bd6fe9ca6d390a
+Registry 134 + 70 recipes 375 unresolved []
+PASS P2-22 login snapshot and defaults
+PASS P2-22 migrated config clamps, independent hint
+PASS P2-22 three custom crystal stages
+PASS P2-22 accessor denied
+PASS P2-22 custom generator budget
+PASS P2-22 transfer cap
+PASS P2-21 capture safe mob
+PASS P2-21 safe appearance and mob cost
+PASS P2-21 expand once at chunk edge
+PASS P2-21 explicit crystal removes ten seconds after reload
+PASS P2-21 collapse
+PASS P2-21 no collateral
+PASS P2-24 untagged sword and helmet
+PASS P2-25 level glide without flight
+PASS P2-25 dive follows pitch
+PASS P2-25 stop at wall
+PASS P2-25 no glide after landing
+PASS P2-25 unequip clears movement
+PASS P2-25 clear OREXRAY
+PASS P2-25 clear ORESCANNER
+PASS P2-25 clear GLOWING
+PASS P2-25 clear MOBSCANNER
+PASS P2-21 active field server
+PASS P2-24 visible equipment only
+PASS P2-24 XP and energy work with particles
+PASS P2-24 selected hotbar slot range
+PASS P2-21 active field client
+PASS P2-24 slot and particle toggle synced
+PASS P2-25 thin wall retains lateral position
+PASS P2-24 hidden model clears appearance
+FINISHED passed=30 failed=0
+Exit
+
+--- JDT_rcSound.txt / GTNH 2.9.3 ---
+Log SHA-256 4b28caa8b6834214399d172dd2fb3f1e006fcecbeac72fc9540448d2c4ddffd2
+PASS both interval clicks produced GUI sound sources 0/1/2
+PASS right click reverses left interval adjustment
+PASS Feed 1 name and animated sprite 原初浆饲料 justdirethings:goo_feed_1
+PASS Feed 1 distinct animated silhouette 122/256
+PASS Fungus placement 1
+PASS Feed 2 name and animated sprite 烈焰蕾饲料 justdirethings:goo_feed_2
+PASS Feed 2 distinct animated silhouette 122/256
+PASS Fungus placement 2
+PASS Feed 3 name and animated sprite 虚空辉饲料 justdirethings:goo_feed_3
+PASS Feed 3 distinct animated silhouette 122/256
+PASS Fungus placement 3
+PASS Feed 4 name and animated sprite 暗影脉饲料 justdirethings:goo_feed_4
+PASS Feed 4 distinct animated silhouette 122/256
+PASS Fungus placement 4
+PASS Modern sound pool justdirethings:block.note_block.iron_xylophone 1
+PASS Modern sound pool justdirethings:block.fungus.place 6
+PASS Modern sound pool justdirethings:block.fungus.break 6
+PASS Modern sound pool justdirethings:block.fungus.step 12
+PASS Modern sound pool justdirethings:block.sculk.spread 5
+PASS Modern sound pool justdirethings:block.sculk.break 14
+PASS Modern sound pool justdirethings:entity.vex.death 2
+PASS Modern sound pool justdirethings:item.bucket.fill 3
+PASS Modern sound pool justdirethings:block.enchantment_table.use 3
+PASS Modern sound pool justdirethings:block.sculk_shrieker.shriek 5
+PASS Modern sound pool justdirethings:entity.illusioner.cast_spell 2
+PASS Modern sound pool justdirethings:block.lava.extinguish 1
+PASS Modern sound pool justdirethings:block.conduit.activate 1
+PASS Modern sound pool justdirethings:entity.wandering_trader.drink_milk 5
+PASS Modern sound pool justdirethings:item.mace.smash_ground 4
+PASS Modern sound pool justdirethings:item.mace.smash_ground_heavy 1
+PASS Modern sound pool justdirethings:entity.evoker.prepare_summon 1
+PASS Modern sound pool justdirethings:entity.player.breath 1
+PASS Modern sound pool justdirethings:item.totem.use 1
+PASS Modern sound pool justdirethings:item.shield.block 5
+PASS Modern sound pool justdirethings:item.hoe.till 4
+PASS Modern sound pool justdirethings:item.firecharge.use 1
+PASS Modern sound pool justdirethings:entity.player.teleport 2
+PASS Modern sound pool justdirethings:entity.ender_eye.death 2
+PASS Modern sound pool justdirethings:ui.button.click 1
+PASS Wand client audio pitches [31, 44, 50, 56, 59, 66, 74, 84, 89] expected [44, 50, 56, 59, 66, 74, 84, 89]
+PASS Time fluid pickup playback
+PASS Goo client playback justdirethings:block.fungus.place
+PASS Goo client playback justdirethings:block.sculk.spread
+PASS Goo client playback justdirethings:block.sculk.break
+PASS Goo client playback justdirethings:entity.vex.death
+PASS Equipment or GUI client playback justdirethings:ui.button.click
+PASS Equipment or GUI client playback justdirethings:block.enchantment_table.use
+PASS Equipment or GUI client playback justdirethings:block.sculk_shrieker.shriek
+PASS Equipment or GUI client playback justdirethings:entity.illusioner.cast_spell
+PASS Equipment or GUI client playback justdirethings:item.hoe.till
+PASS Equipment or GUI client playback justdirethings:item.firecharge.use
+PASS Equipment or GUI client playback justdirethings:entity.player.teleport
+PASS No substituted sample when the modern sound library is missing
+FINISHED passed=1056 failed=0
+Exit
+Linked 25 sound events to 77 local Minecraft audio resources
+
+--- JDT_survive1.txt / GTNH 2.9.3 ---
+Log SHA-256 780ae264d8d8b87ead2f19ff594ee8b95a6d4c093328d035ba49e403ab9c0d7e
+Registry 134 + 70 recipes 375 unresolved []
+PASS Journey new survival RWG2_CONTINENTS seed=5821 spawn=-24,-328 natural mother recipe
+JOURNEY BEGIN external GTNH inputs, work platforms, chunk tickets and dimension travel supplied tick=0
+PASS Journey player moved to supplied worksite DIM 0
+JOURNEY NATURAL etfuturum:budding_amethyst meta=0 location=-159,16,-322 populated=true count=1 tick=3
+JOURNEY NATURAL etfuturum:budding_amethyst meta=0 location=-159,8,-317 populated=true count=2 tick=3
+JOURNEY NATURAL etfuturum:budding_amethyst meta=0 location=-158,16,-316 populated=true count=3 tick=3
+JOURNEY NATURAL etfuturum:budding_amethyst meta=0 location=-18,34,-247 populated=true count=4 tick=38
+JOURNEY STEP workbench tick=38
+PASS Journey craft gooblock_tier1 in survival 1xtile.justdirethings.gooblock_tier1@0
+JOURNEY CRAFT gooblock_tier1 x1 <- gregtech:gt.metaitem.01:17305 gregtech:gt.metaitem.03:32305 gregtech:gt.metaitem.01:17305 minecraft:rotten_flesh:0 minecraft:dirt:0 minecraft:rotten_flesh:0 minecraft:clay_ball:0 minecraft:sugar:0 minecraft:clay_ball:0  tick=73
+PASS Journey craft feed_sugar in survival 4xitem.justdirethings.goo_feed@0
+JOURNEY CRAFT feed_sugar x4 <- gregtech:gt.metaitem.01:17305 minecraft:sugar:0 minecraft:sugar:0 minecraft:sugar:0 minecraft:sugar:0  tick=73
+PASS Journey feed LV x1
+JOURNEY STEP convert tick=73
+PASS Journey LV batch=1 actual ticks=2401 blocks=4
+PASS Journey harvest justdirethings:raw_ferricore x3 at -23,188,-328
+PASS Journey harvest justdirethings:raw_ferricore x4 at -24,188,-327
+PASS Journey harvest justdirethings:raw_ferricore x3 at -25,188,-328
+PASS Journey harvest justdirethings:raw_ferricore x4 at -24,188,-329
+JOURNEY STEP smelt tick=2474
+PASS Journey furnace LV output 3xitem.justdirethings.ferricore_ingot@0
+PASS Journey furnace LV output 4xitem.justdirethings.ferricore_ingot@0
+PASS Journey furnace LV output 3xitem.justdirethings.ferricore_ingot@0
+PASS Journey furnace LV output 4xitem.justdirethings.ferricore_ingot@0
+PASS Journey 1:1 14 ingots LV
+PASS Journey feed LV x1
+JOURNEY STEP convert tick=3274
+PASS Journey LV batch=2 actual ticks=2401 blocks=3
+PASS Journey harvest justdirethings:raw_ferricore x4 at -23,188,-328
+PASS Journey harvest justdirethings:raw_ferricore x4 at -24,188,-327
+PASS Journey harvest justdirethings:raw_ferricore x3 at -25,188,-328
+JOURNEY STEP smelt tick=5675
+PASS Journey furnace LV output 4xitem.justdirethings.ferricore_ingot@0
+PASS Journey furnace LV output 4xitem.justdirethings.ferricore_ingot@0
+PASS Journey furnace LV output 3xitem.justdirethings.ferricore_ingot@0
+PASS Journey 1:1 25 ingots LV
+PASS Journey harvest justdirethings:gooblock_tier1 x1 at -24,188,-328
+PASS Journey craft ferricore_pickaxe in survival 1xitem.justdirethings.ferricore_pickaxe@0
+JOURNEY CRAFT ferricore_pickaxe x1 <- justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 minecraft:stick:0 minecraft:stick:0  tick=6475
+PASS Journey craft ferricore_wrench in survival 1xitem.justdirethings.ferricore_wrench@0
+JOURNEY CRAFT ferricore_wrench x1 <- justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0  tick=6475
+PASS Journey craft ferricore_wrench in survival 1xitem.justdirethings.ferricore_wrench@0
+JOURNEY CRAFT ferricore_wrench x1 <- justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0  tick=6475
+PASS Journey craft ferricore_wrench in survival 1xitem.justdirethings.ferricore_wrench@0
+JOURNEY CRAFT ferricore_wrench x1 <- justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0  tick=6475
+PASS Journey craft ferricore_wrench in survival 1xitem.justdirethings.ferricore_wrench@0
+JOURNEY CRAFT ferricore_wrench x1 <- justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0 justdirethings:ferricore_ingot:0  tick=6475
+JOURNEY TIER LV blocks=7 drops=25 ingots=25 stock=6 meals=2 reserve=2 tick=6475
+PASS Journey craft gooblock_tier2 in survival 1xtile.justdirethings.gooblock_tier2@0
+JOURNEY CRAFT gooblock_tier2 x1 <- gregtech:gt.metaitem.01:17019 gregtech:gt.metaitem.03:32079 gregtech:gt.metaitem.01:17019 minecraft:nether_wart:0 justdirethings:gooblock_tier1:0 minecraft:nether_wart:0 minecraft:blaze_powder:0 minecraft:redstone:0 minecraft:blaze_powder:0  tick=6475
+PASS Journey craft feed_wart in survival 4xitem.justdirethings.goo_feed@1
+JOURNEY CRAFT feed_wart x4 <- gregtech:gt.metaitem.01:17019 minecraft:nether_wart:0 minecraft:nether_wart:0 minecraft:nether_wart:0 minecraft:nether_wart:0  tick=6475
+PASS Journey feed MV x1
+JOURNEY STEP convert tick=6475
+PASS Journey MV batch=1 actual ticks=1201 blocks=4
+PASS Journey harvest justdirethings:raw_blazegold x3 at -23,188,-328
+PASS Journey harvest justdirethings:raw_blazegold x4 at -24,188,-327
+PASS Journey harvest justdirethings:raw_blazegold x3 at -25,188,-328
+PASS Journey harvest justdirethings:raw_blazegold x3 at -24,188,-329
+JOURNEY STEP smelt tick=7676
+PASS Journey furnace MV output 3xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 3xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 3xitem.justdirethings.blazegold_ingot@0
+PASS Journey 1:1 13 ingots MV
+PASS Journey feed MV x1
+JOURNEY STEP convert tick=8476
+PASS Journey MV batch=2 actual ticks=1201 blocks=4
+PASS Journey harvest justdirethings:raw_blazegold x4 at -23,188,-328
+PASS Journey harvest justdirethings:raw_blazegold x4 at -24,188,-327
+PASS Journey harvest justdirethings:raw_blazegold x3 at -25,188,-328
+PASS Journey harvest justdirethings:raw_blazegold x4 at -24,188,-329
+JOURNEY STEP smelt tick=9677
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 3xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey 1:1 28 ingots MV
+JOURNEY STEP convert tick=10477
+PASS Journey MV batch=3 actual ticks=1201 blocks=4
+PASS Journey harvest justdirethings:raw_blazegold x4 at -23,188,-328
+PASS Journey harvest justdirethings:raw_blazegold x4 at -24,188,-327
+PASS Journey harvest justdirethings:raw_blazegold x4 at -25,188,-328
+PASS Journey harvest justdirethings:raw_blazegold x3 at -24,188,-329
+JOURNEY STEP smelt tick=11678
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 3xitem.justdirethings.blazegold_ingot@0
+PASS Journey 1:1 43 ingots MV
+JOURNEY STEP convert tick=12478
+PASS Journey MV batch=4 actual ticks=1201 blocks=4
+PASS Journey harvest justdirethings:raw_blazegold x3 at -23,188,-328
+PASS Journey harvest justdirethings:raw_blazegold x4 at -24,188,-327
+PASS Journey harvest justdirethings:raw_blazegold x4 at -25,188,-328
+PASS Journey harvest justdirethings:raw_blazegold x4 at -24,188,-329
+JOURNEY STEP smelt tick=13679
+PASS Journey furnace MV output 3xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey furnace MV output 4xitem.justdirethings.blazegold_ingot@0
+PASS Journey 1:1 58 ingots MV
+PASS Journey feed MV x1
+JOURNEY STEP convert tick=14479
+PASS Journey MV batch=5 actual ticks=1201 blocks=1
+PASS Journey harvest justdirethings:raw_blazegold x3 at -23,188,-328
+JOURNEY STEP smelt tick=15680
+PASS Journey furnace MV output 3xitem.justdirethings.blazegold_ingot@0
+PASS Journey 1:1 61 ingots MV
+PASS Journey harvest justdirethings:gooblock_tier2 x1 at -24,188,-328
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+PASS Journey craft blockswappert1 in survival 1xtile.justdirethings.blockswappert1@0
+JOURNEY CRAFT blockswappert1 x1 <- justdirethings:blazegold_ingot:0 minecraft:ender_eye:0 justdirethings:blazegold_ingot:0 minecraft:dye:4 etfuturum:observer:0 minecraft:dye:4 justdirethings:blazegold_ingot:0 minecraft:redstone:0 justdirethings:blazegold_ingot:0  tick=16280
+JOURNEY TIER MV blocks=17 drops=61 ingots=61 stock=13 meals=3 reserve=1 tick=16280
+PASS Journey craft gooblock_tier3 in survival 1xtile.justdirethings.gooblock_tier3@0
+JOURNEY CRAFT gooblock_tier3 x1 <- gregtech:gt.metaitem.01:17306 gregtech:gt.metaitem.03:32306 gregtech:gt.metaitem.01:17306 etfuturum:dragon_breath:0 justdirethings:gooblock_tier2:0 etfuturum:dragon_breath:0 minecraft:ender_pearl:0 minecraft:end_stone:0 minecraft:ender_pearl:0  tick=16280
+PASS Journey craft feed_pearl in survival 4xitem.justdirethings.goo_feed@2
+JOURNEY CRAFT feed_pearl x4 <- gregtech:gt.metaitem.01:17306 minecraft:ender_pearl:0 minecraft:ender_pearl:0 minecraft:ender_pearl:0 minecraft:ender_pearl:0  tick=16280
+PASS Journey feed HV x1
+JOURNEY STEP convert tick=16280
+PASS Journey HV batch=1 actual ticks=961 blocks=1
+PASS Journey harvest justdirethings:celestigem x4 at -23,188,-328
+JOURNEY STEP smelt tick=17241
+PASS Journey harvest justdirethings:gooblock_tier3 x1 at -24,188,-328
+JOURNEY TIER HV blocks=1 drops=4 ingots=0 stock=4 meals=1 reserve=3 tick=17242
+PASS Journey craft gooblock_tier4 in survival 1xtile.justdirethings.gooblock_tier4@0
+JOURNEY CRAFT gooblock_tier4 x1 <- gregtech:gt.metaitem.01:17028 gregtech:gt.metaitem.03:32083 gregtech:gt.metaitem.01:17028 minecraft:ender_eye:0 justdirethings:gooblock_tier3:0 minecraft:ender_eye:0 minecraft:soul_sand:0 gregtech:gt.metaitem.01:11028 minecraft:soul_sand:0  tick=17242
+PASS Journey craft feed_soulsand in survival 4xitem.justdirethings.goo_feed@3
+JOURNEY CRAFT feed_soulsand x4 <- gregtech:gt.metaitem.01:17028 minecraft:soul_sand:0 minecraft:soul_sand:0 minecraft:soul_sand:0 minecraft:soul_sand:0  tick=17242
+PASS Journey feed EV x1
+JOURNEY STEP convert tick=17242
+PASS Journey EV batch=1 actual ticks=481 blocks=1
+PASS Journey harvest justdirethings:raw_eclipsealloy x3 at -23,188,-328
+JOURNEY STEP smelt tick=17723
+PASS Journey furnace EV output 3xitem.justdirethings.eclipsealloy_ingot@0
+PASS Journey 1:1 3 ingots EV
+PASS Journey harvest justdirethings:gooblock_tier4 x1 at -24,188,-328
+JOURNEY TIER EV blocks=1 drops=3 ingots=3 stock=3 meals=1 reserve=3 tick=18323
+PASS Journey geode intact 0
+PASS Journey player moved to supplied worksite DIM 0
+JOURNEY STEP at-geode tick=18323
+PASS Journey feed EV x1
+JOURNEY STEP mother tick=18358
+PASS Journey EV converted natural mother 0 after 481 ticks
+PASS Journey harvest justdirethings:gooblock_tier4 x1 at -159,15,-322
+PASS Journey upward pulse swapper 0/0
+PASS Journey first endpoint 0
+PASS Journey geode intact 1
+PASS Journey player moved to supplied worksite DIM 0
+JOURNEY STEP at-geode tick=18839
+PASS Journey feed EV x1
+JOURNEY STEP mother tick=18874
+PASS Journey EV converted natural mother 1 after 481 ticks
+PASS Journey harvest justdirethings:gooblock_tier4 x1 at -159,7,-317
+PASS Journey upward pulse swapper 0/1
+PASS Journey first endpoint 1
+PASS Journey geode intact 2
+PASS Journey player moved to supplied worksite DIM 0
+JOURNEY STEP at-geode tick=19355
+PASS Journey feed EV x1
+JOURNEY STEP mother tick=19390
+PASS Journey EV converted natural mother 2 after 481 ticks
+PASS Journey harvest justdirethings:gooblock_tier4 x1 at -158,15,-316
+PASS Journey upward pulse swapper 0/2
+PASS Journey first endpoint 2
+PASS Journey geode intact 3
+PASS Journey player moved to supplied worksite DIM 0
+JOURNEY STEP at-geode tick=19871
+PASS Journey craft feed_soulsand in survival 4xitem.justdirethings.goo_feed@3
+JOURNEY CRAFT feed_soulsand x4 <- gregtech:gt.metaitem.01:17028 minecraft:soul_sand:0 minecraft:soul_sand:0 minecraft:soul_sand:0 minecraft:soul_sand:0  tick=19906
+PASS Journey feed EV x1
+JOURNEY STEP mother tick=19906
+PASS Journey EV converted natural mother 3 after 481 ticks
+PASS Journey harvest justdirethings:gooblock_tier4 x1 at -18,33,-247
+PASS Journey upward pulse swapper 0/3
+PASS Journey first endpoint 3
+JOURNEY STEP overworld-stage tick=20387
+PASS Journey overworld stage 1 on all natural mothers
+PASS Journey real dimension -1
+PASS Journey player moved to supplied worksite DIM -1
+JOURNEY STEP nether tick=22505
+PASS Journey upward pulse swapper 1/0
+PASS Journey paired across dimensions 1/0
+PASS Journey upward pulse swapper 1/1
+PASS Journey paired across dimensions 1/1
+PASS Journey upward pulse swapper 1/2
+PASS Journey paired across dimensions 1/2
+PASS Journey upward pulse swapper 1/3
+PASS Journey paired across dimensions 1/3
+JOURNEY STEP check-nether tick=22540
+PASS Journey same mother after pulse 1/0 stage=1
+JOURNEY RETURN external pulse block x1 tick=22543
+PASS Journey harvest minecraft:redstone_block x1 at 39,92,38
+PASS Journey same mother after pulse 1/1 stage=1
+JOURNEY RETURN external pulse block x1 tick=22543
+PASS Journey harvest minecraft:redstone_block x1 at 43,92,38
+PASS Journey same mother after pulse 1/2 stage=1
+JOURNEY RETURN external pulse block x1 tick=22543
+PASS Journey harvest minecraft:redstone_block x1 at 39,92,42
+PASS Journey same mother after pulse 1/3 stage=1
+JOURNEY RETURN external pulse block x1 tick=22543
+PASS Journey harvest minecraft:redstone_block x1 at 43,92,42
+JOURNEY STEP nether-stage tick=22543
+PASS Journey nether stage 2 on all natural mothers
+PASS Journey real dimension 1
+PASS Journey player moved to supplied worksite DIM 1
+JOURNEY STEP end tick=26509
+PASS Journey upward pulse swapper 2/0
+PASS Journey paired across dimensions 2/0
+PASS Journey upward pulse swapper 2/1
+PASS Journey paired across dimensions 2/1
+PASS Journey upward pulse swapper 2/2
+PASS Journey paired across dimensions 2/2
+PASS Journey upward pulse swapper 2/3
+PASS Journey paired across dimensions 2/3
+JOURNEY STEP check-end tick=26544
+PASS Journey same mother after pulse 2/0 stage=2
+JOURNEY RETURN external pulse block x1 tick=26547
+PASS Journey harvest minecraft:redstone_block x1 at 407,92,406
+PASS Journey same mother after pulse 2/1 stage=2
+JOURNEY RETURN external pulse block x1 tick=26547
+PASS Journey harvest minecraft:redstone_block x1 at 411,92,406
+PASS Journey same mother after pulse 2/2 stage=2
+JOURNEY RETURN external pulse block x1 tick=26547
+PASS Journey harvest minecraft:redstone_block x1 at 407,92,410
+PASS Journey same mother after pulse 2/3 stage=2
+JOURNEY RETURN external pulse block x1 tick=26547
+PASS Journey harvest minecraft:redstone_block x1 at 411,92,410
+JOURNEY STEP grow tick=26547
+JOURNEY TIME lane=0 End stage=2 tick=26548
+JOURNEY TIME lane=1 End stage=2 tick=26548
+JOURNEY TIME lane=2 End stage=2 tick=26548
+JOURNEY TIME lane=3 End stage=2 tick=26548
+JOURNEY TIME lane=3 End stage=3 tick=26585
+JOURNEY TIME lane=0 End stage=3 tick=27599
+JOURNEY TIME lane=1 End stage=3 tick=27861
+JOURNEY TIME lane=2 End stage=3 tick=28193
+PASS Journey natural bud 1 EAST stage 1
+JOURNEY BUD lane=1 face=EAST age=1 tick=28410
+PASS Journey natural bud 0 EAST stage 1
+JOURNEY BUD lane=0 face=EAST age=1 tick=33371
+JOURNEY RESET lane=3 previous=3 tick=36115
+PASS Journey natural bud 3 NORTH stage 1
+JOURNEY BUD lane=3 face=NORTH age=1 tick=36115
+PASS Journey natural bud 0 NORTH stage 1
+JOURNEY BUD lane=0 face=NORTH age=1 tick=37862
+PASS Journey natural bud 0 UP stage 1
+JOURNEY BUD lane=0 face=UP age=1 tick=43751
+PASS Journey natural bud 1 WEST stage 1
+JOURNEY BUD lane=1 face=WEST age=1 tick=46657
+PASS Journey natural bud 1 SOUTH stage 1
+JOURNEY BUD lane=1 face=SOUTH age=1 tick=47668
+PASS Journey natural bud 2 WEST stage 1
+JOURNEY BUD lane=2 face=WEST age=1 tick=52939
+PASS Journey natural bud 2 EAST stage 1
+JOURNEY BUD lane=2 face=EAST age=1 tick=55784
+PASS Journey natural bud 2 SOUTH stage 1
+JOURNEY BUD lane=2 face=SOUTH age=1 tick=58266
+PASS Journey natural bud 2 WEST stage 2
+JOURNEY BUD lane=2 face=WEST age=2 tick=62791
+PASS Journey natural bud 2 NORTH stage 1
+JOURNEY BUD lane=2 face=NORTH age=1 tick=63733
+PASS Journey natural bud 2 SOUTH stage 2
+JOURNEY BUD lane=2 face=SOUTH age=2 tick=63838
+PASS Journey natural bud 0 WEST stage 1
+JOURNEY BUD lane=0 face=WEST age=1 tick=65306
+PASS Journey natural bud 2 SOUTH stage 3
+JOURNEY BUD lane=2 face=SOUTH age=3 tick=67172
+PASS Journey natural bud 2 UP stage 1
+JOURNEY BUD lane=2 face=UP age=1 tick=67875
+PASS Journey natural bud 2 UP stage 2
+JOURNEY BUD lane=2 face=UP age=2 tick=70450
+PASS Journey natural bud 2 UP stage 3
+JOURNEY BUD lane=2 face=UP age=3 tick=71545
+PASS Journey natural bud 0 NORTH stage 2
+JOURNEY BUD lane=0 face=NORTH age=2 tick=74785
+PASS Journey natural bud 0 EAST stage 2
+JOURNEY BUD lane=0 face=EAST age=2 tick=75095
+PASS Journey natural bud 2 UP stage 4
+JOURNEY BUD lane=2 face=UP age=4 tick=76599
+PASS Journey no crystal or wand in ledger before first harvest
+PASS Journey harvest justdirethings:time_crystal x1 at 406,94,410
+PASS Journey craft time_wand in survival 1xitem.justdirethings.time_wand@0
+JOURNEY CRAFT time_wand x1 <- justdirethings:blazegold_ingot:0 justdirethings:time_crystal:0 justdirethings:ferricore_ingot:0 justdirethings:blazegold_ingot:0 justdirethings:ferricore_ingot:0  tick=76599
+PASS Journey first time wand consumes one natural shard plus two of each ingot
+PASS Journey ledger LV harvested=25 consumed=21 left=4 rations used=2 remaining=2
+PASS Journey ledger MV harvested=61 consumed=50 left=11 rations used=3 remaining=1
+PASS Journey ledger HV harvested=4 consumed=0 left=4 rations used=1 remaining=3
+PASS Journey ledger EV harvested=3 consumed=0 left=3 rations used=5 remaining=3
+PASS Journey all 12 earned swappers deployed, survival mode unchanged
+JOURNEY END first wand lane=2 resets=1 travel and natural random ticks, no artificial growth tick=76599
+FINISHED passed=203 failed=0
+Exit
+
+NBT readback after process exit / RWG2_CONTINENTS 5821
+PASS FML registry id 10561 = justdirethings:time_wand
+PASS level.dat and playerdata agree: survival=0 dimension=1 instabuild=0 selected=0 count=1 id=10561
+level.dat SHA-256 8192b5286c8b55a7f6e9aa285312eef15254b7ded0c6b7185343e0c2b5b4ae48
+playerdata SHA-256 699382c9b7653757fdc8e14785539b2f0c115f289095ba0f444654f3d767a308
+
+--- localhost 2.9.3 / server and two independent clients ---
+server.log SHA-256 993943feaf596a8ec3c6d5386bcba47dde92e0377391fb3a4e3b42c23ec9e382
+JDTOwner.log SHA-256 6d7fe88c2e3e356f67d78476f0f7e55a562265efb2356fcabed1150ee01eb25d
+JDTGuest.log SHA-256 33b8305172bcac3fbc253c300137849a4214dfae22d20059161660046cd26c1b
+JDT-P0 PASS two distinct survival connections
+JDT-P0 PASS online owner only accessor
+JDT-P0 PASS guest holder denied
+JDT-P0 PASS missing UUID fails closed
+JDT-P0 PASS P1-07 face 0
+JDT-P0 PASS P1-07 face 1
+JDT-P0 PASS P1-07 face 2
+JDT-P0 PASS P1-07 face 3
+JDT-P0 PASS P1-07 face 4
+JDT-P0 PASS P1-07 face 5
+JDT-P0 PASS P1-07 deposit / wrong armor
+JDT-P0 PASS P1-07 armor roundtrip
+JDT-P0 PASS P1-07 dimension guard
+JDT-P0 PASS P1-07 death guard
+JDT-P0 PASS P1-06 pipes default closed
+JDT-P0 PASS P1-06 keep 13
+JDT-P0 PASS P1-06 NBT
+JDT-P0 PASS P1-06 manual independent
+JDT-P0 PASS P1-06 full loadouts
+JDT-P0 PASS P1-06 disk template
+JDT-P0 PASS P1-14 owner XP only
+JDT-P0 PASS P1-14 public XP exact
+JDT-P0 PASS paradox snapshot before claim
+JDT-P0 claim SUCCESS
+JDT-P0 PASS ServerUtilities active claim
+JDT-P0 PASS claimed clicker
+JDT-P0 PASS claimed swap atomic
+JDT-P0 PASS claim added after snapshot
+JDT-P0 PASS P2-21 overload respects claim
+JDT-P0 PASS claimed wand free refusal
+JDT-P0 PASS owner wand allowed
+JDT-P0 PASS pig present
+JDT-P0 PASS no permanent AI loss or RF debit
+JDT-P0 PASS claimed drop destination
+JDT-P0 PASS unclaimed destination exactly once
+JDT-P0 PASS two users one clock 4x
+JDT-P0 PASS unloaded destination stays unloaded
+JDT-P0 PASS GT caster pays 2x
+JDT-P0 PASS GT caster pays 4x
+JDT-P0 PASS two users one GT clock
+JDT-P0 PASS GT one paid tick after two casts
+JDT-P0 fixtures logout replaced=false/false liveOwner=false oldConfig=false ownerConfig=false guestConfig=false localOnly=true
+JDT-P0 PASS logout closes accessor and holder
+JDT-P0 fixtures reconnect replaced=true/true liveOwner=true oldConfig=false ownerConfig=true guestConfig=false localOnly=true
+JDT-P0 PASS new connection restores ownership and exact contents
+JDT-P0 PASS stale instances deny configuration
+JDT-P0 fixtures explicit-reload replaced=true/true liveOwner=true oldConfig=false ownerConfig=true guestConfig=false localOnly=true
+JDT-P0 PASS replacement instances preserve ownership, filters and exact contents
+JDT-P0 PASS P1-14 XP relog
+JDT-P0 PASS P1-07 Nether travel
+JDT-P0 fixtures nether replaced=false/false liveOwner=false oldConfig=false ownerConfig=false guestConfig=false localOnly=true
+JDT-P0 PASS P1-07 actual Nether local only
+JDT-P0 PASS P1-07 actual Nether cross-dimension
+JDT-P0 PASS P1-07 return
+JDT-P0 fixtures return replaced=false/false liveOwner=true oldConfig=true ownerConfig=true guestConfig=false localOnly=false
+JDT-P0 PASS P1-07 owner back
+JDT-P0 PASS P1-07 death closes pipes
+JDT-P0 fixtures respawn replaced=false/false liveOwner=true oldConfig=true ownerConfig=true guestConfig=false localOnly=false
+JDT-P0 PASS P1-07 respawn ownership
+JDT-P0 PASS P1-14 respawn XP valid
+JDT-P0 END failed=0
+JDTOwner JDT P2-22 local=256 server=32 localRF=50000 serverRF=700 ready1000=true observations=2
+JDTGuest JDT P2-22 local=256 server=32 localRF=50000 serverRF=700 ready1000=true observations=1
+PASS count 53

@@ -132,6 +132,7 @@ public final class Portals {
         void install(Hole h) {
             NBTTagCompound t=Travel.location(h);
             t.setString("token",h.token);
+            t.setInteger("face",h.face());
             locations.setTag(h.gun+h.side(),t);
             markDirty();
         }
@@ -201,6 +202,26 @@ public final class Portals {
         return h;
     }
 
+    private static Vec3 normal(ForgeDirection f) {
+        return Vec3.createVectorHelper(f.offsetX,f.offsetY,f.offsetZ);
+    }
+    private static Vec3 up(ForgeDirection f) {
+        return f.offsetY==0?normal(ForgeDirection.UP):Vec3.createVectorHelper(0,0,-f.offsetY);
+    }
+    // Rotate by 180 degrees around the local up axis between the entrance and exit frames.
+    public static Vec3 rotate(Vec3 v,ForgeDirection from,ForgeDirection to) {
+        Vec3 n=normal(from),u=up(from),m=normal(to),b=up(to),r=b.crossProduct(m);
+        double x=-v.dotProduct(u.crossProduct(n)),y=v.dotProduct(u),z=-v.dotProduct(n);
+        return Vec3.createVectorHelper(r.xCoord*x+b.xCoord*y+m.xCoord*z,
+            r.yCoord*x+b.yCoord*y+m.yCoord*z,r.zCoord*x+b.zCoord*y+m.zCoord*z);
+    }
+    private static void warn(Entity e,String why,long now) {
+        if (!(e instanceof EntityPlayer)) return;
+        NBTTagCompound n=e.getEntityData();
+        if (n.hasKey("JdtWarn") && Math.abs(now-n.getLong("JdtWarn"))<40) return;
+        n.setLong("JdtWarn",now);
+        ((EntityPlayer)e).addChatComponentMessage(new net.minecraft.util.ChatComponentTranslation("jdt.gear.portal_"+why));
+    }
     public static final class Hole extends Entity {
         private String gun="",token=UUID.randomUUID().toString();
         private NBTTagCompound destination;
@@ -219,8 +240,7 @@ public final class Portals {
             if (gun.isEmpty() || !links.current(this)) {setDead();return;}
             if (life>0 && --life==0) {links.close(gun);setDead();return;}
             NBTTagCompound goal=destination==null ? links.other(this):destination;
-            if (!Travel.valid(goal)) return;
-            if (destination==null && Travel.loaded(goal)==null) return;
+            if (destination==null && goal.hasNoTags()) return;
             AxisAlignedBB box=boundingBox.expand(0.05,0,0.05);
             for (Object obj:worldObj.getEntitiesWithinAABBExcludingEntity(this,box)) {
                 Entity e=(Entity)obj;
@@ -229,7 +249,34 @@ public final class Portals {
                 NBTTagCompound data=e.getEntityData();
                 if (data.hasKey("JdtTransit") && Math.abs(now-data.getLong("JdtTransit"))<30) continue;
                 NBTTagCompound before=Travel.location(e);
-                if (!Travel.move(e,goal,destination!=null)) continue;
+                if (!Travel.valid(goal)) {warn(e,"invalid",now);continue;}
+                World exit=Travel.loaded(goal);
+                if (exit==null && (destination==null || !(e instanceof EntityPlayer))) {warn(e,"unloaded",now);continue;}
+                if (e.dimension!=goal.getInteger("dim") && !(e instanceof EntityPlayer)) continue;
+                if (destination==null) {
+                    double x=goal.getDouble("x"),y=goal.getDouble("y"),z=goal.getDouble("z");
+                    Hole other=null;
+                    for (Object value:exit.getEntitiesWithinAABB(Hole.class,AxisAlignedBB.getBoundingBox(x-1,y-1,z-1,x+1,y+2,z+1))) {
+                        Hole hole=(Hole)value;
+                        if (!hole.isDead && hole.token.equals(goal.getString("token"))) {other=hole;break;}
+                    }
+                    if (other==null) {warn(e,"invalid",now);continue;}
+                    if (!Travel.fits(exit,e,x,y,z)) {warn(e,"blocked",now);continue;}
+                    ForgeDirection from=ForgeDirection.getOrientation(face()),to=ForgeDirection.getOrientation(other.face());
+                    Vec3 motion=rotate(Vec3.createVectorHelper(e.motionX,e.motionY,e.motionZ),from,to);
+                    Vec3 gaze=e.getLookVec()==null?null:rotate(e.getLookVec(),from,to);
+                    if (!Travel.move(e,goal,false)) {warn(e,"blocked",now);continue;}
+                    e.motionX=motion.xCoord;e.motionY=motion.yCoord;e.motionZ=motion.zCoord;
+                    e.velocityChanged=true;
+                    if (gaze!=null) {
+                        double horizontal=Math.hypot(gaze.xCoord,gaze.zCoord);
+                        float yaw=horizontal<1e-5?e.rotationYaw:(float)Math.toDegrees(Math.atan2(-gaze.xCoord,gaze.zCoord));
+                        float pitch=(float)Math.toDegrees(Math.atan2(-gaze.yCoord,horizontal));
+                        e.setPositionAndRotation(e.posX,e.posY,e.posZ,yaw,pitch);
+                        if (e instanceof net.minecraft.entity.player.EntityPlayerMP)
+                            ((net.minecraft.entity.player.EntityPlayerMP)e).playerNetServerHandler.setPlayerLocation(e.posX,e.posY,e.posZ,yaw,pitch);
+                    }
+                } else if (!Travel.move(e,goal,true)) {warn(e,"blocked",now);continue;}
                 data.setLong("JdtTransit",e.worldObj.getTotalWorldTime());
                 if (e instanceof EntityPlayer && destination!=null) {
                     EntityPlayer p=(EntityPlayer)e;

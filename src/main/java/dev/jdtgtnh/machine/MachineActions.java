@@ -1,5 +1,6 @@
 package dev.jdtgtnh.machine;
 
+import dev.jdtgtnh.world.Claims;
 import cpw.mods.fml.common.eventhandler.Event;
 import dev.jdtgtnh.Content;
 import dev.jdtgtnh.goo.GooTile;
@@ -31,7 +32,7 @@ import static dev.jdtgtnh.machine.MachineKind.*;
 public final class MachineActions {
     private MachineActions() {}
     public static boolean run(MachineTile m) {
-        if (m.getWorld() == null || m.getWorld().isRemote || m.rf < m.kind.cost) return false;
+        if (m.held!=null || m.getWorld() == null || m.getWorld().isRemote || m.rf < m.kind.cost) return false;
         m.breakIssue = null;
         if (m.kind == XP) return Experience.collect(m);
         if (m.kind == COLLECTOR) return collect(m);
@@ -51,11 +52,18 @@ public final class MachineActions {
             if (x == m.xCoord && y == m.yCoord && z == m.zCoord || !WorldAccess.loaded(w,x,y,z)) continue;
             Block b = w.getBlock(x,y,z);
             int meta = w.getBlockMetadata(x,y,z);
-            if (b != Blocks.air && m.kind.filter() && !matches(s,b,meta)) continue;
+            if (b != Blocks.air && m.kind.filter() && !((m.kind==CLICKER || m.kind==CLICKER_2) && s.mode>=2)
+                && !matches(s,b,meta)) continue;
             switch (m.kind) {
                 case CLICKER: case CLICKER_2:
-                    if (click(m,x,y,z,b)) return true;
-                    if (m.getStackInSlot(0) == null && s.mode != 0 && s.mode != 2) return false;
+                    if (click(m,x,y,z,b)) {
+                        if (s.showActor && m.actor!=null) {
+                            for (int j=0;j<=4;j++) ((net.minecraft.world.WorldServer)w).func_147487_a("crit",
+                                x+0.5-d.offsetX*j*0.25,y+0.5-d.offsetY*j*0.25,z+0.5-d.offsetZ*j*0.25,1,0,0,0,0);
+                        }
+                        return true;
+                    }
+                    if (m.getStackInSlot(0)==null && s.mode==1) return false;
                     break;
                 case BREAKER: case BREAKER_2:
                     if (b == Blocks.air || b.hasTileEntity(meta) || b.getMaterial().isLiquid()) continue;
@@ -90,9 +98,16 @@ public final class MachineActions {
         int mode = m.settings.mode;
         if (mode == 0 && b == Blocks.air || mode == 1 && b != Blocks.air) return false;
         FakePlayer p = MachinePlayer.acquire(m,x,y,z);
-        if (!w.canMineBlock(p,x,y,z)) return false;
+        if (!Claims.permits(w,x,y,z,m.owner) || !w.canMineBlock(p,x,y,z)) return false;
         int face = m.front().getOpposite().ordinal();
         ItemStack stack = m.getStackInSlot(0);
+        boolean attack=m.settings.left || mode==5;
+        if (attack && mode<=1) {
+            if (mode==1 || b instanceof MachineBlock || b.hasTileEntity(w.getBlockMetadata(x,y,z))) return false;
+            PlayerInteractEvent event=ForgeEventFactory.onPlayerInteract(p,PlayerInteractEvent.Action.LEFT_CLICK_BLOCK,x,y,z,face,w);
+            if (event.isCanceled() || event.useBlock==Event.Result.DENY || event.useItem==Event.Result.DENY) return false;
+            return breakBlock(m,x,y,z,b,w.getBlockMetadata(x,y,z));
+        }
         if (mode == 0 && w.getTileEntity(x,y,z) instanceof GooTile) {
             if (stack == null || stack.getItem() != Content.feed) return false;
             PlayerInteractEvent event = ForgeEventFactory.onPlayerInteract(p,PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK,x,y,z,face,w);
@@ -110,8 +125,13 @@ public final class MachineActions {
                 for (Object o : w.getEntitiesWithinAABB(EntityLivingBase.class,box)) {
                     EntityLivingBase target = (EntityLivingBase)o;
                     if (target instanceof EntityPlayer || !target.isEntityAlive()) continue;
+                    if (!Claims.permits(w,net.minecraft.util.MathHelper.floor_double(target.posX),
+                        net.minecraft.util.MathHelper.floor_double(target.posY),net.minecraft.util.MathHelper.floor_double(target.posZ),m.owner)) continue;
                     if ((mode == 3 || mode == 5) && !(target instanceof IMob) || mode == 4 && target instanceof IMob) continue;
-                    if (mode == 5) {
+                    if (!m.settings.acceptsMob(target)) continue;
+                    if (attack) {
+                        if (target instanceof net.minecraft.entity.passive.EntityTameable && ((net.minecraft.entity.passive.EntityTameable)target).isTamed()) continue;
+                        if (target instanceof net.minecraft.entity.EntityLiving && !Claims.mayDisable(p,(net.minecraft.entity.EntityLiving)target)) continue;
                         float before = target.getHealth();
                         p.attackTargetEntityWithCurrentItem(target);
                         return before > target.getHealth();
@@ -121,11 +141,16 @@ public final class MachineActions {
                 return false;
             }
             if (mode == 1) {
-                if (stack == null || ForgeEventFactory.onPlayerInteract(p,PlayerInteractEvent.Action.RIGHT_CLICK_AIR,x,y,z,-1,w).isCanceled()) return false;
+                PlayerInteractEvent air=ForgeEventFactory.onPlayerInteract(p,PlayerInteractEvent.Action.RIGHT_CLICK_AIR,x,y,z,-1,w);
+                if (air.isCanceled() || air.useItem==Event.Result.DENY || stack==null) return false;
+                if (stack.getItem() instanceof net.minecraft.item.ItemFood) p.getFoodStats().setFoodLevel(10);
                 ItemStack before = stack.copy();
                 ItemStack after = stack.useItemRightClick(w,p);
                 p.inventory.setInventorySlotContents(0,after);
-                return !ItemStack.areItemStacksEqual(before,after) || p.isUsingItem();
+                if (after!=null && p.isUsingItem() && p.getItemInUse()==after) {
+                    m.held=after;m.heldTicks=0;m.targetX=x;m.targetY=y;m.targetZ=z;
+                }
+                return !ItemStack.areItemStacksEqual(before,after) || m.held!=null;
             }
             PlayerInteractEvent event = ForgeEventFactory.onPlayerInteract(p,PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK,x,y,z,face,w);
             if (event.isCanceled()) return false;
@@ -193,7 +218,7 @@ public final class MachineActions {
             ForgeDirection d=m.front();
             double v=m.settings.mode == 1 ? 0.4 : 0.0;
             e.motionX=v*d.offsetX; e.motionY=v*d.offsetY; e.motionZ=v*d.offsetZ;
-            e.delayBeforeCanPickup=10;
+            e.delayBeforeCanPickup=m.settings.delay;
             if (!w.spawnEntityInWorld(e)) return false;
             m.decrStackSize(i,units);
             return true;
@@ -229,12 +254,15 @@ public final class MachineActions {
     private static boolean sense(MachineTile m) {
         int mode=m.settings.mode, n=0;
         World world=m.getWorld();
-        if (mode>=2 && mode<=5) {
+        if (mode>=2 && mode<=5 || mode>=7) {
             Class<?> what=mode==2 ? EntityItem.class : mode==3 ? EntityPlayer.class : EntityLivingBase.class;
             for (Object o : world.getEntitiesWithinAABB(what,m.area())) {
                 if (o instanceof EntityItem && !m.settings.accepts(((EntityItem)o).getEntityItem())) continue;
                 if (mode==4 && !(o instanceof IMob) || mode==5 && (o instanceof IMob || o instanceof EntityPlayer)) continue;
-                if (++n>=15) break;
+                if (((net.minecraft.entity.Entity)o).isDead) continue;
+                if (mode>=7 && (!(o instanceof net.minecraft.entity.EntityLiving) || ((EntityLivingBase)o).isChild()!=(mode==7))) continue;
+                if (mode>=4 && !m.settings.acceptsMob((EntityLivingBase)o)) continue;
+                if (++n>m.settings.amount) break;
             }
         } else {
             AxisAlignedBB box=m.area();
@@ -243,12 +271,13 @@ public final class MachineActions {
                     if (x==m.xCoord&&y==m.yCoord&&z==m.zCoord || !WorldAccess.loaded(world,x,y,z)) continue;
                     Block b=world.getBlock(x,y,z);
                     if (mode==1 ? b==Blocks.air : b!=Blocks.air && matches(m.settings,b,world.getBlockMetadata(x,y,z))) {
-                        if (mode!=6 || b.getMaterial().isLiquid()) n++;
+                        if (mode!=6 || b.getMaterial().isLiquid() && (m.settings.liquid==0 ||
+                                (world.getBlockMetadata(x,y,z)==0)==(m.settings.liquid==1))) n++;
                     }
-                    if (n>=15) break outer;
+                    if (n>m.settings.amount) break outer;
                 }
         }
-        m.output(n >= m.settings.amount ? Math.min(15, n*15/m.settings.amount) : 0);
+        m.output(m.settings.passes(n)?15:0);
         return true;
     }
 
@@ -268,12 +297,14 @@ public final class MachineActions {
             if (rest==null) item.setDead();
             else if (rest.stackSize==from.stackSize) continue;
             else item.setEntityItemStack(rest);
+            if (!moved && m.settings.particles) ((net.minecraft.world.WorldServer)w).func_147487_a(
+                "portal",item.posX,item.posY,item.posZ,3,0.1,0.1,0.1,0.04);
             moved=true;
         }
         if (moved) inv.markDirty();
         return moved;
     }
-    private static ItemStack insert(IInventory inv,ItemStack from,int face) {
+    public static ItemStack insert(IInventory inv,ItemStack from,int face) {
         if (!(inv instanceof ISidedInventory)) return InventoryTile.put(inv,from,true);
         ISidedInventory sided=(ISidedInventory)inv;
         ItemStack rest=from.copy();

@@ -1,0 +1,559 @@
+JDT GTNH 0.1.0 development, filtered QA log excerpts
+SHA-256  1ed5f0331b3e369212dbd0015d3cd7c31ebaa38f013c8cefd9224bf98842acd1
+
+--- 2.9.3 complete / JDT_p0m4p1k.txt ---
+PASS sneak-place on compressed chest WEST face, attached to clicked container
+PASS side-mounted collector inserts into compressed chest
+PASS sneak-place on compressed chest UP face, attached to clicked container
+PASS collector model transmits skylight
+PASS wheat ghost slot whitelists wheat only
+PASS collector inserts both wheat stacks from 7x7x7, retains excluded seeds
+PASS legacy collector fixes yaw above chest without losing whitelist
+PASS CropsNH T1 registers dry and wet farmland
+PASS CropsNH T1 real crop stick placement
+PASS CropsNH T1 wheat planted
+PASS CropsNH T1 hydrated bonus growth 0 to 20
+PASS CropsNH T1 mature harvestable wheat
+PASS CropsNH T1 soil exposes no inventory
+PASS CropsNH LV waits for manual harvest
+PASS CropsNH T2 registers dry and wet farmland
+PASS CropsNH T2 real crop stick placement
+PASS CropsNH T2 wheat planted
+PASS CropsNH T2 hydrated bonus growth 0 to 40
+PASS CropsNH T2 mature harvestable wheat
+PASS CropsNH T2 soil exposes no inventory
+PASS CropsNH T2 harvest in 4t or less with original seed and stick
+PASS CropsNH T2 world harvest output centered above the soil
+PASS CropsNH T3 registers dry and wet farmland
+PASS CropsNH T3 real crop stick placement
+PASS CropsNH T3 wheat planted
+PASS CropsNH T3 hydrated bonus growth 0 to 60
+PASS CropsNH T3 mature harvestable wheat
+PASS CropsNH T3 soil exposes no inventory
+PASS CropsNH T3 harvest in 2t or less with original seed and stick
+PASS CropsNH T3 world harvest output centered above the soil
+PASS CropsNH T4 registers dry and wet farmland
+PASS CropsNH T4 real crop stick placement
+PASS CropsNH T4 wheat planted
+PASS CropsNH T4 hydrated bonus growth 0 to 80
+PASS CropsNH T4 mature harvestable wheat
+PASS CropsNH T4 soil exposes no inventory
+PASS CropsNH T4 harvest in 1t or less with original seed and stick
+PASS CropsNH T4 world harvest output centered above the soil
+PASS CropsNH breeding sticks untouched
+PASS mature wheat to Avaritiaddons chest in 12 game ticks or less
+PASS world collector has nonzero lighting
+PASS survival helmet with Mind Fog installed
+PASS empty helmet cannot suppress targeting
+PASS helmet icon selects and binds NOAI without disabling it
+PASS NOAI from helmet GUI freezes named hostile and slime, protects named pig (distance 3.0/2.8007545)
+PASS NOAI pays per creature, remaining 300000 RF with cooldown
+PASS NOAI recast on cooldown cannot spend charge
+PASS P1-15 two active keys and unrelated key
+PASS Air Burst level 2 changes velocity and costs 500 RF
+PASS Void Shift travels three clear blocks for 150 RF
+PASS Basic polymorphic wand uses the Lava Repair item entity
+PASS No sampled form prevents targeted polymorph without using fluid or RF
+P1-19 pig Forge keys {WITCInitialHeight, WITCInitialWidth}
+PASS Random polymorph ignores recorded pig and charges 100 mB and 1000 RF
+PASS Targeted polymorph retains sampled pig and charges 250 mB and 50000 RF
+PASS NOAI empty area leaves charge and cooldown untouched
+PASS Smoker processes mob drop stack
+PASS P1-16 bind top and deliver BlockCompressedChest
+PASS P1-16 bind top and deliver BlockFurnace
+PASS P1-16 full slot free
+PASS P1-16 denied face free
+PASS Epic, homing and phasing arrow launch
+PASS Potion arrow, Splash and Lingering consume 100 mB per canister and correct RF
+PASS Real arrow damage applies direct and splash effects
+PASS Night vision starts on a charged helmet
+PASS Wand tile.etfuturum.smoker 8x
+PASS Et Futurum smoker survives lighting and cooks beef
+PASS simple block sensor signal 15
+PASS simple block sensor cleared
+PASS advanced block sensor signal 15
+PASS advanced block sensor cleared
+PASS collector waits for pickup delay
+PASS collector partial transfer conserves items
+PASS advanced swapper links
+PASS advanced swapper needs RF for whole volume
+PASS advanced swapper rolls back all cells if center denied
+PASS accessor default closed
+PASS accessor insert only
+PASS accessor online owner
+PASS offline accessor closed
+PASS holder refuses nonowner
+PASS holder hotbar swap
+PASS holder hotbar restoration
+PASS P1-17 peaceful neutral
+PASS P1-17 provoked neutral and pet
+PASS P1-17 hit UUID
+PASS P1-18 DOWN to DOWN
+PASS P1-18 DOWN to UP
+PASS P1-18 DOWN to NORTH
+PASS P1-18 DOWN to SOUTH
+PASS P1-18 DOWN to WEST
+PASS P1-18 DOWN to EAST
+PASS P1-18 UP to DOWN
+PASS P1-18 UP to UP
+PASS P1-18 UP to NORTH
+PASS P1-18 UP to SOUTH
+PASS P1-18 UP to WEST
+PASS P1-18 UP to EAST
+PASS P1-18 NORTH to DOWN
+PASS P1-18 NORTH to UP
+PASS P1-18 NORTH to NORTH
+PASS P1-18 NORTH to SOUTH
+PASS P1-18 NORTH to WEST
+PASS P1-18 NORTH to EAST
+PASS P1-18 SOUTH to DOWN
+PASS P1-18 SOUTH to UP
+PASS P1-18 SOUTH to NORTH
+PASS P1-18 SOUTH to SOUTH
+PASS P1-18 SOUTH to WEST
+PASS P1-18 SOUTH to EAST
+PASS P1-18 WEST to DOWN
+PASS P1-18 WEST to UP
+PASS P1-18 WEST to NORTH
+PASS P1-18 WEST to SOUTH
+PASS P1-18 WEST to WEST
+PASS P1-18 WEST to EAST
+PASS P1-18 EAST to DOWN
+PASS P1-18 EAST to UP
+PASS P1-18 EAST to NORTH
+PASS P1-18 EAST to SOUTH
+PASS P1-18 EAST to WEST
+PASS P1-18 EAST to EAST
+PASS P1-18 obstructed
+PASS P1-18 upward gaze speed cooldown
+PASS P1-19 reject custom data
+PASS P1-19 reject pet
+PASS P1-19 reject mounted
+PASS P1-08 0 compare 1
+PASS P1-08 0 compare 2
+PASS P1-08 0 compare 3
+PASS P1-08 1 compare 1
+PASS P1-08 1 compare 2
+PASS P1-08 1 compare 3
+PASS P1-08 15 compare 1
+PASS P1-08 15 compare 2
+PASS P1-08 15 compare 3
+PASS P1-08 16 compare 1
+PASS P1-08 16 compare 2
+PASS P1-08 16 compare 3
+PASS P1-08 weak
+PASS P1-08 liquid
+PASS P1-08 exact metadata
+PASS P1-08 power off
+PASS P1-20 damage
+PASS P1-20 normalized sheep
+PASS P1-20 inverse
+PASS P1-12 filter alone
+PASS P1-08 child versus adult
+PASS P1-09 empty hand lever
+PASS P1-09 food start=true left=1xitem.apple@0 using=false
+PASS P1-09 redstone cancel
+PASS P1-09 unload cancel
+PASS P1-09 bow
+PASS P1-09 regular attack
+PASS P1-10 delay 0
+PASS P1-10 delay 20
+PASS P1-11 item
+PASS P1-11 mismatch
+PASS P1-11 baby only offset even
+PASS P1-13 battery and balance loss
+PASS P1-13 load and tick budget
+PASS P1-14 orbs disabled
+PASS P1-14 orbs alone
+PASS P1-14 full tank
+PASS MV no wrong activation 1xitem.netherStalkSeeds@0
+PASS P0 mature shard on staged End seed
+PASS P0 conversion STABILIZE justdirethings:unstable_portal_fluid_block meta=0 ticks=480
+PASS P0 source to polymorphic one reagent
+PASS P0 1000 mB bucket polymorphic
+PASS P0 source to unstable_portal one reagent
+PASS manual wheat planting 0
+PASS supports wheat 0
+PASS manual wheat planting 1
+PASS supports wheat 1
+PASS manual wheat planting 2
+PASS supports wheat 2
+PASS manual wheat planting 3
+PASS supports wheat 3
+PASS convert STABILIZE -> tile.justdirethings.portal_fluid_block
+PASS equipment 151 ability + 33 smithing & paxel, bad 0
+PASS XP round trip 1426
+PASS pair swappers
+PASS P0 rejected justdirethings:inventory_holder
+PASS P0 rejected justdirethings:inventory_holder
+PASS fluid polymorphic_catalyst
+PASS fluid portal_fluid_catalyst
+PASS portal transit and cooldown x=-272.5
+PASS cooldown prevents paying twice
+PASS EV shield cooldown
+MAIN passed=748 failed=0
+PASS layout BREAKER 41
+PASS layout BREAKER_2 67
+PASS layout PLACER 41
+PASS layout PLACER_2 67
+PASS layout CLICKER 46
+PASS layout CLICKER_2 72
+PASS layout SENSOR 47
+PASS layout SENSOR_2 69
+PASS layout DROPPER 43
+PASS layout DROPPER_2 77
+PASS layout FLUID_PLACE 41
+PASS layout FLUID_PLACE_2 67
+PASS layout FLUID_COLLECT 41
+PASS layout FLUID_COLLECT_2 67
+PASS layout SWAPPER 41
+PASS layout SWAPPER_2 67
+PASS layout GENERATOR 40
+PASS layout FUEL_GENERATOR 41
+PASS layout TRANSMITTER 55
+PASS layout COLLECTOR 66
+PASS layout ACCESSOR 44
+PASS layout HOLDER 81
+PASS layout XP 62
+PASS layout PARADOX 58
+PASS equipment tooltip [蚀空合金镐, 采掘等级: §406-阿迪特, §8长按 [§7G§8] 打开指南, , §9攻击伤害 +7, §b0 / 500000 RF, §7按 K 打开设置, §8按住 Shift 查看能力]
+PASS Modern sound pool justdirethings:entity.player.teleport 2
+PASS Equipment or GUI client playback justdirethings:ui.button.click
+PASS Equipment or GUI client playback justdirethings:block.enchantment_table.use
+PASS Equipment or GUI client playback justdirethings:block.sculk_shrieker.shriek
+PASS Equipment or GUI client playback justdirethings:entity.illusioner.cast_spell
+PASS Equipment or GUI client playback justdirethings:item.hoe.till
+PASS Equipment or GUI client playback justdirethings:item.firecharge.use
+PASS Equipment or GUI client playback justdirethings:entity.player.teleport
+PASS GuideNH local pages 167
+PASS GuideNH compiled 167
+PASS GuideNH screen opens
+PASS Guide opens mach_itemcollector
+PASS GuideNH accepted NEI recipe link
+PASS GuideNH NEI recipe handlers present
+PASS P1-15 two shortcuts with collision guard
+PASS P1-19 save captured pig
+PASS saved paired swappers
+FINISHED passed=927 failed=0
+
+--- 2.9.3 live equipment / JDT_p0m3p1final.txt ---
+PASS sneak-place on compressed chest WEST face, attached to clicked container
+PASS side-mounted collector inserts into compressed chest
+PASS sneak-place on compressed chest UP face, attached to clicked container
+PASS collector model transmits skylight
+PASS wheat ghost slot whitelists wheat only
+PASS collector inserts both wheat stacks from 7x7x7, retains excluded seeds
+PASS legacy collector fixes yaw above chest without losing whitelist
+PASS CropsNH T1 registers dry and wet farmland
+PASS CropsNH T1 real crop stick placement
+PASS CropsNH T1 wheat planted
+PASS CropsNH T1 hydrated bonus growth 0 to 20
+PASS CropsNH T1 mature harvestable wheat
+PASS CropsNH T1 soil exposes no inventory
+PASS CropsNH LV waits for manual harvest
+PASS CropsNH T2 registers dry and wet farmland
+PASS CropsNH T2 real crop stick placement
+PASS CropsNH T2 wheat planted
+PASS CropsNH T2 hydrated bonus growth 0 to 40
+PASS CropsNH T2 mature harvestable wheat
+PASS CropsNH T2 soil exposes no inventory
+PASS CropsNH T2 harvest in 4t or less with original seed and stick
+PASS CropsNH T2 world harvest output centered above the soil
+PASS CropsNH T3 registers dry and wet farmland
+PASS CropsNH T3 real crop stick placement
+PASS CropsNH T3 wheat planted
+PASS CropsNH T3 hydrated bonus growth 0 to 60
+PASS CropsNH T3 mature harvestable wheat
+PASS CropsNH T3 soil exposes no inventory
+PASS CropsNH T3 harvest in 2t or less with original seed and stick
+PASS CropsNH T3 world harvest output centered above the soil
+PASS CropsNH T4 registers dry and wet farmland
+PASS CropsNH T4 real crop stick placement
+PASS CropsNH T4 wheat planted
+PASS CropsNH T4 hydrated bonus growth 0 to 80
+PASS CropsNH T4 mature harvestable wheat
+PASS CropsNH T4 soil exposes no inventory
+PASS CropsNH T4 harvest in 1t or less with original seed and stick
+PASS CropsNH T4 world harvest output centered above the soil
+PASS CropsNH breeding sticks untouched
+PASS mature wheat to Avaritiaddons chest in 12 game ticks or less
+PASS world collector has nonzero lighting
+PASS survival helmet with Mind Fog installed
+PASS empty helmet cannot suppress targeting
+PASS helmet icon selects and binds NOAI without disabling it
+PASS NOAI from helmet GUI freezes named hostile and slime, protects named pig (distance 3.0/3.0)
+PASS NOAI pays per creature, remaining 300000 RF with cooldown
+PASS NOAI recast on cooldown cannot spend charge
+PASS P1-15 two active keys and unrelated key
+PASS Air Burst level 2 changes velocity and costs 500 RF
+PASS Void Shift travels three clear blocks for 150 RF
+PASS Basic polymorphic wand uses the Lava Repair item entity
+PASS No sampled form prevents targeted polymorph without using fluid or RF
+P1-19 pig Forge keys {WITCInitialHeight, WITCInitialWidth}
+PASS Random polymorph ignores recorded pig and charges 100 mB and 1000 RF
+PASS Targeted polymorph retains sampled pig and charges 250 mB and 50000 RF
+PASS NOAI empty area leaves charge and cooldown untouched
+PASS Smoker processes mob drop stack
+PASS P1-16 bind top and deliver BlockCompressedChest
+PASS P1-16 bind top and deliver BlockFurnace
+PASS P1-16 full slot free
+PASS P1-16 denied face free
+PASS Epic, homing and phasing arrow launch
+PASS Potion arrow, Splash and Lingering consume 100 mB per canister and correct RF
+PASS Real arrow damage applies direct and splash effects
+PASS Night vision starts on a charged helmet
+PASS Lingering alone spends 50 mB and 1000 RF without immediate splash
+PASS Homing turns toward an off-axis hostile on the next world tick
+PASS Phase crosses a solid block while the control stops, block remains intact
+PASS No lingering pulse during the first 15 ticks
+PASS Lingering cloud affects a different mob after 20 live ticks
+FINISHED passed=143 failed=0
+
+--- 2.9.3 restart + extended scenarios / JDT_p1verify.txt ---
+PASS reloaded holder
+PASS P1-15 legacy + keys after restart
+PASS P1-06 template after restart
+PASS P1-17 saved potion and remaining ticks
+PASS P1-19 one release after restart
+PASS P1-17 peaceful neutral
+PASS P1-17 provoked neutral
+PASS P1-17 pet protection
+PASS P1-17 hit UUID
+PASS P1-18 DOWN to DOWN
+PASS P1-18 DOWN to UP
+PASS P1-18 DOWN to NORTH
+PASS P1-18 DOWN to SOUTH
+PASS P1-18 DOWN to WEST
+PASS P1-18 DOWN to EAST
+PASS P1-18 UP to DOWN
+PASS P1-18 UP to UP
+PASS P1-18 UP to NORTH
+PASS P1-18 UP to SOUTH
+PASS P1-18 UP to WEST
+PASS P1-18 UP to EAST
+PASS P1-18 NORTH to DOWN
+PASS P1-18 NORTH to UP
+PASS P1-18 NORTH to NORTH
+PASS P1-18 NORTH to SOUTH
+PASS P1-18 NORTH to WEST
+PASS P1-18 NORTH to EAST
+PASS P1-18 SOUTH to DOWN
+PASS P1-18 SOUTH to UP
+PASS P1-18 SOUTH to NORTH
+PASS P1-18 SOUTH to SOUTH
+PASS P1-18 SOUTH to WEST
+PASS P1-18 SOUTH to EAST
+PASS P1-18 WEST to DOWN
+PASS P1-18 WEST to UP
+PASS P1-18 WEST to NORTH
+PASS P1-18 WEST to SOUTH
+PASS P1-18 WEST to WEST
+PASS P1-18 WEST to EAST
+PASS P1-18 EAST to DOWN
+PASS P1-18 EAST to UP
+PASS P1-18 EAST to NORTH
+PASS P1-18 EAST to SOUTH
+PASS P1-18 EAST to WEST
+PASS P1-18 EAST to EAST
+PASS P1-18 obstructed
+PASS P1-18 upward gaze speed cooldown
+PASS P1-19 reject custom data
+PASS P1-19 reject pet
+PASS P1-19 reject boss
+PASS P1-19 reject storage horse
+PASS P1-19 reject mounted
+PASS P1-08 0 compare 1
+PASS P1-08 0 compare 2
+PASS P1-08 0 compare 3
+PASS P1-08 1 compare 1
+PASS P1-08 1 compare 2
+PASS P1-08 1 compare 3
+PASS P1-08 15 compare 1
+PASS P1-08 15 compare 2
+PASS P1-08 15 compare 3
+PASS P1-08 16 compare 1
+PASS P1-08 16 compare 2
+PASS P1-08 16 compare 3
+PASS P1-08 weak
+PASS P1-08 liquid
+PASS P1-08 exact metadata
+PASS P1-08 power off
+PASS P1-20 damage
+PASS P1-20 seed data
+PASS P1-20 normalized sheep
+PASS P1-20 inverse
+PASS P1-12 filter alone
+PASS P1-08 child versus adult
+PASS P1-09 empty hand lever
+PASS P1-09 food start=true left=1xitem.apple@0 using=false
+PASS P1-09 redstone cancel
+PASS P1-09 unload cancel
+PASS P1-09 bow
+PASS P1-09 regular attack
+PASS P1-10 delay 0
+PASS P1-10 delay 20
+PASS P1-10 delay matrix 0/0
+PASS P1-10 delay matrix 0/20
+PASS P1-10 delay matrix 1/0
+PASS P1-10 delay matrix 1/20
+PASS P1-10 particles off 12 apples
+PASS P1-11 item
+PASS P1-11 unloaded partner stays unloaded
+PASS P1-11 overlap
+PASS P1-11 mismatch
+PASS P1-11 baby only offset even
+PASS P1-13 battery and balance loss
+PASS P1-13 load and tick budget
+PASS P1-14 orbs disabled
+PASS P1-14 orbs alone
+PASS P1-14 full tank
+PASS old soil drops released exactly once: 0 wheat
+PASS reloaded paired swappers
+FINISHED passed=121 failed=0
+
+--- 2.9.2 targeted regression / JDT_p0bp1final.txt ---
+PASS P1-17 peaceful neutral
+PASS P1-17 provoked neutral and pet
+PASS P1-17 hit UUID
+PASS P1-18 DOWN to DOWN
+PASS P1-18 DOWN to UP
+PASS P1-18 DOWN to NORTH
+PASS P1-18 DOWN to SOUTH
+PASS P1-18 DOWN to WEST
+PASS P1-18 DOWN to EAST
+PASS P1-18 UP to DOWN
+PASS P1-18 UP to UP
+PASS P1-18 UP to NORTH
+PASS P1-18 UP to SOUTH
+PASS P1-18 UP to WEST
+PASS P1-18 UP to EAST
+PASS P1-18 NORTH to DOWN
+PASS P1-18 NORTH to UP
+PASS P1-18 NORTH to NORTH
+PASS P1-18 NORTH to SOUTH
+PASS P1-18 NORTH to WEST
+PASS P1-18 NORTH to EAST
+PASS P1-18 SOUTH to DOWN
+PASS P1-18 SOUTH to UP
+PASS P1-18 SOUTH to NORTH
+PASS P1-18 SOUTH to SOUTH
+PASS P1-18 SOUTH to WEST
+PASS P1-18 SOUTH to EAST
+PASS P1-18 WEST to DOWN
+PASS P1-18 WEST to UP
+PASS P1-18 WEST to NORTH
+PASS P1-18 WEST to SOUTH
+PASS P1-18 WEST to WEST
+PASS P1-18 WEST to EAST
+PASS P1-18 EAST to DOWN
+PASS P1-18 EAST to UP
+PASS P1-18 EAST to NORTH
+PASS P1-18 EAST to SOUTH
+PASS P1-18 EAST to WEST
+PASS P1-18 EAST to EAST
+PASS P1-18 obstructed
+PASS P1-18 upward gaze speed cooldown
+PASS P1-19 reject custom data
+PASS P1-19 reject pet
+PASS P1-19 reject boss
+PASS P1-19 reject storage horse
+PASS P1-19 reject mounted
+PASS P1-08 0 compare 1
+PASS P1-08 0 compare 2
+PASS P1-08 0 compare 3
+PASS P1-08 1 compare 1
+PASS P1-08 1 compare 2
+PASS P1-08 1 compare 3
+PASS P1-08 15 compare 1
+PASS P1-08 15 compare 2
+PASS P1-08 15 compare 3
+PASS P1-08 16 compare 1
+PASS P1-08 16 compare 2
+PASS P1-08 16 compare 3
+PASS P1-08 weak
+PASS P1-08 liquid
+PASS P1-08 exact metadata
+PASS P1-08 power off
+PASS P1-20 damage
+PASS P1-20 seed data
+PASS P1-20 normalized sheep
+PASS P1-20 inverse
+PASS P1-12 filter alone
+PASS P1-08 child versus adult
+PASS P1-09 empty hand lever
+PASS P1-09 food start=true left=1xitem.apple@0 using=false
+PASS P1-09 redstone cancel
+PASS P1-09 unload cancel
+PASS P1-09 bow
+PASS P1-09 regular attack
+PASS P1-10 delay 0
+PASS P1-10 delay 20
+PASS P1-10 delay matrix 0/0
+PASS P1-10 delay matrix 0/20
+PASS P1-10 delay matrix 1/0
+PASS P1-10 delay matrix 1/20
+PASS P1-10 particles off 12 apples
+PASS P1-11 item
+PASS P1-11 unloaded partner stays unloaded
+PASS P1-11 overlap
+PASS P1-11 mismatch
+PASS P1-11 baby only offset even
+PASS P1-13 battery and balance loss
+PASS P1-13 load and tick budget
+PASS P1-14 orbs disabled
+PASS P1-14 orbs alone
+PASS P1-14 full tank
+FINISHED passed=91 failed=0
+
+--- 2.9.3 dedicated server + two loopback clients ---
+PASS two distinct survival connections
+PASS online owner only accessor
+PASS guest holder denied
+PASS missing UUID fails closed
+PASS P1-07 face 0
+PASS P1-07 face 1
+PASS P1-07 face 2
+PASS P1-07 face 3
+PASS P1-07 face 4
+PASS P1-07 face 5
+PASS P1-07 deposit / wrong armor
+PASS P1-07 armor roundtrip
+PASS P1-07 dimension guard
+PASS P1-07 death guard
+PASS P1-06 pipes default closed
+PASS P1-06 keep 13
+PASS P1-06 NBT
+PASS P1-06 manual independent
+PASS P1-06 full loadouts
+PASS P1-06 disk template
+PASS P1-14 owner XP only
+PASS P1-14 public XP exact
+PASS paradox snapshot before claim
+PASS ServerUtilities active claim
+PASS claimed clicker
+PASS claimed swap atomic
+PASS claim added after snapshot
+PASS claimed wand free refusal
+PASS owner wand allowed
+PASS pig present
+PASS no permanent AI loss or RF debit
+PASS claimed drop destination
+PASS unclaimed destination exactly once
+PASS two users one clock 4x
+PASS unloaded destination stays unloaded
+PASS GT caster pays 2x
+PASS GT caster pays 4x
+PASS two users one GT clock
+PASS GT one paid tick after two casts
+PASS logout closes accessor and holder
+PASS new connection restores ownership and exact contents
+PASS P1-14 XP relog
+PASS P1-07 Nether travel
+PASS P1-07 actual Nether local only
+PASS P1-07 actual Nether cross-dimension
+PASS P1-07 return
+PASS P1-07 owner back
+PASS P1-07 death closes pipes
+PASS P1-07 respawn ownership
+PASS P1-14 respawn XP valid
+END failed=0

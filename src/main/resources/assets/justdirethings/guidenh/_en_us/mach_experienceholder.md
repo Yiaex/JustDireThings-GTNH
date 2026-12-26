@@ -11,11 +11,13 @@ item_id: "justdirethings:experienceholder"
 
 <ItemImage id="justdirethings:experienceholder" scale="2" />  ·  <NeiRecipeLink id="justdirethings:experienceholder">Show recipes in NEI</NeiRecipeLink>
 
-Store XP in liquid form at 20 mB per point. Buttons move 100 XP at a time or transfer all available points. Choose orb collection or keep level mode.
+20 mB stores one XP point. Transfer 100 or all points manually. O controls orbs and P controls particles independently. Enable level adjustment and set a target. Only the owner is affected by default. Ask nearby survival players before enabling public mode.
 
 <ItemImage id="justdirethings:blockbreakert1" scale="1" /> [Simple Machines](mach_simple_controls.md)
 
 <RecipeFor id="justdirethings:experienceholder" fallbackText="Check this item in NEI." />
+
+P+ and P− toggle transfer particles. Orb collection and level control work with either setting.
 
 ---
 

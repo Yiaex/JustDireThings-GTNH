@@ -19,6 +19,8 @@ item_id: "justdirethings:upgrade_phase"
 
 <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [升级基础概念](upgrade_basics.md)
 
+面向一格厚的墙向前走，或贴墙潜行。对面要有地面和站立空间。基岩、机器、受保护区域和液体会阻止穿越。成功穿越消耗 50,000 RF。
+
 ---
 
 <ItemImage id="justdirethings:upgrade_mobscanner" scale="1" /> [升级](upgrades.md)  ·  [返回首页](index.md)

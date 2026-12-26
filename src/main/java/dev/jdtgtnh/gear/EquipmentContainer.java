@@ -132,9 +132,14 @@ public final class EquipmentContainer extends Container {
         } else {
             List<Ability> available=Abilities.choices(s);
             int target=action%16;
-            if (target>=available.size() || action>=80) return false;
+            if (target>=available.size() || action>=96) return false;
             Ability a=available.get(target);
             switch (action/16) {
+                case 5:
+                    if (!Abilities.hasOption(a)) return false;
+                    if (a==Ability.HOMING) Abilities.tag(s).setInteger("JdtTargets",(Abilities.targets(s)+1)%3);
+                    else Abilities.tag(s).setBoolean("JdtHide."+a.key,Abilities.visual(s,a));
+                    break;
                 case 0: Abilities.toggle(s,a,false);break;
                 case 1: Abilities.toggle(s,a,true);break;
                 case 2: Abilities.bind(s,a);break;

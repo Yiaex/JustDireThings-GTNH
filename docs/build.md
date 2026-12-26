@@ -13,7 +13,7 @@ $env:GTNH_INSTANCE = 'C:\Games\PrismLauncher\instances\GT_New_Horizons_2.9.3_Jav
 
 也可以传入 `-PgtnhInstance=路径`，支持实例目录或其 `.minecraft`。如果 Gradle 没找到 JDK 17，可用 `"-Porg.gradle.java.installations.paths=C:/Program Files/Java/jdk-17"` 指定实际路径。非 Windows 平台使用 `./gradlew`。
 
-- 模组产物为 `build/libs/justdirethings-gtnh-0.1.0-alpha.5.jar`。打包时执行 `reobfJar`，不要把 `-dev.jar` 或 `-sources.jar` 装到整合包。
+- 模组产物为 `build/libs/justdirethings-gtnh-0.1.0.jar`。打包时执行 `reobfJar`，不要把 `-dev.jar` 或 `-sources.jar` 装到整合包。
 - 编译时只读取实例中的 CoFHCore、NEI、CodeChickenCore、Waila、BaublesExpanded、GregTech、GTNHLib、Et Futurum、GuideNH、UniMixins、IC2、AE2、StructureLib、ModularUI、ModularUI2、OpenComputers、CropsNH 和 IguanaTweaksTConstruct。完整整合包用于运行，构建不会向实例写入文件。
 - 初次构建需要连接 Gradle、GTNH、Forge 及 Minecraft 的依赖仓库。已准备本地 Maven 镜像时可设置 `JDT_MAVEN_MIRROR`，或传入 `-PjdtMirror=镜像目录`。镜像应包含 RFG 和修补后的 Log4j 2.0-beta9-fixed 等所需依赖。镜像与游戏依赖不会打入源码包。本次验证中 GTNH 仓库的 HTTPS 握手间歇失败，使用本地镜像完成构建。
 - `build` 默认执行 JUnit 与 `gooRegression`。若只想检查核心算法，可运行 `.\gradlew.bat check`。详细结果位于 `build/reports/tests/test`。
@@ -37,7 +37,7 @@ python tools/release.py --check --upstream ..\JDT-upstream
 
 ## 版本约束
 
-GT 时间手杖通过整合包自带的 UniMixins 挂接 GregTech 5.09.54.277。注入点使用原样保留的 GT 方法名，不需要额外的映射表。更换 GregTech 时，先核对 [加速逻辑](time-wand.md) 中的扣电与结算位置，检查七个 Mixin 是否加载，再执行限流测试。`timewand.enableGregTech` 只控制玩法开关，无法让不兼容的 GT 版本自动匹配。
+GT 时间手杖通过整合包自带的 UniMixins 挂接 GregTech 5.09.54.279（2.9.3）和 5.09.54.277（2.9.2）。注入点使用原样保留的 GT 方法名，不需要额外的映射表。更换 GregTech 时，先核对 [加速逻辑](time-wand.md) 中的扣电与结算位置，检查七个 Mixin 是否加载，再执行限流测试。`timewand.enableGregTech` 只控制玩法开关，无法让不兼容的 GT 版本自动匹配。
 
 护甲能力另有三组早期 Mixin，分别处理旧式生物追踪、史莱姆和恶魂的直接选敌、停止自主行动。通过 Forge 核心插件注册，目标阶段为 `@env(DEFAULT)`，同时写明 MCP 和 SRG 方法名。CropsNH 通过土壤注册表和作物架公开接口接入，不修改其类。
 
@@ -63,3 +63,29 @@ GT 时间手杖通过整合包自带的 UniMixins 挂接 GregTech 5.09.54.277。
 要附上测试记录，在工程目录执行 `python tools/collect_qa.py 游戏副本目录 JDT_trial01 JDT_trial02 --tested 副本中实际加载的正式JAR路径`。脚本只收录同一 JAR 下的完整通过记录。如另有英文测试，在命令后加 `--english JDT_en01` 可附上其界面检查摘录。用新版本重读旧样本的测试可以通过 `--upgrade JDT_migrate01` 追加到同一报告。用 `--extra-equipment JDT_equipment01` 可追加带持续效果的农场与装备检查。若首个世界截图时地形还没显示，可用 `--farm-from english` 或 `--farm-from equipment` 选取相同版本、通过校验的对应场景，来源会写入报告。脚本会更新 `docs/qa-results.txt` 和实机截图，不复制其他游戏日志、存档和账号信息。
 
 测试涉及的物品和 GTNH 材料由程序提供，转化、熔炼和计时检查会主动调用真实服务端刻更新。测试同时覆盖成功与拒绝路径。请结合 [验证记录](verification.md) 理解每个数字所代表的范围。
+
+### 0.1.0 的隔离测试入口
+
+```powershell
+.\gradlew.bat build -PincludeQa qaProbeJar qaDedicatedProbeJar qaLoopbackClientJar
+```
+
+所有测试都在独立游戏目录执行。只复制相应的测试 JAR 到隔离环境，目录内放置 `jdt-qa-sandbox` 标记。禁止在个人存档或公开服务器运行。普通构建不包含 dev.jdtprobe 类。
+
+| 用途 | 使用方式 |
+|---|---|
+| 综合回归 | 按上文启动 qaProbeJar。ReleaseProbe 验证恢复规则，SupplyProbe 在实机里运行转化和资源检查 |
+| 生存链 | 在默认配置下新建测试世界，增加 `-Djdt.journey=true`。仅用于 2.9.3，按 [JourneyProbe](../src/qa/java/dev/jdtprobe/JourneyProbe.java) 使用 RWG2_CONTINENTS、种子 5821，在和平生存模式验证四阶物料、天然晶洞、三维阶段、自然生长和首把手杖。程序代为寻找天然母岩、准备安全工作面、提供外部原料与跨维通行、加载相关区块。测试过程中不要手动移动测试角色。实际生长时间受随机刻和母岩重置影响，六小时看门狗触发不计为通过 |
+| 替代母岩 | 在测试副本开启 `progression.useAmethystSubstitute`，使用新样本名和 `-Djdt.altSeed=true`，结束后还原该配置。此组单独提供凝胶和饲料 |
+| 主动能力 | 综合回归自动调用 [ActiveProbe](../src/qa/java/dev/jdtprobe/ActiveProbe.java)。保持默认耗电参数，检查 20 项主动能力的装备身份、关闭状态、差 1 RF 和冷却边界。实际命中与资源核算另见 UpgradeProbe 和 GearProbe |
+| P2 配置与悖论 | 新建测试世界，增加 -Djdt.p2=true。使用默认配置，等待客户端登录同步，再运行 P2Probe。仅限有 jdt-qa-sandbox 标记的隔离目录 |
+| P2 模型与运动 | 新建测试世界，增加 -Djdt.visual=true。P2Visual 在 141 层搭建场景，检查截图 53～56 的盔甲、主手和隐藏状态。分别用默认资源和低粒子设置运行 |
+| P2 NEI | 完整回归检查六类页面、所有升级和复合工具的 R/U、实际窗口拖入过滤槽、GuideNH 跳转和高炉工作期间的悖论场 |
+| P1 专项 | 新建测试世界，增加 -Djdt.p1=true，检查 P1Probe 的机器、过滤、箭和传送门断言。完整回归中也会调用该探针 |
+| P1 重启 | 完整回归正常退出后，在同一隔离目录增加 -Djdt.resume=JDT_前次样本名 和 -Djdt.p1reload=true，给 jdt.qa 指定新日志名。可同时传入 -Djdt.p1=true 复跑专项。只使用本次生成的可丢弃样本，重启时会消耗捕捉球内容 |
+| 旧档连续升级 | 在独立 2.9.3 副本中，先让对应旧版的完整回归生成带 `jdt-qa-fixture.txt` 标记的存档。复制一份样本，换成 0.1.0 正式包和本次测试包，指定 `-Djdt.resume=JDT_原样本名`、`-Djdt.migration=3` 和 `-Djdt.pass=0`。对同一份副本再依次执行 `pass=1` 和 `pass=2`，每次退出后再重启，更换 `jdt.qa` 日志名。样本名和日志名只使用 ASCII 字母、数字及下划线。alpha.4 和 alpha.5 分别改用 `migration=4` 和 `migration=5`，各自使用自己的原始样本。详见 [MigrationProbe](../src/qa/java/dev/jdtprobe/MigrationProbe.java) |
+| 装备实箭 | 新建测试世界，使用 -Djdt.fieldOnly=true -Djdt.extraEquipment=true，检查实际飞行、转向、穿墙、命中和药水云 |
+| 负载 | 另建新测试世界，增加 `-Djdt.factory=true`，读取 FACTORY 行。统计 ServerTickEvent 开始至结束的耗时，不含刻间休眠 |
+| 独立服 | 在已获 EULA 授权的测试服仅放 qaDedicatedProbeJar，世界名 JDT_P0，平坦世界，绑定 127.0.0.1 端口 25847。两个独立客户端仅放 qaLoopbackClientJar。三者均安装同一份 JDT，增加 `-Djdt.loopback=true`。在隔离服开启 ServerUtilities 的 chunk_claiming，保留白名单并仅加入 JDTOwner 和 JDTGuest。测试使用离线本机账号，禁止对外开放。三份目录同级，父目录需没有上轮 ready、finished 标记。测试服生成 ready 后客户端自动连接。检查 JDT-P0 日志、重登结果和 finished 标记。测试服会主动停机 |
+
+每轮专服测试使用新测试世界，避免复用之前的领地和玩家物品。启动有问题时先检查白名单、握手和领地是否生效。

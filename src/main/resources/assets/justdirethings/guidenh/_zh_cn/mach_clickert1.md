@@ -23,6 +23,8 @@ item_id: "justdirethings:clickert1"
 
 <ItemImage id="justdirethings:ferricore_wrench" scale="1" /> [核源铁扳手](item_ferricore_wrench.md)  ·  <ItemImage id="justdirethings:gooblock_tier1" scale="1" /> [选择饲料](goo_basics.md)  ·  <NeiRecipeLink id="justdirethings:clickert1">查看配方</NeiRecipeLink>
 
+分别选动作和目标。空手右击可扳动拉杆。用弓时选择右键和空气，主槽放弓，第二格放箭。左上显示按住的刻数，左键加、右键减，按住 Shift 每次改 10。拉弓可设 20，吃苹果至少设 32。中断时不释放箭。F+ 显示操作方向。
+
 先用枯竭的凝胶试机。每秒检查一次，第一次消耗一份饲料，直到再次枯竭才会补料。
 
 <RecipeFor id="justdirethings:clickert1" fallbackText="请通过 NEI 查看当前配方。" />

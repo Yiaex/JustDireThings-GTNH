@@ -11,6 +11,8 @@ item_id: "justdirethings:upgrade_dropteleport"
 
 <ItemImage id="justdirethings:upgrade_dropteleport" scale="2" />  ·  <NeiRecipeLink id="justdirethings:upgrade_dropteleport">在 NEI 中查看配方</NeiRecipeLink>
 
+潜行右击容器的输入面绑定，再次点击同一面解除。也支持压缩箱和有输入限制的库存。未加载、领地权限变化、禁止输入或已满时，未送达的物品留在原处。只对实际送达的堆叠扣费。
+
 将工具绑定到箱子，掉落物即会传送到那里
 
 ## 可安装装备

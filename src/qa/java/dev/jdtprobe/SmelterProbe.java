@@ -72,6 +72,8 @@ final class SmelterProbe {
     boolean step(int age) {
         if(age==26) {
             test(brick.mMachine,"GT primitive blast furnace formed");
+            dev.jdtgtnh.machine.MachineTile field=WorldProbe.machine(w,dev.jdtgtnh.machine.MachineKind.PARADOX,x+2,y,z+6,5);
+            field.owner=p.getUniqueID();field.instability=400;field.vent=300;field.updateEntity();
             primeBrick();
         }
         if(!brickReady && primitive.isActive() && brick.mMaxProgresstime>0){
@@ -83,6 +85,8 @@ final class SmelterProbe {
             if(!primitive.isActive()){
                 ItemStack result=((IInventory)primitive).getStackInSlot(3);
                 brickDone=true;
+                test(brick.mMachine && primitive==w.getTileEntity(x,y,z+6)
+                    && w.getBlock(x+1,y,z+6)==GregTechAPI.sBlockCasings4,"P2-21 active overload beside working GT multiblock");
                 test(brickTicks==(brickDuration-brickInitial+255)/256 && result!=null
                     && result.isItemEqual(product) && result.stackSize==product.stackSize,
                     "GT primitive 256x actual recipe "+brickDuration+" ticks in "+brickTicks+" with exact output");

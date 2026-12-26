@@ -11,6 +11,8 @@ item_id: "justdirethings:itemcollector"
 
 <ItemImage id="justdirethings:itemcollector" scale="2" />  ·  <NeiRecipeLink id="justdirethings:itemcollector">Show recipes in NEI</NeiRecipeLink>
 
+P toggles particles only. Choose whether to wait for the dropper pickup delay.
+
 Sneak-place the collector on the chest face where you want it. Its base points at the container. Use the output button to change this direction. Start with a 7 × 7 × 7 area, Ignore redstone and instant pickup. Add wheat to the allow list to collect wheat and leave seeds. Excess items remain on the ground.
 
 <ItemImage id="minecraft:wheat" scale="1" />  →  <ItemImage id="justdirethings:itemcollector" scale="1" />  →  <ItemImage id="minecraft:chest" scale="1" />

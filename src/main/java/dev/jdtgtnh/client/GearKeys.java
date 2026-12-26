@@ -26,5 +26,20 @@ public final class GearKeys {
         if (SETTINGS.isPressed()) Controls.NET.sendToServer(new Controls.Key(GuiScreen.isShiftKeyDown()?3:0));
         else if (USE.isPressed()) Controls.NET.sendToServer(new Controls.Key(1));
         else if (ARMOR.isPressed()) Controls.NET.sendToServer(new Controls.Key(2));
+        else if (Keyboard.isCreated() && Keyboard.getEventKeyState() && !Keyboard.isRepeatEvent()) fire(Keyboard.getEventKey());
+    }
+    @SubscribeEvent public void mouse(InputEvent.MouseInputEvent event) {
+        if (org.lwjgl.input.Mouse.getEventButtonState() && org.lwjgl.input.Mouse.getEventButton()>=2)
+            fire(org.lwjgl.input.Mouse.getEventButton()-100);
+    }
+    static boolean reserved(int code) {
+        if (code==0) return false;
+        for (KeyBinding key:Minecraft.getMinecraft().gameSettings.keyBindings) if (key.getKeyCode()==code) return true;
+        return false;
+    }
+    private static void fire(int code) {
+        Minecraft mc=Minecraft.getMinecraft();
+        if (mc.thePlayer!=null && mc.currentScreen==null && mc.inGameHasFocus && !reserved(code)
+            && Controls.shortcut(mc.thePlayer,code,false)) Controls.NET.sendToServer(new Controls.Key(1100+code));
     }
 }

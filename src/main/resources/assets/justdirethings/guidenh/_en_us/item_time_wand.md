@@ -38,6 +38,8 @@ A GT assembler drawing 30 EU/t still draws 30 EU/t at 8× on the same recipe and
 
 Other modded machines receive extra updates and may consume more resources. Random ticks on plants remain random. Cables, hatches and AE networks are excluded. Large bursts are limited by server time.
 
+The table uses default rates. The server sets the multiplier cap and simulated-player policy shown on the wand.
+
 ---
 
 <ItemImage id="justdirethings:voidshift_wand" scale="1" /> [Items](items.md)  ·  [Home](index.md)
